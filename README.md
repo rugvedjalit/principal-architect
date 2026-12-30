@@ -1,4 +1,4 @@
-# Deployment-Ready System Architect (`deployment-ready-system`)
+# Principal Architect (`principal-architect`)
 
 **Developed by [Rugved Jalit](https://github.com/rugvedjalit)** · Licensed under **Apache-2.0** (see [`LICENSE`](./LICENSE) and [`NOTICE`](./NOTICE))
 
@@ -24,15 +24,36 @@ Works seamlessly across **Antigravity / Gemini, Claude Code, OpenCode, OpenAI Co
 
 ### Global (All Installed Agents — Single Source of Truth)
 ```bash
-git clone https://github.com/rugvedjalit/deployment-ready-system.git ~/.agents/skills/deployment-ready-system
-~/.agents/skills/deployment-ready-system/install.sh --global
+git clone https://github.com/rugvedjalit/principal-architect.git ~/.agents/skills/principal-architect
+~/.agents/skills/principal-architect/install.sh --global
 ```
-`install.sh --global` symlinks the single canonical directory (`~/.agents/skills/deployment-ready-system`) into Antigravity (`~/.gemini/config/skills/`), Claude Code (`~/.claude/skills/`), OpenCode (`~/.config/opencode/skills/`), and any installed Codex/Cursor/Windsurf folders.
+`install.sh --global` symlinks the single canonical directory (`~/.agents/skills/principal-architect`) into Antigravity (`~/.gemini/config/skills/`), Claude Code (`~/.claude/skills/`), OpenCode (`~/.config/opencode/skills/`), and any installed Codex/Cursor/Windsurf folders.
 
 ### Per-Project Repository
 ```bash
-~/.agents/skills/deployment-ready-system/install.sh --project /path/to/your-repo
+~/.agents/skills/principal-architect/install.sh --project /path/to/your-repo
 ```
+
+---
+
+## Tech Coverage: Types, Models & Examples
+
+The skill keeps **all pure types & models** internally and surfaces only what matches your project's genuine requirements—always comparing **Open-Source (Self-Hosted)**, **Managed Open-Source**, and **Paid / Cloud SaaS** options directly from its local [`kb/`](./kb/) (0 web-search tokens):
+
+| Tech Category | Types & Models Covered | 3 Examples *(OSS · Managed · Paid)* | Deep Catalog |
+|---|---|---|---|
+| **Relational & Distributed SQL** | RDBMS, ORDBMS, Embedded SQL, Compute–Storage Disaggregated, Distributed SQL (NewSQL) | 1. **PostgreSQL** *(OSS)* · 2. **Neon / Supabase** *(Managed-OSS)* · 3. **CockroachDB / Cloud Spanner** *(Paid)* | [`kb/databases.md`](./kb/databases.md) |
+| **Document, KV & Wide-Column DBs** | Document-Oriented, Key-Value, Wide-Column (Column-Family), Distributed NoSQL, Local-First Sync | 1. **FerretDB / Apache Cassandra** *(OSS)* · 2. **MongoDB Atlas / ScyllaDB** *(Managed)* · 3. **AWS DynamoDB / Firestore** *(Paid)* | [`kb/databases.md`](./kb/databases.md) |
+| **Specialized & Analytical DBs** | Inverted-Index Search, Vector (ANN), Columnar (OLAP), Time-Series, Property Graph, Spatial, Event Store, Cryptographic Ledger, RDF, Array/Tensor, XML, Hierarchical, Network, OODBMS, Deductive | 1. **Meilisearch / OpenSearch** *(Search)* · 2. **`pgvector` / Qdrant** *(Vector)* · 3. **ClickHouse / DuckDB / TimescaleDB** *(OLAP & TSDB)* | [`references/databases-and-storage.md`](./references/databases-and-storage.md) |
+| **Object & Blob Storage** | Flat-Bucket Object Store, S3-Compatible Self-Hosted, Open-Table (Parquet/Iceberg), Hot/Warm/Cold Archival | 1. **SeaweedFS / Garage** *(OSS)* · 2. **Backblaze B2 / DO Spaces** *(Managed)* · 3. **Cloudflare R2 / AWS S3** *(Paid)* | [`kb/databases.md`](./kb/databases.md) |
+| **Caching & Edge Delivery** | In-Memory KV, Local In-Process LRU, Distributed Data Grid, HTTP Reverse Proxy Cache, CDN / Edge, DB Materialized Views, Semantic AI Cache *(Cache-Aside, Write-Through/Behind, SWR)* | 1. **Valkey / Garnet / Memcached** *(KV)* · 2. **Caffeine / Hazelcast / Varnish** *(Local/Grid/Proxy)* · 3. **Cloudflare CDN / ElastiCache / Bunny.net** *(Edge/Cloud)* | [`kb/caching-and-cdn.md`](./kb/caching-and-cdn.md) |
+| **Architecture & Client Delivery** | Modular Monolith, Monolith+Workers, Serverless, SOA/Microservices, EDA, CQRS, Event Sourcing, Plugin, Pipeline, Local-First, P2P, Multi-Tenant *(Vertical Slice, Hexagonal, DDD, BFF; SSR, SSG/ISR, SPA, PWA, Mobile)* | 1. **Modular Monolith + Vertical Slice** *(Default)* · 2. **Monolith + Async Workers** *(Background jobs)* · 3. **Shared DB + RLS Multi-Tenant + SSR/CDN** *(B2B SaaS)* | [`references/architecture-and-client.md`](./references/architecture-and-client.md) |
+| **Communication, Queues & Transfer** | Sync *(REST, tRPC, GraphQL, gRPC, SOAP)* · Real-Time *(Polling, SSE, WebSockets, WebRTC, MQTT)* · Async *(Job Queues, Pub/Sub, Event Streams, Webhooks, Cron, Durable Workflows/Sagas, Outbox/CDC)* · Presigned Uploads & Email Relays | 1. **pg-boss / BullMQ / RabbitMQ** *(Queues)* · 2. **NATS JetStream / Kafka / Temporal** *(Streams & Sagas)* · 3. **AWS SQS / Centrifugo / Resend** *(Managed & RT/Email)* | [`kb/queues-streaming-comms.md`](./kb/queues-streaming-comms.md) |
+| **Load Balancers, Scaling & Network** | Reverse Proxy, L7 ALB, L4 NLB, API Gateway, DB Pooler/Proxy, GSLB/Geo-DNS, Anycast *(RR, Least-Conn, P2C, EWMA, Consistent Hash; AKF X/Y/Z & Reactive/Predictive Scaling; VPC/PrivateLink/TLS/IPAM)* | 1. **Caddy / HAProxy / Envoy** *(L4/L7 LB)* · 2. **PgBouncer / PgCat / Supavisor** *(DB Pooler)* · 3. **AWS ALB / Cloudflare LB / WireGuard** *(Cloud & VPN)* | [`kb/load-balancers-networking.md`](./kb/load-balancers-networking.md) |
+| **Compute, Hosting, IaC & CI/CD** | Self-Hosted PaaS, VPS/Bare Metal, Managed PaaS, Serverless FaaS/Containers, Managed K8s · Declarative/Code IaC · OIDC CI/CD · Rolling/Blue–Green/Canary Rollout | 1. **Coolify / Dokploy / Kamal** *(Self-Hosted PaaS)* · 2. **Google Cloud Run / Fly.io** *(Managed Containers)* · 3. **OpenTofu / Pulumi / GitHub Actions** *(IaC & CI/CD)* | [`kb/hosting-compute-cicd.md`](./kb/hosting-compute-cicd.md) |
+| **Security, Auth, Billing & Legal** | Session Cookies, OIDC/PKCE, API Keys, SSO/MFA, Workload OIDC/mTLS · RBAC, RLS, ABAC, ReBAC · KMS/Secrets · STRIDE, PCI Offload, OSS License Gate, GDPR/DSAR | 1. **Better Auth / Keycloak / Authentik** *(OSS Auth)* · 2. **OpenBao / Infisical / OpenFGA** *(Secrets & ReBAC)* · 3. **Stripe / Paddle / Clerk** *(Billing & Auth SaaS)* | [`kb/security-auth-payments-obs-ai.md`](./kb/security-auth-payments-obs-ai.md) |
+| **Observability, Overload & DR** | Structured Logs, RED/USE Metrics, Tracing, Error Tracking, Synthetic Uptime · Timeouts/Retry-Caps/Circuit-Breakers/Load-Shedding · Backup/Restore, Pilot Light, Warm Standby, Active-Active DR | 1. **OpenTelemetry / SigNoz** *(Unified OTel)* · 2. **Grafana + Prometheus + Loki** *(OSS Stack)* · 3. **Sentry / Uptime Kuma / Better Stack** *(Errors & Uptime)* | [`kb/security-auth-payments-obs-ai.md`](./kb/security-auth-payments-obs-ai.md) |
+| **AI / LLM & Modernization Modes** | Direct Inference, RAG *(Pre-Retrieval ACLs)*, Tool/Agent Loops, Batch AI, Self-Hosted GPU Serving · Brownfield *(Strangler Fig, Branch-by-Abstraction, Dual-Write Cutover)* | 1. **LiteLLM / Langfuse / Promptfoo** *(Proxy, Tracing, Evals)* · 2. **vLLM / Ollama / OpenRouter** *(Serving & Routing)* · 3. **OpenAI / Anthropic / Gemini** *(Frontier APIs)* | [`modes/ai-llm.md`](./modes/ai-llm.md) |
 
 ---
 
@@ -75,7 +96,7 @@ python3 -m unittest discover -s tests -v
 ## Repository Structure
 
 ```text
-deployment-ready-system/
+principal-architect/
 ├── SKILL.md           # Context-lean router (130 lines, agentskills-v1)
 ├── protocol/          # Decision Ledger, Guardrails, Unified FMEA → PRR Gate
 ├── stages/            # 10 chronological stage playbooks

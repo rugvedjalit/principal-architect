@@ -1,5 +1,5 @@
 ---
-name: deployment-ready-system
+name: principal-architect
 description: >-
   Principal-architect-grade, agent-agnostic system design, technology selection,
   cost/resource optimization, and production handoff skill. Use whenever a user
@@ -15,7 +15,7 @@ metadata:
   standard: "agentskills-v1"
 ---
 
-# Deployment-Ready System Architect
+# Principal Architect — Deployment-Ready System Skill
 
 *Developed by Rugved Jalit — Open to use and contribute under Apache-2.0 (see `LICENSE` and `NOTICE`; attribution must be preserved, authorship may not be claimed).*
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Handoff, Contract & PRR Gate Verifier (Zero Dependencies)
-Part of the deployment-ready-system Agent Skill.
+Part of the principal-architect Agent Skill.
 Developed by Rugved Jalit (Apache-2.0; see LICENSE and NOTICE).
 
 Validates a project's generated documentation and contract hygiene:
@@ -207,7 +207,7 @@ def verify_directory(target: Path, tier: int = 2) -> dict[str, Any]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Verify deployment-ready-system handoff docs & contracts.")
+    parser = argparse.ArgumentParser(description="Verify principal-architect handoff docs & contracts.")
     parser.add_argument("target_dir", type=str, help="Project root or docs/ directory to verify")
     parser.add_argument("--tier", type=int, choices=[1, 2, 3], default=2, help="Project tier (1, 2, or 3)")
     parser.add_argument("--json", action="store_true", help="Output JSON report")

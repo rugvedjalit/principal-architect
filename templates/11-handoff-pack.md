@@ -1,6 +1,6 @@
 # 11 — Client Handoff Proof Pack & Principal PRR Verdict
 
-*Single client entry point. Generated via `deployment-ready-system` (Developed by Rugved Jalit).*
+*Single client entry point. Generated via `principal-architect` (Developed by Rugved Jalit).*
 
 ## 1. Executive Summary & Final PRR Verdict
 - **System:** `<project-name>` | **Tier:** `Tier <1|2|3>` | **Date:** `<YYYY-MM-DD>`

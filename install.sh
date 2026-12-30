@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# deployment-ready-system universal installer
+# principal-architect universal installer
 # Developed by Rugved Jalit (Apache-2.0; see LICENSE and NOTICE)
 # Links this canonical skill folder into any installed AI coding agent,
 # or installs a copy/symlink into a project's .agents/skills/ directory.
 
 set -euo pipefail
 
-SKILL_NAME="deployment-ready-system"
+SKILL_NAME="principal-architect"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 usage() {

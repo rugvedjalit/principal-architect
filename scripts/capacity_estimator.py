@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Capacity, Egress, Tier & Unit-Economics Range Estimator (Zero Dependencies)
-Part of the deployment-ready-system Agent Skill.
+Part of the principal-architect Agent Skill.
 Developed by Rugved Jalit (Apache-2.0; see LICENSE and NOTICE).
 
 Turns plain-English usage inputs into Low / Expected / Burst capacity ranges,

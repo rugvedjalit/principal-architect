@@ -1,4 +1,4 @@
-# Contributing to `deployment-ready-system`
+# Contributing to `principal-architect`
 
 Thank you for helping keep this Principal-grade skill sharp, honest, and up to date!
 

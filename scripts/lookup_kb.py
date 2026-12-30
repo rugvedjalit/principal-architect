@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Local Tech R&D Knowledge Base Lookup CLI (Zero Web-Search Tokens, Zero Dependencies)
-Part of the deployment-ready-system Agent Skill.
+Part of the principal-architect Agent Skill.
 Developed by Rugved Jalit (Apache-2.0; see LICENSE and NOTICE).
 
 Queries pre-researched local Markdown tables in kb/*.md so AI agents get

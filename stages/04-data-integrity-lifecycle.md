@@ -1,0 +1,61 @@
+# Stage 4: Data, Databases, Multi-Tenancy, Integrity & Lifecycle
+
+**Goal:** Uncover every distinct data workload, pick the minimum set of right
+database types (with OSS / Managed-OSS / Paid options), lock per-workflow data
+integrity, multi-tenancy, zero-downtime migration rules, and data lifecycle.
+
+**Load:** [../references/databases-and-storage.md](../references/databases-and-storage.md)
+and [../references/hosting-oss-scorecard.md](../references/hosting-oss-scorecard.md).
+
+---
+
+## Step 4.1 — Map Hidden Data Workloads → Database Types (Gap-Filler)
+For every feature and lifecycle signal from Stage 1, silently consult the full
+catalog of **23 data models + 12 execution styles** and output **only matched
+workloads**:
+1. **Workload → Ideal Type** (e.g., Orders → Relational; Uploads → Object Store;
+   Product Search → Search/Inverted-Index; Sessions/Rate Limits → Key-Value).
+2. **Day-1 Required vs. Consolidated-for-Now** with exact split trigger (e.g.,
+   *"Start search in Postgres FTS; split to Meilisearch/Typesense when corpus >
+   500K items or p95 search > 150ms"*).
+3. **3-Tier Pick** (Open-Source Self-Hosted | Managed-OSS | Paid SaaS) +
+   OSS License check (flag AGPL/SSPL/BSL!) + **#1 Best Pick**.
+
+## Step 4.2 — Multi-Tenancy Isolation Model (If B2B / Multi-Org)
+This is a **One-Way Door**—confirm with the user:
+- **Shared DB + `tenant_id` + Row-Level Security (RLS)** *(Default for most SaaS — lowest cost & easiest migrations)*
+- **Schema-per-Tenant** *(Medium isolation; migration pain > 500 tenants)*
+- **DB-per-Tenant** *(Enterprise/regulated whales only; highest cost & ops)*
+
+## Step 4.3 — Per-Workflow Data Integrity Contract
+For every critical state-mutating workflow (checkout, booking, balance transfer,
+quota deduction, webhook handling), explicitly specify:
+- **Consistency & Isolation Level** (Read Committed vs. Serializable)
+- **Concurrency Control:** Optimistic locking (`version` column) vs. Pessimistic
+  locking (`SELECT ... FOR UPDATE`) vs. Atomic SQL update (`WHERE stock >= qty`)
+- **State Machine (FSM):** Explicit allowed state transitions (e.g., `pending → paid → fulfilled`)
+- **Delivery Semantics:** Design for **At-Least-Once + Idempotent Consumer**
+  (unique idempotency key constraint in DB) + **Transactional Outbox** when
+  writing to DB and publishing an event/job atomically.
+
+## Step 4.4 — 7-Step DB Scaling Ladder & Zero-Downtime Migrations
+- Commit to the **7-Step DB Scaling Ladder** (Index/Query tuning → Connection
+  Pooling [PgBouncer/Supavisor] → Caching → Vertical Scale → Read Replicas →
+  Partitioning/Archival → Sharding/Distributed SQL).
+- Mandate **Expand-and-Contract Migrations** with **N-1 App Compatibility**:
+  never drop/rename columns in one deploy; throttle large backfills; lock-timeout
+  all DDL; specify rollback-vs-forward-fix rules.
+
+## Step 4.5 — Data Lifecycle, Archival, Backup/PITR & Privacy
+- Define per-table **Retention & Archival Policy** (hot → warm/cold object store
+  or partition drop so DB never grows unbounded).
+- Define **Deletion & DSAR Propagation** (soft-delete vs. hard-delete vs.
+  anonymization/crypto-shredding across primary DB, replicas, search, caches,
+  and backups).
+- Specify **Backup & PITR** matched to Stage 2 RPO (plus automated off-host
+  encrypted storage).
+
+## Exit Deliverable
+- Draft `05-DATA-CONTRACT.md` (with Mermaid ERD & starter SQL DDL/constraints)
+  using [../templates/05-data-contract.md](../templates/05-data-contract.md).
+- Update `04-adr-and-ledger.md` for every datastore & tenancy decision.

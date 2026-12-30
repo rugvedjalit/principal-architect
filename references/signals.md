@@ -1,0 +1,39 @@
+# Master Feature, Lifecycle & Risk Signal Detector (Gap-Filler Table)
+
+Scan the user's product description and workspace against this table in Stage 1.
+Surface **ONLY matched rows** to the user; load only the referenced catalog/mode.
+
+| # | Signal (What User Mentions or Implies) | Hidden Engineering Workload Uncovered | Stage(s) | Load File |
+|---|---|---|---|---|
+| 1 | Existing codebase / running app / legacy DB | Brownfield audit, CVE scan, strangler seam, zero-downtime cutover | 1, 3, 4, 8 | `modes/brownfield.md` |
+| 2 | AI chat, RAG, embeddings, agents, summarization | Token unit cost + caps, model pinning/fallback, RAG ACLs, PII redaction, evals | 1, 3, 5, 8, 9 | `modes/ai-llm.md` |
+| 3 | Users, accounts, roles, teams, organizations | AuthN/AuthZ, RBAC/RLS, session rotation, passwordless/SSO, audit log | 3, 4, 7 | `references/security-auth-legal.md` |
+| 4 | B2B SaaS / multiple customer companies | Multi-tenancy isolation (One-Way Door), tenant offboarding, noisy-neighbor limits | 3, 4, 7 | `references/databases-and-storage.md` |
+| 5 | Money, checkout, credits, inventory, seats, bookings | ACID transactions, locking/FSM, `Idempotency-Key`, reconciliation, PCI offload | 4, 5, 7 | `references/databases-and-storage.md` |
+| 6 | Subscriptions, usage billing, marketplace payouts | PSP (Stripe/Paddle/Razorpay), webhooks, dunning, metering, failed-payment SLO | 1, 5, 7 | `references/security-auth-legal.md` |
+| 7 | Image, PDF, video, audio, or document uploads | Object/Blob storage (never container disk!), presigned direct uploads, CDN/egress | 4, 5, 6 | `references/databases-and-storage.md` |
+| 8 | Search bar, typo tolerance, autocomplete, filters | Full-text search (Postgres FTS Day-1 → Meilisearch/Typesense on trigger) | 4 | `references/databases-and-storage.md` |
+| 9 | Semantic search, "find similar", recommendations | Vector search (`pgvector` Day-1 → Qdrant/Weaviate on trigger) | 4 | `references/databases-and-storage.md` |
+| 10 | Maps, "near me", delivery radius, geofencing | Geospatial indexing (PostGIS / R-trees) | 4 | `references/databases-and-storage.md` |
+| 11 | IoT sensors, telemetry, stock ticks, metrics | Time-series ingestion, downsampling, retention windows, MQTT/batching | 4, 5 | `references/databases-and-storage.md` |
+| 12 | Admin analytics, BI dashboards, clickstreams | OLTP→OLAP separation (read replica / DuckDB / ClickHouse on trigger) | 4 | `references/databases-and-storage.md` |
+| 13 | Deep fraud rings, multi-hop social/knowledge graphs | Graph DB or SQL recursive CTEs (start SQL unless >3-hop hot traversal) | 4 | `references/databases-and-storage.md` |
+| 14 | Strict legal/financial tamper-proof audit trail | Append-only ledger / event store + immutable log retention | 4, 7 | `references/databases-and-storage.md` |
+| 15 | Tasks > 1–2s (PDFs, emails, video, scraping, exports) | Background worker split + job queue + retries + DLQ | 3, 5 | `references/comms-transfer-email.md` |
+| 16 | Live notifications, AI streaming, order tracking | SSE (1-way default) with proxy buffering disabled & reconnect | 5, 6 | `references/comms-transfer-email.md` |
+| 17 | Live chat, multiplayer, collaborative editing | WebSockets + Redis/Valkey pub/sub fan-out + heartbeats + Least-Conn LB | 5, 6 | `references/comms-transfer-email.md` |
+| 18 | Voice/video calls, screen sharing | WebRTC + TURN/STUN relays (managed media infra) | 5 | `references/comms-transfer-email.md` |
+| 19 | Third-party integrations (Stripe, GitHub, Slack) | Inbound webhook HMAC + fast 2xx + queue; outbound signed retries + circuit breaker | 5, 7, 9 | `references/comms-transfer-email.md` |
+| 20 | Transactional emails (OTP, receipts, alerts) | Managed email relay (no raw VPS SMTP) + SPF/DKIM/DMARC + suppression + warm-up | 5 | `references/comms-transfer-email.md` |
+| 21 | SEO pages, landing/catalog pages, global users | SSR/SSG/ISR + CDN/edge caching + asset versioning + image optimization | 3, 6 | `references/architecture-and-client.md` |
+| 22 | Offline mobile/field app or flaky internet | Embedded local DB + Local-First/CRDT sync + conflict policy | 3, 4 | `references/architecture-and-client.md` |
+| 23 | Multi-currency, international users, scheduling | UTC storage, integer minor-unit money (no floats!), i18n/timezone handling | 3, 4 | `references/architecture-and-client.md` |
+| 24 | High read/write ratio (>10:1) or spiky traffic | Multi-layer caching (HTTP/CDN/Valkey), stampede locks, burst autoscaling | 6 | `references/cache-lb-network.md` |
+| 25 | ≥2 app replicas or zero-downtime SLA (≥99.9%) | L7 Load Balancer, stateless sessions, connection draining, Multi-AZ, expand-contract | 6, 8, 9 | `references/cache-lb-network.md` |
+| 26 | Global low-latency or survive full-region outage | GSLB/Geo-DNS, Anycast, Pilot Light / Warm Standby / Active-Active DR | 6, 9 | `references/cache-lb-network.md` |
+| 27 | **Lifecycle:** Bulk CSV/data imports & exports | Streaming/chunked async workers, schema validation, row-error report, signed download | 4, 5 | `references/comms-transfer-email.md` |
+| 28 | **Lifecycle:** Account deletion / "give me my data" | DSAR export job, cascading delete/anonymization across DB/search/cache/storage | 4, 7 | `references/security-auth-legal.md` |
+| 29 | **Lifecycle:** Admin support / user impersonation | Scoped admin SSO + MFA, time-boxed impersonation, immutable audit trail | 7 | `references/security-auth-legal.md` |
+| 30 | **Abuse:** Public signup, free tier, user URLs | Strict rate limiting, bot defense, per-user quotas, SSRF egress allowlist | 7, 8 | `references/security-auth-legal.md` |
+| 31 | **Compliance:** EU (GDPR), Health (HIPAA), Gov, FinTech | Residency, KMS/field encryption, sub-processor list, DPA, flag **"Confirm w/ counsel"** | 7 | `references/security-auth-legal.md` |
+| 32 | **OSS / Self-Hosted Preference** | License gate (block unapproved AGPL/SSPL/BSL), CVE/bus-factor/ops staffing scorecard | 4, 8 | `references/hosting-oss-scorecard.md` |

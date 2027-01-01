@@ -66,6 +66,37 @@ DOMAIN_MAP = {
     **dict.fromkeys(("readymade", "products", "erp"), "ready-made-products.md"),
 }
 
+# The longer tables behind the first choices. They are read second, so first choices stay on top.
+MORE = {
+    "web-ui-tools.md": "frontend ui components charts css bundler",
+    "data-access-tools.md": "orm dataaccess migrations",
+    "testing-quality-tools.md": "testing tests quality loadtest scanners",
+    "data-ai-tools.md": "ai llm aiapps agents ml dataengineering analytics bi",
+    "databases-more.md": "databases database db storage",
+    "platform-more.md": "hosting compute cicd iac cloud kubernetes baas git",
+    "security-payments-monitoring-more.md": "security auth payments observability monitoring flags webanalytics cms automation",
+    "messaging-more.md": "comms queues queue streaming email realtime workflows",
+    "mobile-desktop-games-devices.md": "mobile desktop games devices blockchain",
+    "networking-more.md": "network lb vpn dns gateway",
+    "languages-more.md": "languages",
+}
+for _file, _domains in MORE.items():
+    for _domain in _domains.split():
+        _first = DOMAIN_MAP.get(_domain, ())
+        DOMAIN_MAP[_domain] = (*((_first,) if isinstance(_first, str) else _first), _file)
+
+# A file can hold several subjects: rows of the asked subject come first.
+SUBJECT = {
+    "auth": "Auth|Login", "payments": "Payment", "observability": "Observability|Watch", "monitoring": "Observability|Watch",
+    "flags": "Learn How", "webanalytics": "Learn How", "analytics": "Reports", "bi": "Reports", "cms": "Content", "automation": "Without Much Code",
+    "ai": "AI|Machine", "llm": "AI", "aiapps": "AI", "agents": "AI", "ml": "Machine", "dataengineering": "Move and|Very Much Data",
+    "email": "Email", "realtime": "Real-Time|Live", "queue": "Queue|Jobs|Brokers", "queues": "Queue|Jobs|Brokers", "streaming": "Streaming|Brokers", "workflows": "Workflow|Processes",
+    "kubernetes": "Kubernetes", "cloud": "Cloud", "cicd": "CI/CD|Build Servers", "iac": "Infrastructure|Describe", "baas": "Ready Backends", "git": "Code Hosts",
+    "components": "Components", "charts": "Charts", "css": "Styling", "bundler": "Build Tools", "loadtest": "Load Tests", "scanners": "Security Problems",
+    "storage": "Storage", "mobile": "Mobile|Phone", "desktop": "Desktop", "games": "Games", "devices": "Small Devices", "blockchain": "Blockchain",
+    "vpn": "Private Net", "dns": "Names", "gateway": "Gateway", "frontend": "Web Screens|Screen Libraries", "admin": "Admin", "migrations": "Database Changes",
+}
+
 
 def parse_kb_file(path: Path) -> list[dict[str, str]]:
     text = path.read_text(encoding="utf-8", errors="ignore")
@@ -175,7 +206,7 @@ def query_kb(
             raise ValueError(f"Unknown domain '{domain}'. Available: {', '.join(sorted(set(DOMAIN_MAP.keys())))}")
         files = [kb_dir / f for f in ([fname] if isinstance(fname, str) else fname)]
     else:
-        files = sorted(kb_dir.glob("*.md"))
+        files = sorted(kb_dir.glob("*.md"), key=lambda p: (p.name in MORE or p.name == "server-frameworks.md", p.name))
 
     matches: list[dict[str, Any]] = []
     facts_date, facts = load_facts(kb_dir)
@@ -205,7 +236,10 @@ def query_kb(
                 continue
             matches.append({**r, "facts": [describe_fact(f) for f in facts.get((r["file"], r["name"]), [])]})
 
-    matches.sort(key=is_over)  # what nobody should start with comes last
+    if domain and q_terms and not matches:  # perhaps it stands under another subject
+        return query_kb(None, query, tier, permissive_only, limit, kb_dir)
+    subject = SUBJECT.get((domain or "").lower(), "")
+    matches.sort(key=lambda r: (is_over(r), not re.search(subject, r["section"])))  # what nobody should start with comes last
     return {
         "facts_fetched": facts_date,
         "total_matches": len(matches),
@@ -238,7 +272,7 @@ def format_markdown(res: dict[str, Any]) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Search local pre-researched tech KB (zero web-search tokens).")
-    parser.add_argument("--domain", type=str, help="databases, files, maps, caching, comms, protocols, messaging, network, hosting, ownserver, frameworks, security, observability, ai, readymade")
+    parser.add_argument("--domain", type=str, help="databases, orm, files, maps, caching, comms, protocols, messaging, network, hosting, ownserver, languages, frameworks, ui, mobile, testing, security, payments, observability, analytics, ai, cms, automation, readymade")
     parser.add_argument("--query", "-q", nargs="+", default=[], help="Space-separated keywords to match (e.g. 'vector', 'in-memory', 'postgres', 'cdn')")
     parser.add_argument("--tier", type=str, choices=["oss", "paid", "free"], help="Filter by Open Source / Paid / Free")
     parser.add_argument("--permissive-only", action="store_true", help="Exclude AGPL/SSPL/BSL/GPL/Proprietary/EOL entries")

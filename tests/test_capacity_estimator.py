@@ -71,6 +71,23 @@ class TestLookupKB(unittest.TestCase):
         for name in ("Hono", "ElysiaJS", "Koa.js", "Hapi.js", "AdonisJS", "µWebSockets.js", "Ts.ED", "Encore.ts", "tRPC", "BlackSheep", "Gin", "Go-zero", "Actix Web", "Axum", "Litestar", "Aiohttp", "Symfony", "Vert.x", "Quarkus", "Sinatra", "Hummingbird", "Phoenix", "Dart Frog", "Serverpod", "Drogon", "Oat++"):
             self.assertTrue(lookup_kb.query_kb(domain="frameworks", query=name)["results"], name)
 
+    def test_every_kind_of_technology_has_a_wide_choice(self) -> None:
+        known = {"ui": "MUI", "orm": "Prisma", "testing": "Cypress", "loadtest": "k6", "scanners": "Trivy", "databases": "MariaDB", "dataengineering": "Airflow", "ml": "PyTorch", "aiapps": "LangChain", "cloud": "Azure", "cicd": "Jenkins", "kubernetes": "Helm", "baas": "Firebase", "auth": "Keycloak", "payments": "PayPal", "monitoring": "Jaeger", "flags": "Unleash", "cms": "Drupal", "automation": "n8n", "queues": "Sidekiq", "realtime": "SignalR", "email": "Nodemailer", "mobile": "Capacitor", "games": "Godot", "devices": "Zephyr", "languages": "Kotlin", "vpn": "OpenVPN"}
+        for domain, name in known.items():
+            self.assertTrue(lookup_kb.query_kb(domain=domain, query=name)["results"], f"{domain}: {name}")
+            self.assertGreaterEqual(lookup_kb.query_kb(domain=domain)["total_matches"], 15, domain)
+        for domain, files in lookup_kb.DOMAIN_MAP.items():
+            for name in [files] if isinstance(files, str) else files:
+                self.assertTrue((lookup_kb.KB_DIR / name).is_file(), f"{domain}: {name}")
+
+    def test_no_tool_stands_in_two_tables(self) -> None:
+        names = [r["name"] for p in lookup_kb.KB_DIR.glob("*.md") for r in lookup_kb.parse_kb_file(p) if p.name in lookup_kb.MORE]
+        self.assertEqual(sorted({n for n in names if names.count(n) > 1}), [])
+
+    def test_the_asked_subject_comes_first_and_a_wrong_subject_still_finds_the_tool(self) -> None:
+        self.assertEqual(lookup_kb.query_kb(domain="payments")["results"][0]["name"], "Stripe")
+        self.assertEqual([r["name"] for r in lookup_kb.query_kb(domain="databases", query="jenkins")["results"]], ["Jenkins"])
+
     def test_short_words_stand_alone_and_stopped_projects_come_last(self) -> None:
         go = lookup_kb.query_kb(domain="frameworks", query="go", limit=60)["results"]
         self.assertEqual(go[0]["name"], "Go")

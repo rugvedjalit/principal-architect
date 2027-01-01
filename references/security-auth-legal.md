@@ -38,7 +38,7 @@
 |---|---|---|
 | **Permissive** *(Default OK)* | MIT, Apache-2.0, BSD-2/3, ISC, PostgreSQL | Approved; preserve `LICENSE`/`NOTICE` |
 | **Weak Copyleft** | LGPL, MPL-2.0 | Approved for unmodified libraries; note file-level obligations |
-| **Strong / Network Copyleft & Source-Available** | **GPL-3.0, AGPL-3.0, SSPL, BSL, Elastic** *(e.g., MinIO AGPL, MongoDB SSPL, Redis ≥7.4, Elasticsearch)* | **STOP — FLAG FOR CLIENT & LEGAL APPROVAL.** Prefer permissive equivalents (`Valkey`, `PostgreSQL`, `Garage`/`R2`, `OpenSearch`/`Meilisearch` [MIT]) unless explicitly cleared. |
+| **Strong / Network Copyleft & Source-Available** | **GPL-3.0, AGPL-3.0, SSPL, BSL, Elastic** *(e.g., MinIO AGPL, MongoDB SSPL, Redis ≥7.4, Elasticsearch)* | **STOP — FLAG FOR CLIENT & LEGAL APPROVAL.** Prefer permissive equivalents (`Valkey`, `PostgreSQL`, `SeaweedFS`/`R2`, `OpenSearch`/`Meilisearch` [MIT]) unless explicitly cleared. |
 
 ---
 

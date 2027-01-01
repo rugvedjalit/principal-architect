@@ -6,6 +6,15 @@ down network/DNS/TLS hygiene.
 
 **Load:** [../references/cache-lb-network.md](../references/cache-lb-network.md).
 
+> **The plan is already approved.** Work out the details of the technology, server
+> and screens in `project.json`; do not choose again. If something must change,
+> follow "When a new fact arrives" in [gates-and-changes](../protocol/gates-and-changes.md).
+>
+> **Small project (Tier 1):** write only "When it grows" in `03-DESIGN.md` and "Server and start" in `08-SECURITY-AND-OPERATIONS.md`
+> ([design](../templates/small-design.md), [security and operations](../templates/small-security-and-operations.md)).
+> Needed: https, closed database ports and one reverse proxy. Skip: cache servers, load balancers, several regions.
+> The "Exit Deliverable" files below are for Tier 2 and 3.
+
 ---
 
 ## Step 6.1 — Caching & Edge Delivery Strategy

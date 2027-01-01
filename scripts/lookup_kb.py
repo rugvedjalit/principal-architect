@@ -4,9 +4,10 @@ Local Tech R&D Knowledge Base Lookup CLI (Zero Web-Search Tokens, Zero Dependenc
 Part of the principal-architect Agent Skill.
 Developed by Rugved Jalit (Apache-2.0; see LICENSE and NOTICE).
 
-Queries pre-researched local Markdown tables in kb/*.md so AI agents get
-verified Open-Source, Managed-OSS, and Paid options in ~150 tokens without
-burning tokens on internet searches. Automatically warns if verified_date > 180d.
+Queries local Markdown tables in kb/*.md so agents get open-source, managed and
+paid options without internet searches. Adds facts that refresh_kb.py fetched
+from official sources (licence, supported version, end of support, price, link).
+Warns when the facts are older than 180 days, or a price older than 90.
 """
 
 from __future__ import annotations
@@ -14,7 +15,6 @@ from __future__ import annotations
 import argparse
 import datetime
 import json
-import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -47,15 +47,23 @@ DOMAIN_MAP = {
     "observability": "security-auth-payments-obs-ai.md",
     "ai": "security-auth-payments-obs-ai.md",
     "llm": "security-auth-payments-obs-ai.md",
+    "frameworks": "languages-frameworks.md",
+    "languages": "languages-frameworks.md",
+    "frontend": "languages-frameworks.md",
+    "mobile": "languages-frameworks.md",
+    "admin": "languages-frameworks.md",
+    "ownserver": "own-server-virtualization.md",
+    "vm": "own-server-virtualization.md",
+    "backup": "own-server-virtualization.md",
+    "messaging": "sms-whatsapp-push.md",
+    "sms": "sms-whatsapp-push.md",
+    "whatsapp": "sms-whatsapp-push.md",
+    "push": "sms-whatsapp-push.md",
 }
 
-VERIFIED_RE = re.compile(r"Verified:\s*`?(20\d\d-\d\d-\d\d)`?")
 
-
-def parse_kb_file(path: Path) -> tuple[str | None, list[dict[str, str]]]:
+def parse_kb_file(path: Path) -> list[dict[str, str]]:
     text = path.read_text(encoding="utf-8", errors="ignore")
-    m = VERIFIED_RE.search(text)
-    verified_date = m.group(1) if m else None
     section = path.stem
     rows: list[dict[str, str]] = []
     for raw in text.splitlines():
@@ -81,17 +89,54 @@ def parse_kb_file(path: Path) -> tuple[str | None, list[dict[str, str]]]:
                 "license_and_gotcha": parts[4],
             }
         )
-    return verified_date, rows
+    return rows
 
 
-def is_stale(verified_date: str | None, max_age_days: int = 180) -> bool:
-    if not verified_date:
+def is_stale(checked_on: str | None, max_age_days: int = 180) -> bool:
+    if not checked_on:
         return True
     try:
-        dt = datetime.date.fromisoformat(verified_date)
+        dt = datetime.date.fromisoformat(checked_on)
     except ValueError:
         return True
     return (datetime.date.today() - dt).days > max_age_days
+
+
+def load_facts(kb_dir: Path = KB_DIR) -> tuple[str | None, dict[tuple[str, str], list[dict[str, Any]]]]:
+    try:
+        raw = json.loads((kb_dir / "facts.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None, {}
+    grouped: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    for fact in raw.get("products", []):
+        grouped.setdefault((fact["kb_file"], fact["row"]), []).append(fact)
+    return raw.get("generated"), grouped
+
+
+def describe_fact(fact: dict[str, Any], today: datetime.date | None = None) -> str:
+    """One short line of facts for one product."""
+    now = (today or datetime.date.today()).isoformat()
+    bits = []
+    live = [c for c in fact.get("cycles") or [] if c.get("eol") is False or (isinstance(c.get("eol"), str) and c["eol"] > now)]
+    lts = [c for c in live if c.get("lts")]
+    if live:
+        shown = (lts or live)[:3]
+        bits.append("supported: " + ", ".join(f"{c['cycle']}" + (f" (until {c['eol']})" if c.get("eol") else "") for c in shown))
+    elif fact.get("cycles"):
+        bits.append("NO SUPPORTED VERSION")
+    elif fact.get("latest_release"):
+        bits.append(f"newest {fact['latest_release']} ({fact.get('released_on')})")
+    if fact.get("licence") and fact["licence"] != "NOASSERTION":
+        bits.append(fact["licence"])
+    if fact.get("archived"):
+        bits.append("PROJECT ARCHIVED")
+    if fact.get("price_text"):
+        old = is_stale(fact.get("price_checked_on"), 90)
+        bits.append(f"price {fact['price_text']} (read {fact.get('price_checked_on')}{', OLD: check the page again' if old else ''})")
+    elif fact.get("pricing_url"):
+        bits.append(f"price: see {fact['pricing_url']}")
+    link = fact.get("site") or ""
+    return f"{fact['product']}: " + "; ".join(bits + ([link] if link else []))
 
 
 def query_kb(
@@ -110,9 +155,8 @@ def query_kb(
     else:
         files = sorted(kb_dir.glob("*.md"))
 
-    matches: list[dict[str, str]] = []
-    stale_files: list[str] = []
-    verified_dates: dict[str, str | None] = {}
+    matches: list[dict[str, Any]] = []
+    facts_date, facts = load_facts(kb_dir)
 
     q_terms = [t.lower() for t in (query or "").split() if t.strip()]
     tier_low = (tier or "").lower().strip()
@@ -120,12 +164,7 @@ def query_kb(
     for fpath in files:
         if not fpath.is_file():
             continue
-        vdate, rows = parse_kb_file(fpath)
-        verified_dates[fpath.name] = vdate
-        if is_stale(vdate):
-            stale_files.append(f"{fpath.name} (verified {vdate or 'unknown'})")
-
-        for r in rows:
+        for r in parse_kb_file(fpath):
             haystack = " ".join([r["section"], r["name"], r["type"], r["main_use"], r["model"], r["license_and_gotcha"]]).lower()
             if q_terms and not all(t in haystack for t in q_terms):
                 continue
@@ -139,24 +178,24 @@ def query_kb(
             if permissive_only and (
                 "⚠️" in r["license_and_gotcha"]
                 or "open source" not in model_low
-                or any(k in r["license_and_gotcha"].lower() for k in ("agpl", "sspl", "bsl", "gpl", "proprietary", "eol", "commercial"))
+                or any(k in r["license_and_gotcha"].lower() for k in ("agpl", "sspl", "bsl", "busl", "gpl", "fsl", "rsal", "elastic", "sustainable", "proprietary", "eol", "commercial"))
             ):
                 continue
-            matches.append(r)
+            matches.append({**r, "facts": [describe_fact(f) for f in facts.get((r["file"], r["name"]), [])]})
 
     return {
+        "facts_fetched": facts_date,
         "total_matches": len(matches),
         "returned": min(len(matches), limit),
-        "stale_warnings": stale_files,
-        "verified_dates": verified_dates,
+        "stale": is_stale(facts_date),
         "results": matches[:limit],
     }
 
 
 def format_markdown(res: dict[str, Any]) -> str:
     lines = [f"### Local KB Results ({res['returned']} of {res['total_matches']} matches — 0 web-search tokens)"]
-    if res["stale_warnings"]:
-        lines.append(f"> **[STALE >180d — re-verify before purchase]:** {', '.join(res['stale_warnings'])}")
+    if res["stale"]:
+        lines.append(f"> **OLD: last checked {res['facts_fetched'] or 'never'}. Run `scripts/refresh_kb.py`, or check the official page before you decide.**")
     if not res["results"]:
         lines.append("_No local KB matches found. Broaden query or fall back to live web search._")
         return "\n".join(lines)
@@ -167,13 +206,17 @@ def format_markdown(res: dict[str, Any]) -> str:
         lines.append(
             f"| **{r['name']}** | {r['type']} | {r['main_use']} | {r['model']} | {r['license_and_gotcha']} |"
         )
+    known = [(r["name"], r["facts"]) for r in res["results"] if r["facts"]]
+    if known:
+        lines += ["", f"Checked facts (fetched {res['facts_fetched']} from official sources):"]
+        lines += [f"- {line}" for _, entries in known for line in entries]
     return "\n".join(lines)
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Search local pre-researched tech KB (zero web-search tokens).")
-    parser.add_argument("--domain", type=str, help="Domain filter (caching, databases, comms, network, hosting, security, ai, observability, etc.)")
-    parser.add_argument("--query", "-q", type=str, help="Space-separated keywords to match (e.g. 'vector', 'in-memory', 'postgres', 'cdn')")
+    parser.add_argument("--domain", type=str, help="databases, caching, comms, messaging, network, hosting, ownserver, frameworks, security, observability, ai")
+    parser.add_argument("--query", "-q", nargs="+", default=[], help="Space-separated keywords to match (e.g. 'vector', 'in-memory', 'postgres', 'cdn')")
     parser.add_argument("--tier", type=str, choices=["oss", "paid", "free"], help="Filter by Open Source / Paid / Free")
     parser.add_argument("--permissive-only", action="store_true", help="Exclude AGPL/SSPL/BSL/GPL/Proprietary/EOL entries")
     parser.add_argument("--limit", type=int, default=15, help="Max rows to print (default: 15)")
@@ -183,7 +226,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         res = query_kb(
             domain=args.domain,
-            query=args.query,
+            query=" ".join(args.query),
             tier=args.tier,
             permissive_only=args.permissive_only,
             limit=args.limit,

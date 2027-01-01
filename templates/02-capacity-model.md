@@ -18,7 +18,15 @@
 
 - **First Predicted Bottleneck at 10× Load:** `<e.g., DB read CPU / egress / LLM tokens>`
 
-## 2. Targets: SLO, Latency, RPO & RTO
+## 2. Server Size
+| Server | vCPU | Memory | Disk | Runs on |
+|---|---|---|---|---|
+| Live | `<n>` | `<n> GB` | `<n> GB` | `<approved place>` |
+| Test | `<n>` | `<n> GB` | `<n> GB` | `<place>` |
+
+*Event or site: also paste the "Can the desks serve everyone?" table from `capacity_estimator.py`.*
+
+## 3. Targets: SLO, Latency, RPO & RTO
 | Target | Value | Evidence |
 |---|---|---|
 | Availability SLO | `<99.5% / 99.9% / 99.95%>` | `Assumed` |
@@ -26,7 +34,7 @@
 | RPO (Max Acceptable Data Loss) | `<e.g., ≤ 5 min>` | `Assumed` |
 | RTO (Max Acceptable Recovery Time) | `<e.g., ≤ 1 hour>` | `Assumed` |
 
-## 3. Preliminary Unit Economics (Cost per 1,000 MAU)
+## 4. Preliminary Unit Economics (Cost per 1,000 MAU)
 | Scale | Est. Monthly Infra + AI Range | Cost / 1K MAU | Margin Risk |
 |---|---|---|---|
 | `1×` (Launch) | `$<low>–$<high>` | `$<val>` | `<Low/Med/High>` |

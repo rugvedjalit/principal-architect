@@ -1,6 +1,7 @@
 # KB: Load Balancers, API Gateways, DB Poolers & Networking
 
-*Verified: `2026-12-30` | Use locally via `scripts/lookup_kb.py --domain network` — no web search needed.*
+*Official links, licences, releases and support dates are machine-checked by `scripts/refresh_kb.py` (dates in `kb/facts.json`). "Main use" and advice are our judgement.* 
+*Use locally via `scripts/lookup_kb.py --domain network` — no web search needed.*
 
 ## 1. L7 Reverse Proxies, Load Balancers & API Gateways
 | Name | Type | Main Use | Open Source / Paid | License & Gotcha |
@@ -28,7 +29,7 @@
 | Name | Type | Main Use | Open Source / Paid | License & Gotcha |
 |---|---|---|---|---|
 | **PgBouncer** | Postgres Connection Pooler | Transaction-mode pooling for serverless or >50 app connections | Open Source | **ISC** (#1 default Postgres pooler; lightweight C) |
-| **PgCat / Odyssey** | Postgres Pooler + Read/Write LB | Sharding, read-replica query splitting & multi-threaded pooling | Open Source | **MIT / BSD-3** (add when introducing Postgres read replicas) |
+| **PgCat / Odyssey** | Postgres Pooler + Read/Write LB | Sharding, read-replica query splitting & multi-threaded pooling | Open Source | **MIT / BSD-3** (only with Postgres read replicas; PgCat has had little activity since early 2025, check before choosing) |
 | **Supavisor** | Cloud-Native Postgres Pooler | Multi-tenant high-concurrency Postgres pooling (Elixir) | Open Source + Supabase | **Apache-2.0** |
 | **ProxySQL** | MySQL Pooler & Query Router | Read/write splitting, connection multiplexing & caching for MySQL | Open Source + Paid | **GPLv3** |
 | **AWS RDS Proxy** | Managed DB Pooler | Serverless Lambda → RDS Postgres/MySQL pooling & fast failover | Paid | Managed AWS (zero ops; costs per vCPU) |
@@ -36,6 +37,6 @@
 ## 4. Private Networking, VPN & Service Mesh
 | Name | Type | Main Use | Open Source / Paid | License & Gotcha |
 |---|---|---|---|---|
-| **WireGuard / Tailscale** | Encrypted Mesh VPN | Zero-trust operator access to private DBs & internal admin tools | Open Source + Paid | **GPLv2 / BSD-3** (far safer than exposing SSH/DB ports!) |
+| **WireGuard / Tailscale** | Encrypted Mesh VPN | Zero-trust operator access to private DBs & internal admin tools | Open Source + Paid | **GPLv2 / BSD-3** (Tailscale's free plan is non-commercial only; far safer than exposing SSH/DB ports!) |
 | **Cloudflare Tunnel** | Outbound Zero-Trust Tunnel | Expose origin apps with zero open inbound firewall ports | Free Tier + Paid | **Apache-2.0** (`cloudflared`) + Cloudflare edge |
 | **Cilium / Istio / Linkerd** | K8s eBPF CNI / Service Mesh | mTLS, traffic shaping & East–West LB in large K8s clusters | Open Source | **Apache-2.0** (**Tier 3 K8s only** — never add early!) |

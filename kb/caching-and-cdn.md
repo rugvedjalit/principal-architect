@@ -1,6 +1,7 @@
 # KB: Caching, In-Memory Data Grids, HTTP Proxy Cache & CDN
 
-*Verified: `2026-12-30` | Use locally via `scripts/lookup_kb.py --domain caching` — no web search needed.*
+*Official links, licences, releases and support dates are machine-checked by `scripts/refresh_kb.py` (dates in `kb/facts.json`). "Main use" and advice are our judgement.* 
+*Use locally via `scripts/lookup_kb.py --domain caching` — no web search needed.*
 
 ## 1. Popular In-Memory Key-Value Caches
 | Name | Type | Main Use | Open Source / Paid | License & Gotcha |
@@ -26,15 +27,15 @@
 | **Apache Ignite** | Distributed In-Memory Platform | Large-scale distributed caching, SQL & in-memory computing | Open Source | **Apache-2.0** (heavy ops; Tier 3 / JVM enterprise) |
 | **Infinispan** | Distributed In-Memory Cache | Java/Quarkus distributed key-value caching & data grid | Open Source | **Apache-2.0** |
 | **Apache Geode** | Distributed In-Memory Data Grid | Low-latency enterprise distributed data caching | Open Source | **Apache-2.0** (heavyweight; legacy/enterprise) |
-| **Oracle Coherence** | Distributed In-Memory Data Grid | Mission-critical enterprise Java/Oracle caching | Commercial | Proprietary (high license cost; Oracle estates only) |
+| **Oracle Coherence** | Distributed In-Memory Data Grid | Mission-critical enterprise Java/Oracle caching | Commercial + Open Source edition | Proprietary (Enterprise) / **UPL-1.0** (Community Edition); sensible only for Java/Oracle estates |
 | **Ristretto / Otter (Go)** | Local In-Memory Cache | High-concurrency Go in-process caching | Open Source | **Apache-2.0 / MIT** |
 | **Moka (Rust)** | Local In-Memory Cache | Caffeine-inspired concurrent Rust in-process cache | Open Source | **MIT / Apache-2.0** |
-| **lru-cache (Node/TS)** | Local In-Memory Cache | Fast bounded LRU caching inside Node.js/Bun services | Open Source | **ISC** (always set `max` & `ttl` to avoid OOM) |
+| **lru-cache (Node/TS)** | Local In-Memory Cache | Fast bounded LRU caching inside Node.js/Bun services | Open Source | **BlueOak-1.0.0** (permissive; always set `max` & `ttl` to avoid OOM) |
 
 ## 3. HTTP Reverse Proxy Caches & CDNs (Edge Cache)
 | Name | Type | Main Use | Open Source / Paid | License & Gotcha |
 |---|---|---|---|---|
-| **Varnish Cache** | HTTP Reverse Proxy Cache | Ultra-fast website & public API response caching (VCL) | Open Source + Commercial | **BSD-2** (OSS) / Commercial Enterprise (TLS needs front proxy) |
+| **Varnish / Vinyl Cache** | HTTP Reverse Proxy Cache | Ultra-fast website & public API response caching (VCL) | Open Source + Commercial | **BSD-2**. The open-source project now continues as **Vinyl Cache** (old GitHub repo archived); the Varnish name is the commercial product. Check which one you install; TLS needs a front proxy |
 | **Nginx Proxy Cache** | HTTP Reverse Proxy Cache | Micro-caching hot public GET endpoints & static files | Open Source + Paid Plus | **BSD-2** (already in stack for many VPS setups) |
 | **Apache Traffic Server** | HTTP Reverse Proxy Cache | High-throughput edge/origin HTTP caching | Open Source | **Apache-2.0** |
 | **Cloudflare CDN** | CDN / Edge Cache | Global static/API caching, DDoS, WAF, zero-egress pairing w/ R2 | Free Tier + Paid | Proprietary SaaS (best default free+paid tier for most apps) |

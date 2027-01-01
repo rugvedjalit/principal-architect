@@ -7,6 +7,15 @@ integrity, multi-tenancy, zero-downtime migration rules, and data lifecycle.
 **Load:** [../references/databases-and-storage.md](../references/databases-and-storage.md)
 and [../references/hosting-oss-scorecard.md](../references/hosting-oss-scorecard.md).
 
+> **The plan is already approved.** Work out the details of the technology, server
+> and screens in `project.json`; do not choose again. If something must change,
+> follow "When a new fact arrives" in [gates-and-changes](../protocol/gates-and-changes.md).
+>
+> **Small project (Tier 1):** write only "Data" and "Actions that must never go wrong" in `03-DESIGN.md`
+> ([design](../templates/small-design.md), [security and operations](../templates/small-security-and-operations.md)).
+> Needed: steps 4.3 to 4.5. Skip: multi-tenancy (unless several organisations share the system), ERD.
+> The "Exit Deliverable" files below are for Tier 2 and 3.
+
 ---
 
 ## Step 4.1 — Map Hidden Data Workloads → Database Types (Gap-Filler)

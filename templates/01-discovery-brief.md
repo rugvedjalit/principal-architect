@@ -5,6 +5,8 @@
 - **Triggered Cross-Cutting Modes:** `None` | `AI/LLM` | `Brownfield`
 - **Date:** `<YYYY-MM-DD>` | **Owner:** `<name/role>`
 
+*Take everything from `docs/project.json`; do not add requirements here.*
+
 ## 1. Product Purpose & Core User Journeys
 - **Problem Statement:** `<1-2 sentences>`
 - **Target Users:** `<personas & geography>`
@@ -23,6 +25,7 @@
 | Target Launch | `<date>` | `Verified` / `Assumed` |
 | Monthly Infra Budget Ceiling | `$<amount>/mo` | `Verified` / `Assumed` |
 | Team Size & Ops Comfort | `<devs, comfort level>` | `Verified` / `Assumed` |
+| Server / Cloud They Already Own | `<size, place, or none>` | `<question id>` |
 | Ecosystem Preference | `OSS Self-Hosted` / `Managed-OSS` / `Paid SaaS` / `Hybrid` | `Verified` / `Assumed` |
 | Monetization Model | `None` / `Subscription` / `Usage` / `One-Time` / `Marketplace` | `Verified` / `Assumed` |
 | Regulatory / Residency Flags | `<GDPR / PCI / HIPAA / None>` *(confirm w/ counsel)* | `Assumed` |

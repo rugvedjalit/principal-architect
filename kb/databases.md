@@ -1,6 +1,7 @@
 # KB: Databases & Storage Options (All Major Models)
 
-*Verified: `2026-12-30` | Use locally via `scripts/lookup_kb.py --domain databases` — no web search needed.*
+*Official links, licences, releases and support dates are machine-checked by `scripts/refresh_kb.py` (dates in `kb/facts.json`). "Main use" and advice are our judgement.* 
+*Use locally via `scripts/lookup_kb.py --domain databases` — no web search needed.*
 
 ## 1. Relational & Distributed SQL (OLTP)
 | Name | Type | Main Use | Open Source / Paid | License & Gotcha |
@@ -10,8 +11,8 @@
 | **SQLite / LibSQL (Turso)** | Embedded / Edge SQL | Mobile, desktop, CLI, tiny single-node or edge-replicated apps | Open Source + Managed | **Public Domain / MIT** (single-writer lock; WAL mode + Litestream backups) |
 | **Neon / Supabase** | Managed Serverless Postgres | Fast launch, branching, pooling, auth/storage add-ons | Free Tier + Paid Cloud | Managed OSS Postgres (easy exit via standard `pg_dump`/logical rep) |
 | **AWS RDS / Aurora / Cloud SQL** | Managed Relational DB | Production Multi-AZ Postgres/MySQL with automated PITR | Paid | Managed Cloud (Aurora = proprietary storage, higher cost; standard RDS = lower lock-in) |
-| **CockroachDB** | Distributed SQL (NewSQL) | Multi-region strong ACID SQL surviving region outages | Source-Available + Paid | **⚠️ Enterprise/BSL** (complex ops; Tier 3 global scale only) |
-| **YugabyteDB / TiDB** | Distributed SQL (NewSQL) | Horizontally sharded Postgres- or MySQL-compatible SQL | Open Source + Paid Cloud | **Apache-2.0** (use only after hitting single-node PG/MySQL ceiling) |
+| **CockroachDB** | Distributed SQL (NewSQL) | Multi-region strong ACID SQL surviving region outages | Source-Available + Paid | **⚠️ CockroachDB Software License** (not open source; complex ops; Tier 3 global scale only) |
+| **YugabyteDB / TiDB** | Distributed SQL (NewSQL) | Horizontally sharded Postgres- or MySQL-compatible SQL | Open Source + Paid Cloud | **Apache-2.0** core (YugabyteDB's management parts have another licence); use only after hitting single-node PG/MySQL ceiling) |
 | **Google Cloud Spanner** | Globally Distributed SQL | TrueTime global strong-consistency relational DB | Paid | Proprietary GCP (high minimum cost; Tier 3 only) |
 | **Oracle DB / SQL Server** | Enterprise Relational | Existing corporate ERP/legacy enterprise estates | Commercial | Proprietary (high per-core license cost; avoid for greenfield) |
 
@@ -44,15 +45,15 @@
 | **BigQuery / Snowflake** | Managed Cloud Data Warehouse | Enterprise BI & petabyte SQL analytics | Paid | Proprietary SaaS (watch accidental full-table scan bills!) |
 | **TimescaleDB** | Time-Series (Postgres ext) | Metrics, IoT, financial ticks with full SQL + hypertables | Open Source + Cloud | **Apache-2.0** (core) / **⚠️ TSL** (compression/advanced) |
 | **VictoriaMetrics / QuestDB** | Time-Series DB | Ultra-efficient metrics (Prometheus-compat) & finance ticks | Open Source + Enterprise | **Apache-2.0** (low RAM/disk footprint vs InfluxDB) |
-| **Neo4j / Memgraph / Apache AGE** | Graph DB | Deep multi-hop fraud rings, knowledge graphs, social | Open Source + Paid | **⚠️ GPLv3/Commercial** (Neo4j) / **Apache-2.0** (AGE on PG) |
-| **KurrentDB (EventStoreDB) / immudb** | Event Store / Ledger | Native Event Sourcing streams & cryptographic audit trails | Open Source + Paid | **Apache-2.0** (immudb) / **⚠️ FSL** (KurrentDB) |
+| **Neo4j / Memgraph / Apache AGE** | Graph DB | Deep multi-hop fraud rings, knowledge graphs, social | Open Source + Paid | **⚠️ GPLv3/Commercial** (Neo4j) / **⚠️ BSL 1.1** (Memgraph) / **Apache-2.0** (AGE on PG) |
+| **KurrentDB (EventStoreDB) / immudb** | Event Store / Ledger | Native Event Sourcing streams & cryptographic audit trails | Source-Available + Paid | **⚠️ BSL 1.1** (immudb) / **⚠️ Kurrent License v1** (KurrentDB). Not open source: an append-only PostgreSQL table covers most audit needs |
 
 ## 4. Object / Blob Storage (Files, Media, Backups)
 | Name | Type | Main Use | Open Source / Paid | License & Gotcha |
 |---|---|---|---|---|
 | **Cloudflare R2** | Managed S3-Compat Object Store | Media, uploads, backups with **$0 egress fees** | Free Tier (10GB) + Paid | Proprietary SaaS (best default for media-heavy cost control!) |
 | **AWS S3 / Google Cloud Storage** | Managed Object Storage | Industry-standard durable blob storage, lifecycle tiering | Paid | Proprietary Cloud (**watch $0.09/GB egress** — always front w/ CDN) |
-| **Backblaze B2 / Wasabi / DO Spaces** | Low-Cost S3-Compat Storage | Cheap off-host backups & media with low/free CDN egress | Paid (Low $/TB) | Managed S3-compatible (easy exit) |
+| **Backblaze B2 / Wasabi / DO Spaces** | Low-Cost S3-Compat Storage | Cheap off-host backups & media with low/free CDN egress | Paid (Low $/TB) | Managed S3-compatible (easy exit). Wasabi bills at least 1 TB a month and 90 days for each file, so it is a poor fit for small or daily rotating backups |
 | **SeaweedFS** | Distributed Object Storage | Self-hosted S3-compatible object & file store | Open Source + Enterprise | **Apache-2.0 (Core)** — top permissive self-hosted replacement for MinIO |
 | **Garage** | Lightweight S3 Object Store | Geo-distributed self-hosted S3 storage for small–mid clusters | Open Source | **⚠️ AGPLv3** (lean, active, popular MinIO replacement) |
-| **MinIO** | Object Storage | *(⚠️ Community Edition is **EOL / archived**)* | Proprietary (AIStor) | **DO NOT recommend MinIO OSS for greenfield** — use SeaweedFS, Garage, or R2 |
+| **MinIO** | Object Storage | *(⚠️ Community Edition is **EOL / archived**)* | Proprietary (AIStor) | **⚠️ AGPLv3** (old code). **DO NOT recommend MinIO OSS for greenfield** — use SeaweedFS, Garage, or R2 |

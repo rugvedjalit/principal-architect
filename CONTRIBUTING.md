@@ -3,9 +3,13 @@
 Thank you for helping keep this Principal-grade skill sharp, honest, and up to date!
 
 ## Ways to Contribute
-1. **Refresh the Local Tech KB (`kb/*.md`):** Update changed OSS licenses, EOL statuses, or new standout tools, and bump the `Verified: YYYY-MM-DD` date at the top of the updated file.
+1. **Refresh the local knowledge base:** edit the tables in `kb/*.md` and add the
+   official site, repository and pricing page to `kb/sources.json`. Add a price only
+   if you read it on the official page, with the date in `price_checked_on`. Then run
+   `GITHUB_TOKEN=... python3 scripts/refresh_kb.py`, which fetches licences, versions
+   and support dates into `kb/facts.json`. Never edit `facts.json` by hand.
 2. **Improve Signal Detection & Guardrails:** Add real-world production failure modes to `references/signals.md` or `protocol/prr-gate.md`.
-3. **Add Golden Benchmark Cases:** Extend `tests/golden_cases.md` with new anti-overengineering test scenarios.
+3. **Run trial cases:** follow `tests/golden_cases.md` with a real agent, and report what it did wrong. Every failure becomes a check or a test.
 4. **Enhance Zero-Dep CLIs:** Keep `scripts/*.py` strictly Python 3 standard-library only (zero `pip` dependencies).
 
 ## Design Rules for Pull Requests
@@ -13,6 +17,7 @@ Thank you for helping keep this Principal-grade skill sharp, honest, and up to d
 - **Respect Context Budgets:** Keep `SKILL.md` ≤ 180 lines and each stage playbook ≤ 220 lines.
 - **Run Self-Tests Before Opening a PR:**
   ```bash
-  python3 -m unittest discover -s tests -v
+  python3 -m unittest discover -s tests
+  python3 scripts/refresh_kb.py --check
   ```
 - **License & Attribution:** All contributions are submitted under Apache-2.0 (Section 5 of `LICENSE`). Retain `LICENSE` and `NOTICE` attributing original author **Rugved Jalit**.

@@ -2,8 +2,8 @@
 
 Do **not** create three separate redundant checklists. Use **one unified risk
 chain**: Stage 9 builds the **FMEA table**, which feeds the **8-Point Principal
-Red-Team PRR** in Stage 10, which produces the final **Go / Conditional Go /
-No-Go** verdict.
+Red-Team PRR** in Stage 10 (is the design ready to build?). Stage 12 repeats the
+points that need a running system and produces the launch verdict.
 
 ---
 
@@ -37,9 +37,15 @@ cite concrete evidence (`Verified` / `Assumed` / `Unverified`).
 
 ## 3. Verdict Rules
 
-- **`GO`:** Zero open `P0` findings; all launch-critical evidence labeled
-  `Verified`; `verify_handoff.py` exits `0`.
-- **`CONDITIONAL GO`:** Zero open `P0` findings; open `P1` items each have a
-  named human owner, mitigation, and expiry date (max 30 days).
-- **`NO-GO`:** Any unresolved `P0` finding, failed contract/secret check, or
-  unconfirmed One-Way Door assumption. List exact fixes required to re-run gate.
+`verify_handoff.py` prints the verdict. Do not write a different one.
+
+| Phase | Verdict | Meaning |
+|---|---|---|
+| `plan` | `READY TO BUILD` | Approvals are recorded, documents are complete and match the plan |
+| `plan` | `NOT READY` | Something listed must be fixed first |
+| `launch` | `GO` | The above, code matches the plan, every kind of proof ran and passed on this code |
+| `launch` | `CONDITIONAL GO` | Same, but the user agreed in their own words to skip a kind of proof |
+| `launch` | `NO-GO` | Anything else |
+
+An open `P0` is always `NO-GO`, even if the script passes: the script cannot
+judge design quality. Tell the user what you think as well as what it printed.

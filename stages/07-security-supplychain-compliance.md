@@ -6,6 +6,15 @@ every item that requires legal counsel or external audit.
 
 **Load:** [../references/security-auth-legal.md](../references/security-auth-legal.md).
 
+> **The plan is already approved.** Work out the details of the technology, server
+> and screens in `project.json`; do not choose again. If something must change,
+> follow "When a new fact arrives" in [gates-and-changes](../protocol/gates-and-changes.md).
+>
+> **Small project (Tier 1):** write only "Who may do what" and "Protecting data" in `08-SECURITY-AND-OPERATIONS.md`
+> ([design](../templates/small-design.md), [security and operations](../templates/small-security-and-operations.md)).
+> Needed: login, roles, secrets, privacy law and licences. Skip: SSO/OIDC, SBOM, workload identity.
+> The "Exit Deliverable" files below are for Tier 2 and 3.
+
 ---
 
 ## Step 7.1 — Authentication (AuthN) & Authorization (AuthZ)
@@ -19,6 +28,12 @@ every item that requires legal counsel or external audit.
   isolation); use **ABAC** or **ReBAC** only for complex attribute/document-sharing graphs.
 - **Default Deny:** Every endpoint enforces AuthN + AuthZ + object ownership check
   (**prevent BOLA / IDOR**, the #1 API vulnerability).
+
+- **Rate limits must fit the place:** in an office, camp or school hundreds of
+  people share one internet address. Limit by account, device or phone number, not
+  only by address, and read the real address behind a proxy correctly.
+- **First administrator:** created by a one-time setup command or link. No
+  default password anywhere.
 
 ## Step 7.2 — Secrets, Encryption & Production Access Hygiene
 - **Zero Secrets in Git:** Managed secret store (Infisical/OpenBao/AWS Secrets

@@ -6,10 +6,25 @@ local developer setup, and validate range-based FinOps + unit economics.
 
 **Load:** [../references/hosting-oss-scorecard.md](../references/hosting-oss-scorecard.md).
 
+> **The plan is already approved.** Work out the details of the technology, server
+> and screens in `project.json`; do not choose again. If something must change,
+> follow "When a new fact arrives" in [gates-and-changes](../protocol/gates-and-changes.md).
+>
+> **Small project (Tier 1):** write only "Server and start" and "Cost" in `08-SECURITY-AND-OPERATIONS.md`
+> ([design](../templates/small-design.md), [security and operations](../templates/small-security-and-operations.md)).
+> Needed: the approved server, exact start and update commands, real costs. Skip: staging clusters, canary releases, 3-year cost models.
+> The "Exit Deliverable" files below are for Tier 2 and 3.
+
 ---
 
 ## Step 8.1 — Compute & Hosting Selection (3-Tier + OSS Scorecard)
-Compare **Open-Source Self-Hosted** (VPS + Docker/Coolify/Kamal), **Managed
+**First: what does the user already own?** If they have a server, plan for it: the
+virtual machine to create, operating system, how people reach it (local network,
+fixed address, or a tunnel), https on that network, UPS, second internet line,
+backup to a different place, and who can enter the room. Use
+`lookup_kb.py --domain ownserver`. Recommend moving only with a concrete reason.
+
+Otherwise compare **Open-Source Self-Hosted** (VPS + Docker/Coolify/Kamal), **Managed
 Open-Source / Hybrid** (Fly.io, Managed Postgres, etc.), and **Paid Cloud/PaaS**
 (Railway/Render/Vercel, AWS ECS/Cloud Run) using the **OSS Health & Exit
 Scorecard** (license, CVE response, bus factor, HA/upgrade staffing cost, exit path).

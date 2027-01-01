@@ -605,18 +605,6 @@
   "price_checked_on": null
  },
  {
-  "row": "MinIO",
-  "product": "MinIO",
-  "kb_file": "databases.md",
-  "site": "https://min.io",
-  "repo": "minio/minio",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null,
-  "stopped": "the free edition is archived; use SeaweedFS, Garage or Cloudflare R2"
- },
- {
   "row": "Valkey",
   "product": "Valkey",
   "kb_file": "caching-and-cdn.md",
@@ -668,17 +656,6 @@
   "repo": "dragonflydb/dragonfly",
   "eol": null,
   "pricing_url": "https://dragonflydb.io/pricing",
-  "price_text": null,
-  "price_checked_on": null
- },
- {
-  "row": "KeyDB",
-  "product": "KeyDB",
-  "kb_file": "caching-and-cdn.md",
-  "site": "https://docs.keydb.dev",
-  "repo": "Snapchat/KeyDB",
-  "eol": null,
-  "pricing_url": null,
   "price_text": null,
   "price_checked_on": null
  },
@@ -787,17 +764,6 @@
   "kb_file": "caching-and-cdn.md",
   "site": "https://infinispan.org",
   "repo": "infinispan/infinispan",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null
- },
- {
-  "row": "Apache Geode",
-  "product": "Geode",
-  "kb_file": "caching-and-cdn.md",
-  "site": "https://geode.apache.org",
-  "repo": "apache/geode",
   "eol": null,
   "pricing_url": null,
   "price_text": null,
@@ -5502,18 +5468,6 @@
   "price_checked_on": null
  },
  {
-  "row": "Deno",
-  "product": "Deno",
-  "kb_file": "languages-frameworks.md",
-  "site": "https://deno.com",
-  "repo": "denoland/deno",
-  "eol": "deno",
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null,
-  "stopped": "its makers end development one year after 2026-10-09"
- },
- {
   "row": "Hono",
   "product": "Hono",
   "kb_file": "server-frameworks.md",
@@ -5547,45 +5501,11 @@
   "price_checked_on": null
  },
  {
-  "row": "hapi",
-  "product": "hapi",
-  "kb_file": "server-frameworks.md",
-  "site": "https://hapi.dev",
-  "repo": "hapijs/hapi",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null,
-  "release_tag": false
- },
- {
   "row": "AdonisJS",
   "product": "AdonisJS",
   "kb_file": "server-frameworks.md",
   "site": "https://adonisjs.com",
   "repo": "adonisjs/core",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null
- },
- {
-  "row": "Restify",
-  "product": "Restify",
-  "kb_file": "server-frameworks.md",
-  "site": "http://restify.com",
-  "repo": "restify/node-restify",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null
- },
- {
-  "row": "Polka",
-  "product": "Polka",
-  "kb_file": "server-frameworks.md",
-  "site": "https://github.com/lukeed/polka",
-  "repo": "lukeed/polka",
   "eol": null,
   "pricing_url": null,
   "price_text": null,
@@ -5608,17 +5528,6 @@
   "kb_file": "server-frameworks.md",
   "site": "https://h3.dev",
   "repo": "h3js/h3",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null
- },
- {
-  "row": "Sails.js",
-  "product": "Sails.js",
-  "kb_file": "server-frameworks.md",
-  "site": "https://sailsjs.com",
-  "repo": "balderdashy/sails",
   "eol": null,
   "pricing_url": null,
   "price_text": null,
@@ -5682,33 +5591,11 @@
   "price_checked_on": null
  },
  {
-  "row": "Egg.js",
-  "product": "Egg.js",
-  "kb_file": "server-frameworks.md",
-  "site": "https://eggjs.org",
-  "repo": "eggjs/egg",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null
- },
- {
   "row": "Total.js",
   "product": "Total.js",
   "kb_file": "server-frameworks.md",
   "site": "https://www.totaljs.com",
   "repo": "totaljs/framework5",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null
- },
- {
-  "row": "RedwoodJS (GraphQL)",
-  "product": "RedwoodJS (GraphQL)",
-  "kb_file": "server-frameworks.md",
-  "site": "https://docs.redwoodjs.com",
-  "repo": "redwoodjs/graphql",
   "eol": null,
   "pricing_url": null,
   "price_text": null,
@@ -5735,43 +5622,6 @@
   "pricing_url": null,
   "price_text": null,
   "price_checked_on": null
- },
- {
-  "row": "Fresh",
-  "product": "Fresh",
-  "kb_file": "server-frameworks.md",
-  "site": "https://usefresh.dev",
-  "repo": "freshframework/fresh",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null,
-  "stopped": "built for Deno, whose development is ending"
- },
- {
-  "row": "Oak",
-  "product": "Oak",
-  "kb_file": "server-frameworks.md",
-  "site": "https://oakserver.org",
-  "repo": "oakserver/oak",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null,
-  "release_tag": false,
-  "stopped": "no fixes any more, not even for security"
- },
- {
-  "row": "Aleph.js",
-  "product": "Aleph.js",
-  "kb_file": "server-frameworks.md",
-  "site": "https://github.com/alephjs/aleph.js",
-  "repo": "alephjs/aleph.js",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null,
-  "stopped": "no longer maintained"
  },
  {
   "row": "uWebSockets.js",
@@ -5865,18 +5715,6 @@
   "price_checked_on": null
  },
  {
-  "row": "Rakkas",
-  "product": "Rakkas",
-  "kb_file": "server-frameworks.md",
-  "site": "https://rakkasjs.org",
-  "repo": "rakkasjs/rakkasjs",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null,
-  "stopped": "no release since 2022"
- },
- {
   "row": "Flask",
   "product": "Flask",
   "kb_file": "server-frameworks.md",
@@ -5932,17 +5770,6 @@
   "price_checked_on": null
  },
  {
-  "row": "Sanic",
-  "product": "Sanic",
-  "kb_file": "server-frameworks.md",
-  "site": "https://sanic.dev",
-  "repo": "sanic-org/sanic",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null
- },
- {
   "row": "Falcon",
   "product": "Falcon",
   "kb_file": "server-frameworks.md",
@@ -5985,30 +5812,6 @@
   "pricing_url": null,
   "price_text": null,
   "price_checked_on": null
- },
- {
-  "row": "Tornado",
-  "product": "Tornado",
-  "kb_file": "server-frameworks.md",
-  "site": "https://www.tornadoweb.org",
-  "repo": "tornadoweb/tornado",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null,
-  "release_tag": false
- },
- {
-  "row": "Pyramid",
-  "product": "Pyramid",
-  "kb_file": "server-frameworks.md",
-  "site": "https://trypyramid.com",
-  "repo": "Pylons/pyramid",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null,
-  "release_tag": false
  },
  {
   "row": "Bottle",
@@ -6077,44 +5880,11 @@
   "price_checked_on": null
  },
  {
-  "row": "CakePHP",
-  "product": "CakePHP",
-  "kb_file": "server-frameworks.md",
-  "site": "https://cakephp.org",
-  "repo": "cakephp/cakephp",
-  "eol": "cakephp",
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null
- },
- {
-  "row": "Yii 2",
-  "product": "Yii 2",
-  "kb_file": "server-frameworks.md",
-  "site": "https://www.yiiframework.com",
-  "repo": "yiisoft/yii2",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null
- },
- {
   "row": "API Platform",
   "product": "API Platform",
   "kb_file": "server-frameworks.md",
   "site": "https://api-platform.com",
   "repo": "api-platform/core",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null
- },
- {
-  "row": "Phalcon",
-  "product": "Phalcon",
-  "kb_file": "server-frameworks.md",
-  "site": "https://phalcon.io",
-  "repo": "phalcon/cphalcon",
   "eol": null,
   "pricing_url": null,
   "price_text": null,
@@ -6141,30 +5911,6 @@
   "pricing_url": null,
   "price_text": null,
   "price_checked_on": null
- },
- {
-  "row": "Lumen",
-  "product": "Lumen",
-  "kb_file": "server-frameworks.md",
-  "site": "https://lumen.laravel.com",
-  "repo": "laravel/lumen-framework",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null,
-  "stopped": "archived; use Laravel"
- },
- {
-  "row": "Laminas MVC",
-  "product": "Laminas MVC",
-  "kb_file": "server-frameworks.md",
-  "site": "https://docs.laminas.dev/laminas-mvc/",
-  "repo": "laminas/laminas-mvc",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null,
-  "stopped": "security fixes only, then it ends; its makers say move to Mezzio"
  },
  {
   "row": "Quarkus",
@@ -6234,17 +5980,6 @@
   "price_checked_on": null
  },
  {
-  "row": "Dropwizard",
-  "product": "Dropwizard",
-  "kb_file": "server-frameworks.md",
-  "site": "https://www.dropwizard.io",
-  "repo": "dropwizard/dropwizard",
-  "eol": "dropwizard",
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null
- },
- {
   "row": "Jooby",
   "product": "Jooby",
   "kb_file": "server-frameworks.md",
@@ -6266,28 +6001,6 @@
   "price_text": null,
   "price_checked_on": null,
   "release_tag": "^\\d+(\\.\\d+)+$"
- },
- {
-  "row": "Play Framework",
-  "product": "Play Framework",
-  "kb_file": "server-frameworks.md",
-  "site": "https://www.playframework.com",
-  "repo": "playframework/playframework",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null
- },
- {
-  "row": "Grails",
-  "product": "Grails",
-  "kb_file": "server-frameworks.md",
-  "site": "https://grails.apache.org",
-  "repo": "apache/grails-core",
-  "eol": "grails",
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null
  },
  {
   "row": "Apache Pekko HTTP",
@@ -6322,19 +6035,6 @@
   "pricing_url": null,
   "price_text": null,
   "price_checked_on": null
- },
- {
-  "row": "Spark (Java)",
-  "product": "Spark (Java)",
-  "kb_file": "server-frameworks.md",
-  "site": "https://github.com/perwendel/spark",
-  "repo": "perwendel/spark",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null,
-  "release_tag": false,
-  "stopped": "no change since 2022"
  },
  {
   "row": "Go standard library (net/http)",
@@ -6459,62 +6159,6 @@
   "price_checked_on": null
  },
  {
-  "row": "Beego",
-  "product": "Beego",
-  "kb_file": "server-frameworks.md",
-  "site": "https://github.com/beego/beego",
-  "repo": "beego/beego",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null
- },
- {
-  "row": "Iris",
-  "product": "Iris",
-  "kb_file": "server-frameworks.md",
-  "site": "https://www.iris-go.com",
-  "repo": "kataras/iris",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null
- },
- {
-  "row": "Buffalo",
-  "product": "Buffalo",
-  "kb_file": "server-frameworks.md",
-  "site": "https://gobuffalo.io",
-  "repo": "gobuffalo/buffalo",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null
- },
- {
-  "row": "Gorilla mux",
-  "product": "Gorilla mux",
-  "kb_file": "server-frameworks.md",
-  "site": "https://gorilla.github.io",
-  "repo": "gorilla/mux",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null
- },
- {
-  "row": "Revel",
-  "product": "Revel",
-  "kb_file": "server-frameworks.md",
-  "site": "https://revel.github.io",
-  "repo": "revel/revel",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null,
-  "stopped": "no change since 2022"
- },
- {
   "row": "PocketBase",
   "product": "PocketBase",
   "kb_file": "server-frameworks.md",
@@ -6607,41 +6251,6 @@
   "release_tag": "^ntex-v"
  },
  {
-  "row": "Warp",
-  "product": "Warp",
-  "kb_file": "server-frameworks.md",
-  "site": "https://github.com/seanmonstar/warp",
-  "repo": "seanmonstar/warp",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null
- },
- {
-  "row": "Gotham",
-  "product": "Gotham",
-  "kb_file": "server-frameworks.md",
-  "site": "https://gotham.rs",
-  "repo": "gotham-rs/gotham",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null,
-  "release_tag": "^gotham-\\d"
- },
- {
-  "row": "Tide",
-  "product": "Tide",
-  "kb_file": "server-frameworks.md",
-  "site": "https://github.com/http-rs/tide",
-  "repo": "http-rs/tide",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null,
-  "stopped": "no release since 2021"
- },
- {
   "row": "Sinatra",
   "product": "Sinatra",
   "kb_file": "server-frameworks.md",
@@ -6686,18 +6295,6 @@
   "pricing_url": null,
   "price_text": null,
   "price_checked_on": null
- },
- {
-  "row": "Padrino",
-  "product": "Padrino",
-  "kb_file": "server-frameworks.md",
-  "site": "https://padrinorb.com",
-  "repo": "padrino/padrino-framework",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null,
-  "release_tag": false
  },
  {
   "row": "FastEndpoints",
@@ -6894,28 +6491,6 @@
   "price_checked_on": null
  },
  {
-  "row": "Oat++",
-  "product": "Oat++",
-  "kb_file": "server-frameworks.md",
-  "site": "https://oatpp.io",
-  "repo": "oatpp/oatpp",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null
- },
- {
-  "row": "Pistache",
-  "product": "Pistache",
-  "kb_file": "server-frameworks.md",
-  "site": "https://pistacheio.github.io/pistache/",
-  "repo": "pistacheio/pistache",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null
- },
- {
   "row": "Ring",
   "product": "Ring",
   "kb_file": "server-frameworks.md",
@@ -6972,18 +6547,6 @@
   "pricing_url": null,
   "price_text": null,
   "price_checked_on": null
- },
- {
-  "row": "Mojolicious",
-  "product": "Mojolicious",
-  "kb_file": "server-frameworks.md",
-  "site": "https://mojolicious.org",
-  "repo": "mojolicious/mojo",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null,
-  "release_tag": false
  },
  {
   "row": "Kemal",
@@ -7180,41 +6743,6 @@
   "price_checked_on": null
  },
  {
-  "row": "Ember.js",
-  "product": "Ember.js",
-  "kb_file": "web-ui-tools.md",
-  "site": "https://emberjs.com",
-  "repo": "emberjs/ember.js",
-  "eol": "emberjs",
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null
- },
- {
-  "row": "Gatsby",
-  "product": "Gatsby",
-  "kb_file": "web-ui-tools.md",
-  "site": "https://www.gatsbyjs.com",
-  "repo": "gatsbyjs/gatsby",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null,
-  "release_tag": "^gatsby@"
- },
- {
-  "row": "AngularJS",
-  "product": "AngularJS",
-  "kb_file": "web-ui-tools.md",
-  "site": "https://angularjs.org",
-  "repo": "angular/angular.js",
-  "eol": "angularjs",
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null,
-  "stopped": "no security fixes since January 2022"
- },
- {
   "row": "jQuery",
   "product": "jQuery",
   "kb_file": "web-ui-tools.md",
@@ -7224,18 +6752,6 @@
   "pricing_url": null,
   "price_text": null,
   "price_checked_on": null
- },
- {
-  "row": "Create React App",
-  "product": "Create React App",
-  "kb_file": "web-ui-tools.md",
-  "site": "https://create-react-app.dev",
-  "repo": "react/create-react-app",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null,
-  "stopped": "the React team ended it in February 2025"
  },
  {
   "row": "Docusaurus",
@@ -7266,17 +6782,6 @@
   "kb_file": "web-ui-tools.md",
   "site": "https://www.11ty.dev",
   "repo": "11ty/buildawesome",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null
- },
- {
-  "row": "Jekyll",
-  "product": "Jekyll",
-  "kb_file": "web-ui-tools.md",
-  "site": "https://jekyllrb.com",
-  "repo": "jekyll/jekyll",
   "eol": null,
   "pricing_url": null,
   "price_text": null,
@@ -7588,17 +7093,6 @@
   "release_tag": false
  },
  {
-  "row": "styled-components",
-  "product": "styled-components",
-  "kb_file": "web-ui-tools.md",
-  "site": "https://styled-components.com",
-  "repo": "styled-components/styled-components",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null
- },
- {
   "row": "TanStack Query",
   "product": "TanStack Query",
   "kb_file": "web-ui-tools.md",
@@ -7677,18 +7171,6 @@
   "price_text": null,
   "price_checked_on": null,
   "release_tag": "^(pinia@|v\\d)"
- },
- {
-  "row": "Recoil",
-  "product": "Recoil",
-  "kb_file": "web-ui-tools.md",
-  "site": null,
-  "repo": "facebookexperimental/Recoil",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null,
-  "stopped": "the repository is archived"
  },
  {
   "row": "XState",
@@ -8194,17 +7676,6 @@
   "price_checked_on": null
  },
  {
-  "row": "Objection.js",
-  "product": "Objection.js",
-  "kb_file": "data-access-tools.md",
-  "site": "https://vincit.github.io/objection.js/",
-  "repo": "Vincit/objection.js",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null
- },
- {
   "row": "SQLAlchemy",
   "product": "SQLAlchemy",
   "kb_file": "data-access-tools.md",
@@ -8649,18 +8120,6 @@
   "pricing_url": null,
   "price_text": null,
   "price_checked_on": null
- },
- {
-  "row": "Protractor",
-  "product": "Protractor",
-  "kb_file": "testing-quality-tools.md",
-  "site": null,
-  "repo": "angular/protractor",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null,
-  "stopped": "ended in 2023"
  },
  {
   "row": "BrowserStack / Sauce Labs / TestMu AI (was LambdaTest)",
@@ -9612,18 +9071,6 @@
   "price_checked_on": null
  },
  {
-  "row": "Apache Hadoop",
-  "product": "Apache Hadoop",
-  "kb_file": "data-ai-tools.md",
-  "site": "https://hadoop.apache.org",
-  "repo": "apache/hadoop",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null,
-  "release_tag": false
- },
- {
   "row": "Databricks",
   "product": "Databricks",
   "kb_file": "data-ai-tools.md",
@@ -9703,17 +9150,6 @@
   "price_text": null,
   "price_checked_on": null,
   "release_tag": false
- },
- {
-  "row": "Redash",
-  "product": "Redash",
-  "kb_file": "data-ai-tools.md",
-  "site": "https://redash.io",
-  "repo": "getredash/redash",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null
  },
  {
   "row": "Streamlit",
@@ -10175,19 +9611,6 @@
   "price_checked_on": null
  },
  {
-  "row": "Flowise",
-  "product": "Flowise",
-  "kb_file": "data-ai-tools.md",
-  "site": null,
-  "repo": "FlowiseAI/Flowise",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null,
-  "release_tag": "^flowise@",
-  "stopped": "development ended in July 2026 and the repository is archived"
- },
- {
   "row": "Open WebUI",
   "product": "Open WebUI",
   "kb_file": "data-ai-tools.md",
@@ -10269,17 +9692,6 @@
   "release_tag": false
  },
  {
-  "row": "Firebird",
-  "product": "Firebird",
-  "kb_file": "databases-more.md",
-  "site": "https://firebirdsql.org",
-  "repo": "FirebirdSQL/firebird",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null
- },
- {
   "row": "H2",
   "product": "H2",
   "kb_file": "databases-more.md",
@@ -10306,17 +9718,6 @@
   "product": "SAP HANA",
   "kb_file": "databases-more.md",
   "site": "https://www.sap.com/products/data-cloud/hana.html",
-  "repo": null,
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null
- },
- {
-  "row": "Microsoft Access",
-  "product": "Microsoft Access",
-  "kb_file": "databases-more.md",
-  "site": "https://www.microsoft.com/microsoft-365/access",
   "repo": null,
   "eol": null,
   "pricing_url": null,
@@ -10436,17 +9837,6 @@
   "price_checked_on": null
  },
  {
-  "row": "RethinkDB",
-  "product": "RethinkDB",
-  "kb_file": "databases-more.md",
-  "site": "https://rethinkdb.com",
-  "repo": "rethinkdb/rethinkdb",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null
- },
- {
   "row": "PouchDB",
   "product": "PouchDB",
   "kb_file": "databases-more.md",
@@ -10502,18 +9892,6 @@
   "pricing_url": null,
   "price_text": null,
   "price_checked_on": null
- },
- {
-  "row": "Apache HBase",
-  "product": "Apache HBase",
-  "kb_file": "databases-more.md",
-  "site": "https://hbase.apache.org",
-  "repo": "apache/hbase",
-  "eol": "apache-hbase",
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null,
-  "release_tag": false
  },
  {
   "row": "Google Cloud Bigtable",
@@ -10582,18 +9960,6 @@
   "price_text": null,
   "price_checked_on": null,
   "release_tag": false
- },
- {
-  "row": "Fauna",
-  "product": "Fauna",
-  "kb_file": "databases-more.md",
-  "site": null,
-  "repo": null,
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null,
-  "stopped": "the service closed on 2025-05-30"
  },
  {
   "row": "Apache Solr",
@@ -10808,17 +10174,6 @@
   "price_checked_on": null
  },
  {
-  "row": "Dgraph",
-  "product": "Dgraph",
-  "kb_file": "databases-more.md",
-  "site": "https://dgraph.io",
-  "repo": "dgraph-io/dgraph",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null
- },
- {
   "row": "JanusGraph",
   "product": "JanusGraph",
   "kb_file": "databases-more.md",
@@ -10850,18 +10205,6 @@
   "pricing_url": null,
   "price_text": null,
   "price_checked_on": null
- },
- {
-  "row": "Amazon QLDB",
-  "product": "Amazon QLDB",
-  "kb_file": "databases-more.md",
-  "site": "https://aws.amazon.com/qldb/",
-  "repo": null,
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null,
-  "stopped": "support ended on 2025-07-31"
  },
  {
   "row": "Ceph",
@@ -11019,17 +10362,6 @@
   "price_checked_on": null
  },
  {
-  "row": "Heroku",
-  "product": "Heroku",
-  "kb_file": "platform-more.md",
-  "site": "https://www.heroku.com",
-  "repo": null,
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null
- },
- {
   "row": "Northflank",
   "product": "Northflank",
   "kb_file": "platform-more.md",
@@ -11063,34 +10395,11 @@
   "price_checked_on": null
  },
  {
-  "row": "AWS App Runner",
-  "product": "AWS App Runner",
-  "kb_file": "platform-more.md",
-  "site": "https://aws.amazon.com/apprunner/",
-  "repo": null,
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null,
-  "stopped": "AWS takes no new customers"
- },
- {
   "row": "Azure App Service",
   "product": "Azure App Service",
   "kb_file": "platform-more.md",
   "site": "https://azure.microsoft.com/products/app-service",
   "repo": null,
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null
- },
- {
-  "row": "CapRover",
-  "product": "CapRover",
-  "kb_file": "platform-more.md",
-  "site": "https://caprover.com",
-  "repo": "caprover/caprover",
   "eol": null,
   "pricing_url": null,
   "price_text": null,
@@ -11231,18 +10540,6 @@
   "price_checked_on": null
  },
  {
-  "row": "Ingress-NGINX",
-  "product": "Ingress-NGINX",
-  "kb_file": "platform-more.md",
-  "site": null,
-  "repo": "kubernetes/ingress-nginx",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null,
-  "stopped": "no security fixes since March 2026"
- },
- {
   "row": "Envoy Gateway",
   "product": "Envoy Gateway",
   "kb_file": "platform-more.md",
@@ -11285,18 +10582,6 @@
   "pricing_url": null,
   "price_text": null,
   "price_checked_on": null
- },
- {
-  "row": "Kaniko",
-  "product": "Kaniko",
-  "kb_file": "platform-more.md",
-  "site": null,
-  "repo": "GoogleContainerTools/kaniko",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null,
-  "stopped": "archived by Google in 2025"
  },
  {
   "row": "AWS CloudFormation / CDK",
@@ -11348,28 +10633,6 @@
   "kb_file": "platform-more.md",
   "site": "https://developer.hashicorp.com/packer",
   "repo": "hashicorp/packer",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null
- },
- {
-  "row": "Vagrant",
-  "product": "Vagrant",
-  "kb_file": "platform-more.md",
-  "site": "https://developer.hashicorp.com/vagrant",
-  "repo": "hashicorp/vagrant",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null
- },
- {
-  "row": "Puppet / Chef",
-  "product": "Puppet / Chef",
-  "kb_file": "platform-more.md",
-  "site": "https://www.puppet.com",
-  "repo": "puppetlabs/puppet",
   "eol": null,
   "pricing_url": null,
   "price_text": null,
@@ -11521,17 +10784,6 @@
   "price_checked_on": null
  },
  {
-  "row": "Drone / Harness",
-  "product": "Drone / Harness",
-  "kb_file": "platform-more.md",
-  "site": "https://www.drone.io",
-  "repo": "harness/harness",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null
- },
- {
   "row": "Dagger",
   "product": "Dagger",
   "kb_file": "platform-more.md",
@@ -11575,18 +10827,6 @@
   "pricing_url": null,
   "price_text": null,
   "price_checked_on": null
- },
- {
-  "row": "Visual Studio App Center",
-  "product": "Visual Studio App Center",
-  "kb_file": "platform-more.md",
-  "site": "https://learn.microsoft.com/appcenter/",
-  "repo": null,
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null,
-  "stopped": "closed on 2025-03-31"
  },
  {
   "row": "Supabase",
@@ -11647,17 +10887,6 @@
   "release_tag": false
  },
  {
-  "row": "Parse Platform",
-  "product": "Parse Platform",
-  "kb_file": "platform-more.md",
-  "site": "https://parseplatform.org",
-  "repo": "parse-community/parse-server",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null
- },
- {
   "row": "AWS AppSync",
   "product": "AWS AppSync",
   "kb_file": "platform-more.md",
@@ -11679,18 +10908,6 @@
   "price_text": null,
   "price_checked_on": null,
   "release_tag": "^next-auth@"
- },
- {
-  "row": "Passport",
-  "product": "Passport",
-  "kb_file": "security-payments-monitoring-more.md",
-  "site": "https://www.passportjs.org",
-  "repo": "jaredhanson/passport",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null,
-  "release_tag": false
  },
  {
   "row": "Logto",
@@ -12304,17 +11521,6 @@
   "price_checked_on": null
  },
  {
-  "row": "Nagios",
-  "product": "Nagios",
-  "kb_file": "security-payments-monitoring-more.md",
-  "site": "https://www.nagios.org",
-  "repo": "NagiosEnterprises/nagioscore",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null
- },
- {
   "row": "Checkmk",
   "product": "Checkmk",
   "kb_file": "security-payments-monitoring-more.md",
@@ -12358,18 +11564,6 @@
   "pricing_url": null,
   "price_text": null,
   "price_checked_on": null
- },
- {
-  "row": "Opsgenie",
-  "product": "Opsgenie",
-  "kb_file": "security-payments-monitoring-more.md",
-  "site": "https://www.atlassian.com/software/opsgenie",
-  "repo": null,
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null,
-  "stopped": "Atlassian switches it off on 2027-04-05 and deletes the data"
  },
  {
   "row": "Healthchecks.io",
@@ -12584,17 +11778,6 @@
   "release_tag": false
  },
  {
-  "row": "Joomla",
-  "product": "Joomla",
-  "kb_file": "security-payments-monitoring-more.md",
-  "site": "https://www.joomla.org",
-  "repo": "joomla/joomla-cms",
-  "eol": "joomla",
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null
- },
- {
   "row": "TYPO3",
   "product": "TYPO3",
   "kb_file": "security-payments-monitoring-more.md",
@@ -12616,18 +11799,6 @@
   "pricing_url": null,
   "price_text": null,
   "price_checked_on": null
- },
- {
-  "row": "Keystone",
-  "product": "Keystone",
-  "kb_file": "security-payments-monitoring-more.md",
-  "site": "https://keystonejs.com",
-  "repo": "keystonejs/keystone",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null,
-  "release_tag": false
  },
  {
   "row": "Decap CMS / Sveltia",
@@ -12696,18 +11867,6 @@
   "pricing_url": null,
   "price_text": null,
   "price_checked_on": null
- },
- {
-  "row": "Huginn",
-  "product": "Huginn",
-  "kb_file": "security-payments-monitoring-more.md",
-  "site": null,
-  "repo": "huginn/huginn",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null,
-  "release_tag": false
  },
  {
   "row": "Windmill",
@@ -12958,28 +12117,6 @@
   "kb_file": "messaging-more.md",
   "site": "https://zeromq.org",
   "repo": "zeromq/libzmq",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null
- },
- {
-  "row": "NSQ",
-  "product": "NSQ",
-  "kb_file": "messaging-more.md",
-  "site": "https://nsq.io",
-  "repo": "nsqio/nsq",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null
- },
- {
-  "row": "Beanstalkd",
-  "product": "Beanstalkd",
-  "kb_file": "messaging-more.md",
-  "site": "https://beanstalkd.github.io",
-  "repo": "beanstalkd/beanstalkd",
   "eol": null,
   "pricing_url": null,
   "price_text": null,
@@ -13276,17 +12413,6 @@
   "price_checked_on": null
  },
  {
-  "row": "VerneMQ",
-  "product": "VerneMQ",
-  "kb_file": "messaging-more.md",
-  "site": "https://vernemq.com",
-  "repo": "vernemq/vernemq",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null
- },
- {
   "row": "AWS IoT Core",
   "product": "AWS IoT Core",
   "kb_file": "messaging-more.md",
@@ -13487,19 +12613,6 @@
   "price_checked_on": null
  },
  {
-  "row": "Xamarin",
-  "product": "Xamarin",
-  "kb_file": "mobile-desktop-games-devices.md",
-  "site": "https://dotnet.microsoft.com/apps/xamarin",
-  "repo": "xamarin/Xamarin.Forms",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null,
-  "release_tag": false,
-  "stopped": "support ended in May 2024"
- },
- {
   "row": "Capacitor",
   "product": "Capacitor",
   "kb_file": "mobile-desktop-games-devices.md",
@@ -13517,29 +12630,6 @@
   "site": "https://ionicframework.com",
   "repo": "ionic-team/ionic-framework",
   "eol": "ionic",
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null
- },
- {
-  "row": "Apache Cordova",
-  "product": "Apache Cordova",
-  "kb_file": "mobile-desktop-games-devices.md",
-  "site": "https://cordova.apache.org",
-  "repo": "apache/cordova-android",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null,
-  "release_tag": false
- },
- {
-  "row": "NativeScript",
-  "product": "NativeScript",
-  "kb_file": "mobile-desktop-games-devices.md",
-  "site": "https://nativescript.org",
-  "repo": "NativeScript/NativeScript",
-  "eol": null,
   "pricing_url": null,
   "price_text": null,
   "price_checked_on": null
@@ -13641,17 +12731,6 @@
   "kb_file": "mobile-desktop-games-devices.md",
   "site": "https://neutralino.js.org",
   "repo": "neutralinojs/neutralinojs",
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null
- },
- {
-  "row": "Delphi / Lazarus",
-  "product": "Delphi / Lazarus",
-  "kb_file": "mobile-desktop-games-devices.md",
-  "site": "https://www.lazarus-ide.org",
-  "repo": null,
   "eol": null,
   "pricing_url": null,
   "price_text": null,
@@ -14117,40 +13196,6 @@
   "price_text": null,
   "price_checked_on": null,
   "release_tag": false
- },
- {
-  "row": "Perl",
-  "product": "Perl",
-  "kb_file": "languages-more.md",
-  "site": "https://www.perl.org",
-  "repo": "Perl/perl5",
-  "eol": "perl",
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null,
-  "release_tag": false
- },
- {
-  "row": "COBOL",
-  "product": "COBOL",
-  "kb_file": "languages-more.md",
-  "site": "https://gnucobol.sourceforge.io",
-  "repo": null,
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null
- },
- {
-  "row": "Visual Basic .NET / VB6",
-  "product": "Visual Basic .NET / VB6",
-  "kb_file": "languages-more.md",
-  "site": "https://learn.microsoft.com/dotnet/visual-basic/",
-  "repo": null,
-  "eol": null,
-  "pricing_url": null,
-  "price_text": null,
-  "price_checked_on": null
  },
  {
   "row": "Bash / PowerShell",

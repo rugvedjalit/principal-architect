@@ -7,7 +7,6 @@ One row for each tool in [`../security-payments-monitoring-more.md`](../security
 | Name | Where to use | When to use | Why, and what is better or worse than the others |
 |---|---|---|---|
 | **Auth.js (NextAuth)** | Existing Next.js apps | Already there, or no database for sessions | Many logins by Google and others; Better Auth has more for new work |
-| **Passport** | Existing Express apps | Only when it already runs | Very many login ways; you build the rest |
 | **Logto** | Products with several customers | Login pages for many apps | Nicer and lighter than Keycloak; younger |
 | **ZITADEL** | Software sold to companies | Each customer manages its own users | Customers and rights built in; licence AGPL |
 | **Casdoor** | Own login with many providers | Asian logins such as WeChat | Very many providers; check safety news |
@@ -78,12 +77,10 @@ One row for each tool in [`../security-payments-monitoring-more.md`](../security
 | **Fluent Bit** | On each server | Logs must go to one place | Uses very little memory, so it can run everywhere; Vector can change and split logs better |
 | **Vector** | On each server | Logs must be changed or split | Fast with clear rules; larger than Fluent Bit |
 | **Grafana Alloy** | On each server | You use Grafana | One collector for numbers, logs and traces instead of three; without Grafana the OpenTelemetry collector is more neutral |
-| **Nagios** | Existing set-ups | Only when it already runs | Thousands of checks; Zabbix is easier |
 | **Checkmk** | Many machines and switches | Network and servers together | Finds devices by itself; best parts are paid |
 | **Dynatrace** | Large companies | Very many services | Finds services and the cause of trouble by itself; high price, SigNoz is free but leaves the thinking to you |
 | **Amazon CloudWatch / Azure Monitor** | Apps on that cloud | Always as a base there | Already on; weak for reading over services |
 | **PagerDuty** | Teams on duty | Somebody must wake at night | Calls the next person if nobody answers; price per person |
-| **Opsgenie** | Only teams that still have it | Move before 5 April 2027, then the data is deleted | Not better any more: it is switched off; use PagerDuty or Better Stack |
 | **Healthchecks.io** | Backups, nightly jobs | Every job that may fail silently | Made for jobs that did not run, and its service watches from outside; Uptime Kuma can do it too on your own server |
 | **Gatus** | Small systems | Checks should be in git | All checks are in one file that can be reviewed in git; Uptime Kuma is easier because you click |
 | **Firebase Crashlytics** | Phone apps | Every store app | Free and good for phones; Sentry also covers the server |
@@ -113,10 +110,8 @@ One row for each tool in [`../security-payments-monitoring-more.md`](../security
 | **Sanity** | Media and marketing | Several people edit at once | Very flexible editor; content in its cloud |
 | **Contentful / Storyblok** | Large marketing teams | Many sites and languages | Proven (Contentful), visual editing (Storyblok); large price steps |
 | **Drupal** | Government, universities | Many roles and content kinds | Stronger rights than WordPress; harder |
-| **Joomla** | Existing sites | Only when it already runs | Between WordPress and Drupal; fewer helpers each year |
 | **TYPO3** | Companies in Germany | German agencies care for it | Strong for many sites; few people elsewhere |
 | **Wagtail** | Django sites | You have Django | Pleasant editor in Python; WordPress needs no developer |
-| **Keystone** | Existing projects | Only when it already runs | GraphQL from a data model; Payload is more active |
 | **Decap CMS / Sveltia** | Static sites | One or two editors | No server at all; not for many editors |
 | **Umbraco** | .NET sites | Agency works with .NET | Friendly editor in .NET; fewer themes |
 | **BookStack / Wiki.js / Outline** | Staff knowledge | Answers are lost in chats | BookStack is easiest, Outline looks best, Wiki.js is flexible |
@@ -128,7 +123,6 @@ One row for each tool in [`../security-payments-monitoring-more.md`](../security
 | **n8n** | Office automation | Programs must pass data to each other | Own server, no price per step as with Zapier; licence limits resale |
 | **Zapier / Make** | Small offices | Nobody technical | Most ready links; price grows with use |
 | **Activepieces** | Office automation | You want an open licence | Simple and MIT; fewer links than n8n |
-| **Huginn** | Private projects | You like to tinker | Can watch websites and act freely on your server; little activity, n8n is easier and more alive |
 | **Windmill** | Developer teams | Scripts need a button, a plan and rights | Real code with a screen; n8n is easier for others |
 | **Microsoft Power Automate** | Microsoft 365 companies | Mails, Teams and Excel | Already in many contracts; clumsy outside Microsoft |
 | **UiPath / Robocorp** | Offices with old programs | No API exists | Works like a hand on the screen; breaks when screens change |

@@ -26,8 +26,6 @@ One row for each tool in [`../messaging-more.md`](../messaging-more.md), which h
 | **Apache ActiveMQ / Artemis** | Java companies | Java programs speak JMS | Speaks the Java standard JMS fully; for new systems RabbitMQ is easier and better known |
 | **Apache RocketMQ** | Very busy shops in Asia | Order of messages matters at volume | Proven at huge sales days; help mostly Chinese |
 | **ZeroMQ** | Inside machines and programs | No broker allowed | Very fast direct links; nothing is stored |
-| **NSQ** | Existing Go systems | Only when it already runs | Very easy to run; NATS does the same and more, with more activity |
-| **Beanstalkd** | Existing systems | Only when it already runs | Tiny and steady; pg-boss needs no extra server at all |
 | **IBM MQ / Solace** | Banks | The bank demands it | Promise by contract that no message is lost, which banks ask for; expensive, RabbitMQ is free |
 | **Azure Event Hubs / Event Grid** | Azure apps | Streams (Hubs), notices (Grid) | Take very many events without a server and accept Kafka programs (Hubs); only on Azure |
 | **Amazon SNS / EventBridge** | AWS apps | One event, several receivers | No servers; SNS is simple, EventBridge has rules |
@@ -64,7 +62,6 @@ One row for each tool in [`../messaging-more.md`](../messaging-more.md), which h
 | **Mattermost / Rocket.Chat** | Staff chat | Slack is not allowed | On your server; free version has limits |
 | **Stream / Sendbird** | Chat in apps | Chat is not your main product | Finished chat in days; price jumps with users |
 | **HiveMQ** | Factories, cars | Company support for MQTT | Very reliable; Mosquitto is free for small |
-| **VerneMQ** | Existing systems | Only when it already runs | Spreads over several servers with an open licence; small team, EMQX and Mosquitto have more users |
 | **AWS IoT Core** | Devices on AWS | Thousands of devices and certificates | Each device has its own certificate and no broker must be run; price per message, Mosquitto is free |
 
 ## 5. Email and Messages to People

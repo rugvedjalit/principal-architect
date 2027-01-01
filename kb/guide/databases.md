@@ -59,4 +59,3 @@ One row for each tool in [`../databases.md`](../databases.md), which has the use
 | **Backblaze B2 / Wasabi / DO Spaces** | Backups (B2, Spaces), archives kept for long (Wasabi) | Price per TB matters most | Cheaper than S3 and speak the same language; Wasabi bills at least 1 TB and 90 days per file, so not for small or daily changing backups |
 | **SeaweedFS** | Own server or data centre | Files may not leave the house and there are very many small ones | Open licence and fast with small files; you must care for copies yourself |
 | **Garage** | Own servers in two or three places | Small team wants copies in several buildings | Light and made for weak links; fewer features than SeaweedFS |
-| **MinIO** | Only where the old free edition already runs | Until the files are moved | Was the easiest own S3 storage; the free edition is ended, use SeaweedFS, Garage or Cloudflare R2 |

@@ -16,7 +16,6 @@
 | **Sequelize** | ORM (Node) | Existing Sequelize apps | Open Source | **MIT** (looks for new maintainers; weaker typing than the newer ones) |
 | **Knex** | Query builder (Node) | Existing apps, simple migrations | Open Source | **MIT** (little typing; few changes) |
 | **Mongoose** | Models for MongoDB (Node) | Apps that already use MongoDB | Open Source | **MIT** (rules live in the app, not in the database) |
-| **Objection.js** | ORM on Knex (Node) | Existing apps | Open Source | **MIT** (in maintenance only) |
 
 ## 2. Python
 | Name | Type | Main Use | Open Source / Paid | License & Gotcha |

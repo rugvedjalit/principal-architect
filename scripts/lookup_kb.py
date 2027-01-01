@@ -141,6 +141,21 @@ def load_guide(fname: str, kb_dir: Path = KB_DIR) -> dict[str, dict[str, str]]:
     return guide
 
 
+def retired(name: str, kb_dir: Path = KB_DIR) -> dict[str, str] | None:
+    """An old tool that we took out of the tables, with what to use instead."""
+    try:
+        rows = json.loads((kb_dir / "retired.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+    def plain(text: str) -> str:  # "Yii 2", "Sails.js", "Apache Cordova" and "sails", "cordova" are one name
+        return re.sub(r"(\.?js|[\s\d.]+)$", "", re.sub(r" \(.*|^apache ", "", text.strip().lower()))
+
+    if plain(name) == "spark" and "java" not in name.lower():  # Apache Spark is alive, only the small Java framework is old
+        return None
+    return next((r for r in rows if plain(name) in {plain(n) for n in (r["name"], *r["name"].split(" / "))}), None)
+
+
 def is_stale(checked_on: str | None, max_age_days: int = 180) -> bool:
     if not checked_on:
         return True
@@ -260,6 +275,7 @@ def query_kb(
         "returned": min(len(matches), limit),
         "stale": is_stale(facts_date),
         "results": matches[:limit],
+        "retired": retired(query or "", kb_dir),
     }
 
 
@@ -267,8 +283,12 @@ def format_markdown(res: dict[str, Any], why: bool = False) -> str:
     lines = [f"### Local KB Results ({res['returned']} of {res['total_matches']} matches — 0 web-search tokens)"]
     if res["stale"]:
         lines.append(f"> **OLD: last checked {res['facts_fetched'] or 'never'}. Run `scripts/refresh_kb.py`, or check the official page before you decide.**")
-    if not res["results"]:
+    if res.get("retired"):
+        old = res["retired"]
+        lines.append(f"> **Do not start with {old['name']}** ({old.get('stopped') or 'old: a better choice exists'}). Use {old['use_instead']} instead.")
+    if not res["results"] and not res.get("retired"):
         lines.append("_No local KB matches found. Broaden query or fall back to live web search._")
+    if not res["results"]:
         return "\n".join(lines)
     lines.append("")
     lines.append("| Name | Type | Main Use | Open Source / Paid | License & Gotcha |")

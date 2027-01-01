@@ -11,7 +11,7 @@ description: >-
 license: Apache-2.0
 metadata:
   author: "Rugved Jalit"
-  version: "2.7.0"
+  version: "2.8.0"
   standard: "agentskills-v1"
 ---
 
@@ -122,8 +122,9 @@ data, backup, start and build sections are always needed.
    network, hosting, ownserver, languages, frameworks, ui, mobile, testing, security,
    payments, observability, analytics, ai, cms, automation, readymade. Each result shows its official source, licence, latest
    version, support end date and the date it was checked. Server frameworks of 20
-   languages: `--domain frameworks -q <language>`. Never start a new system on one
-   marked STOPPED, ENDING or QUIET; `check` refuses tools known to have no future.
+   languages: `--domain frameworks -q <language>`. Old tools are not in the
+   tables: a search for one (or [kb/retired.json](./kb/retired.json)) names what to use
+   instead, and `check` refuses it in a new plan.
 5. Name the **whole stack**, each part with its version and the date its security
    fixes end: UI framework, backend, database, and whatever else is really used
    (cache, files, login, web server, hosting, backup, tests). "React" without a

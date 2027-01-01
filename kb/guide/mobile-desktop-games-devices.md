@@ -10,11 +10,8 @@ One row for each tool in [`../mobile-desktop-games-devices.md`](../mobile-deskto
 | **SwiftUI** | iPhone apps | New iPhone app | Less code than UIKit; some special cases still need it |
 | **Kotlin Multiplatform / Compose Multiplatform** | Android and iPhone | Kotlin team, shared rules | Share logic and keep native screens; Flutter has more parts |
 | **.NET MAUI** | Phone and desktop | C# team | Reuses C# code and people; Flutter is smoother and has more users |
-| **Xamarin** | Only old phone apps | Until moved to .NET MAUI | Not better any more: no support since May 2024; .NET MAUI or Flutter for new apps |
 | **Capacitor** | Web app in the stores | You have a good web app | Nearly no new code; native feels better |
 | **Ionic Framework** | Phone-like web screens | Web team with Capacitor | Parts look like phone apps; check its future |
-| **Apache Cordova** | Existing apps | Only when it already runs | First of its kind; Capacitor is the follower |
-| **NativeScript** | Existing apps | Only when it already runs | Native parts from JavaScript; React Native is larger |
 | **Lynx** | Trying | You may take risks | Shows the first picture very quickly; much younger than React Native and Flutter |
 | **Unity / Flutter kiosk modes** | Counters, self-service | Device shows only your app | Together with the lock mode of Android, iOS or the device manager customers cannot leave the app; the app alone does not lock the device |
 
@@ -29,7 +26,6 @@ One row for each tool in [`../mobile-desktop-games-devices.md`](../mobile-deskto
 | **JavaFX** | Desktop programs in Java | Java team | Looks more modern than old Swing and stays in Java; fewer ready parts than web-based screens |
 | **Wails** | Desktop programs in Go | Go team with web screens | Small like Tauri, in Go instead of Rust |
 | **Neutralinojs** | Tiny tools | Very small download | Smaller than Electron; few functions |
-| **Delphi / Lazarus** | Existing programs | Only when it already runs | Forms are made very quickly; few new people know it, so new work is better in C# or as a web app |
 
 ## 3. Games and 3D
 

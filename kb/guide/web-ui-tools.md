@@ -20,15 +20,10 @@ One row for each tool in [`../web-ui-tools.md`](../web-ui-tools.md), which has t
 | **Inertia.js** | Laravel, Rails, Django with React or Vue | Modern screens, one team, no phone app | No API to build; a phone app needs one |
 | **Blazor** | Company web apps | Only C# people | No JavaScript needed; first load is larger than React |
 | **Vaadin** | Company web apps in Java | Only Java people, many forms | Screens in Java with good tables; not for public sites |
-| **Ember.js** | Existing Ember apps | Only when it already runs | Strong rules and careful updates; React has the people |
-| **Gatsby** | Existing Gatsby sites | Only when it already runs | Many data plugins; Astro is quicker and alive |
-| **AngularJS** | Only old sites | Move now, no security fixes since 2022 | Not better any more; use Angular, React or Vue |
 | **jQuery** | Existing sites, WordPress | A plugin needs it | Small help for old pages; browsers can do it today |
-| **Create React App** | Only old React projects | At the next larger change | Not better any more: ended by the React team; Vite is quicker and alive |
 | **Docusaurus** | Product documentation | Versions and search for documents | Versions ready, VitePress has none built in |
 | **VitePress** | Small documentation | Fast pages, Vue knowledge | Lighter and quicker than Docusaurus; but old versions of the documents and large menus need own work |
 | **Eleventy (Build Awesome)** | Simple static sites | You want plain HTML and full control | No framework sent to the visitor; Astro has more parts |
-| **Jekyll** | GitHub Pages sites | Existing Jekyll site | GitHub builds it for you; slow when large |
 
 ## 2. Ready Screen Parts (Component Libraries)
 
@@ -66,7 +61,6 @@ One row for each tool in [`../web-ui-tools.md`](../web-ui-tools.md), which has t
 | **UnoCSS** | Tailwind-like styling | You need own rules or very fast builds | More flexible than Tailwind; less help |
 | **vanilla-extract** | Design systems in TypeScript | Styles must be typed | Errors show while building and no cost in the browser |
 | **Emotion** | Apps with MUI | MUI brings it along | Styles beside the code; slower than CSS files |
-| **styled-components** | Existing React apps | Only when it already runs | Was the favourite; no new functions come |
 
 ## 4. Data, State and Forms on the Screen
 
@@ -79,7 +73,6 @@ One row for each tool in [`../web-ui-tools.md`](../web-ui-tools.md), which has t
 | **Jotai** | React apps | State of many small independent pieces | Updates only what uses a piece; Zustand is easier to grasp |
 | **MobX** | Apps with rich objects | Editors and planners | Little code for complex objects; changes are less visible |
 | **Pinia** | Vue apps | State shared by screens | Official and simple; no real rival in Vue |
-| **Recoil** | Only old React apps | Until you have moved away | Was early with small pieces of state; archived, Jotai works nearly the same |
 | **XState** | Order flows, wizards, devices | Many steps and forbidden ways | Impossible states cannot happen; too much for a form |
 | **RxJS** | Angular, live data | Many events must be combined | Strong for streams; hard for beginners |
 | **React Hook Form** | React forms | More than a few fields | Fast and little code; with Zod the checks are shared |

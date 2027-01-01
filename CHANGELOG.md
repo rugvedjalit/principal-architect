@@ -2,6 +2,18 @@
 
 Versions follow [Semantic Versioning](https://semver.org).
 
+## 2.8.0 (2027-01-02)
+
+### Removed
+- 83 old tools are out of the tables: projects that have ended (for example AngularJS, Deno, free
+  MinIO, Ingress-NGINX, Xamarin) and old ones with a better choice for new work (for example COBOL,
+  Hadoop, Joomla, Heroku, CakePHP). 1,089 rows are left. Older tools that many teams still use and
+  that are looked after stay (for example Jenkins, webpack, Jest, Express).
+
+### Added
+- `kb/retired.json`: the 83 names, each with what to use instead. A search for one says so, and
+  `check` refuses it in a plan unless `keep_because` explains it.
+
 ## 2.7.0 (2027-01-02)
 
 ### Added

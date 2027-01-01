@@ -14,11 +14,8 @@ The first choices are in [languages-frameworks.md](./languages-frameworks.md). S
 | **SwiftUI** | iPhone screens (Swift) | New iPhone, iPad and Mac apps | Free | Proprietary, free with Apple tools (needs a Mac; store account costs yearly) |
 | **Kotlin Multiplatform / Compose Multiplatform** | Shared code for Android, iPhone, desktop | Kotlin teams | Open Source | **Apache-2.0** (smaller choice of parts than Flutter) |
 | **.NET MAUI** | Phone and desktop apps (C#) | .NET teams | Open Source | **MIT** (smaller community than Flutter) |
-| **Xamarin** | Phone apps (C#) | None: move away | Open Source | **MIT** (**STOPPED: support ended in May 2024**; move to .NET MAUI) |
 | **Capacitor** | Puts a web app into a phone app | One web app also in the stores | Open Source | **MIT** (feels less native; stores may refuse a plain website) |
 | **Ionic Framework** | Phone-style web parts | Web teams with Capacitor | Open Source | **MIT** (the company stopped its paid products: check activity) |
-| **Apache Cordova** | Puts a web app into a phone app | Existing apps | Open Source | **Apache-2.0** (few changes: Capacitor for new work) |
-| **NativeScript** | Native apps (JavaScript) | Existing apps | Open Source | **MIT** (small community) |
 | **Lynx** | Native apps with web skills | Trying a newcomer from ByteDance | Open Source | **Apache-2.0** (young) |
 | **Unity / Flutter kiosk modes** | Fixed-use devices | Counters and self-service screens | Free | See the chosen tool (plan locking, updates and power cuts) |
 
@@ -32,7 +29,6 @@ The first choices are in [languages-frameworks.md](./languages-frameworks.md). S
 | **JavaFX** | Desktop programs (Java) | Java teams | Open Source | **GPL-2.0 with Classpath Exception** (few designers know it) |
 | **Wails** | Desktop programs (Go and web) | Go teams | Open Source | **MIT** (version 3 is the new main line: check which version is finished) |
 | **Neutralinojs** | Small desktop programs (web) | Very small tools | Open Source | **MIT** (few features) |
-| **Delphi / Lazarus** | Desktop programs (Pascal) | Existing programs | Open Source + Paid | **⚠️ GPL / LGPL with exception** for Lazarus, Delphi is paid (few developers) |
 
 ## 3. Games and 3D
 | Name | Type | Main Use | Open Source / Paid | License & Gotcha |

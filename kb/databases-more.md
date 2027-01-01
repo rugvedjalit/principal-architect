@@ -12,11 +12,9 @@ The first choices are in [databases.md](./databases.md). Start there. Come here 
 |---|---|---|---|---|
 | **MariaDB** | RDBMS | Existing MySQL-style apps, WordPress hosting | Open Source | **⚠️ GPL-2.0** (moves away from MySQL step by step: test before you swap) |
 | **Percona Server for MySQL** | RDBMS | MySQL with free extra tools | Open Source + Paid | **⚠️ GPL-2.0** (same rules as MySQL) |
-| **Firebird** | RDBMS | Existing desktop business programs | Open Source | **IDPL / IPL** (small community) |
 | **H2** | RDBMS in Java | Tests and small Java tools | Open Source | **MPL-2.0 / EPL-1.0** (not for live business data) |
 | **IBM Db2** | RDBMS | Banks and existing IBM systems | Paid | Proprietary (expensive, few specialists) |
 | **SAP HANA** | In-memory RDBMS | SAP systems | Paid | Proprietary (only together with SAP) |
-| **Microsoft Access** | Desktop database | None for new work: move the data out | Paid | Proprietary (not for several users or the web) |
 | **Vitess / PlanetScale** | Splits MySQL over many servers | Very large MySQL systems | Open Source + Paid Cloud | **Apache-2.0** for Vitess, PlanetScale is a paid service |
 | **Citus** | Splits PostgreSQL over many servers | Very large PostgreSQL with one clear split key | Open Source | **⚠️ AGPL-3.0** (first try one bigger server and partitions) |
 | **SingleStore** | SQL for live reports | Reports on data that changes now | Paid | Proprietary (paid beyond small use) |
@@ -31,20 +29,17 @@ The first choices are in [databases.md](./databases.md). Start there. Come here 
 | **RavenDB** | Document database | .NET teams | Open Source + Paid | **⚠️ AGPL-3.0 or paid** |
 | **SurrealDB** | Many-model database | Trying new ideas | Source-Available + Paid | **⚠️ BSL 1.1** (young: not for your main business data yet) |
 | **ArangoDB** | Document and graph database | Linked documents | Source-Available + Paid | **⚠️ BSL 1.1 and own licence** (business use needs a paid agreement; the free version stops at 100 GB) |
-| **RethinkDB** | Document database with live changes | None for new work | Open Source | **Apache-2.0** (**QUIET: last release in 2023**; use PostgreSQL or MongoDB) |
 | **PouchDB** | Database in the browser | Apps that work offline and sync with CouchDB | Open Source | **Apache-2.0** (slow with much data) |
 | **RxDB** | Database in the browser | Offline-first web and phone apps | Open Source + Paid | **Apache-2.0** core (fast storage engines are paid) |
 | **PowerSync** | Sync between PostgreSQL and phones | Offline phone apps with a normal database | Open Source + Paid Cloud | **⚠️ FSL for the service, Apache-2.0 for the app part** |
 | **ElectricSQL** | Sync from PostgreSQL to screens | Live, fast screens | Open Source + Paid Cloud | **Apache-2.0** (reads only: writes go through your API; the makers now aim at AI agents: check the direction first) |
 | **Azure Cosmos DB** | Many-model database service | Azure apps in several regions | Paid | Proprietary (price depends on requests: design it with care) |
-| **Apache HBase** | Wide-column database | Existing Hadoop systems | Open Source | **Apache-2.0** (heavy: Cassandra or ScyllaDB for new work) |
 | **Google Cloud Bigtable** | Wide-column service | Very much sensor or event data on Google Cloud | Paid | Proprietary (one key only, no joins) |
 | **FoundationDB** | Key-value base for databases | Building own storage systems | Open Source | **Apache-2.0** (low-level, for experts) |
 | **TiKV** | Distributed key-value store | Very large key-value data | Open Source | **Apache-2.0** (for experts) |
 | **etcd** | Small, very safe key-value store | Settings and locks; inside Kubernetes | Open Source | **Apache-2.0** (not for app data) |
 | **RocksDB** | Storage engine library | Inside own programs | Open Source | **Apache-2.0 or GPL-2.0, your choice** (a library, not a server) |
 | **LMDB** | Storage engine library | Very fast reads inside a program | Open Source | **OpenLDAP License** (one writer at a time) |
-| **Fauna** | Document database service | None: move away | Paid | Proprietary (**STOPPED: the service closed on 2025-05-30**) |
 
 ## 3. Search
 | Name | Type | Main Use | Open Source / Paid | License & Gotcha |
@@ -80,11 +75,9 @@ The first choices are in [databases.md](./databases.md). Start there. Come here 
 ## 6. Graph and Special
 | Name | Type | Main Use | Open Source / Paid | License & Gotcha |
 |---|---|---|---|---|
-| **Dgraph** | Graph database | Existing users | Open Source | **Apache-2.0** (changed owners several times: check activity) |
 | **JanusGraph** | Graph database on Cassandra or HBase | Very large graphs | Open Source | **Apache-2.0** (hard to run) |
 | **Amazon Neptune** | Graph service | AWS apps with many links | Paid | Proprietary (always-on cost) |
 | **TigerBeetle** | Money ledger database | Very many account bookings per second | Open Source | **Apache-2.0** (only for ledgers; PostgreSQL is enough for most) |
-| **Amazon QLDB** | Ledger database | None: move away | Paid | Proprietary (**STOPPED: support ended on 2025-07-31**; use PostgreSQL with an append-only table) |
 
 ## 7. Files and Block Storage
 | Name | Type | Main Use | Open Source / Paid | License & Gotcha |

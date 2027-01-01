@@ -8,11 +8,9 @@ One row for each tool in [`../databases-more.md`](../databases-more.md), which h
 |---|---|---|---|
 | **MariaDB** | WordPress, PHP apps | Your hoster or product offers it | Fully open, run by a foundation; PostgreSQL for new own systems |
 | **Percona Server for MySQL** | Large MySQL systems | You need backup and measuring tools without licence fee | MySQL with extras that Oracle sells; no gain for small sites |
-| **Firebird** | Desktop business programs | Existing Delphi programs | Small and needs little care; PostgreSQL has far more help |
 | **H2** | Java tests, demos | No database may be installed | Starts inside the program; test on the real database too |
 | **IBM Db2** | Banks, IBM computers | Already in the house | Very strong on IBM machines; expensive elsewhere |
 | **SAP HANA** | SAP systems | SAP demands it | Newer SAP products run on it and it is very fast there; without SAP it is only expensive |
-| **Microsoft Access** | One person's old lists on one computer | Until the data is in a real database | Not better for new work: no web and trouble with several users; use PostgreSQL with NocoDB or Appsmith |
 | **Vitess / PlanetScale** | Very large MySQL systems | One MySQL server is proven too small | Splits tables while the app runs; more rules for queries |
 | **Citus** | Very large PostgreSQL | Every table has the same customer key | Stays PostgreSQL; not needed below several TB |
 | **SingleStore** | Live reports | Write and report on the same fresh data | Writes and large reports in one database, where others need two; paid, and PostgreSQL is enough for most |
@@ -28,20 +26,17 @@ One row for each tool in [`../databases-more.md`](../databases-more.md), which h
 | **RavenDB** | .NET apps with documents | Team is .NET and likes documents | Full transactions and a good screen; few people know it |
 | **SurrealDB** | New projects that may take risks | Trying documents and links in one | Many models in one language; PostgreSQL is far safer |
 | **ArangoDB** | Linked documents | Graph and documents together | One language for both; licence limits business use |
-| **RethinkDB** | Only where it already runs | Until you have moved away | Was early with live queries; quiet since 2023, so use PostgreSQL with live updates, or MongoDB |
 | **PouchDB** | Web apps without internet | CouchDB on the server | Syncs by itself; slow with much data |
 | **RxDB** | Web and phone apps without internet | Screens must follow local data | Works with many servers, PouchDB only with CouchDB; fast storage is paid |
 | **PowerSync** | Phone apps without internet | Your data is in PostgreSQL | Keeps PostgreSQL, Couchbase would replace it; one more service |
 | **ElectricSQL** | Fast live web screens | Much reading, data in PostgreSQL | Sends only changes; writing goes another way |
 | **Azure Cosmos DB** | Azure apps worldwide | Several regions with one service | Near the users everywhere; price must be planned |
-| **Apache HBase** | Hadoop systems | Only when your Hadoop system already uses it | Handles huge tables on top of Hadoop; Cassandra does a similar job with fewer parts |
 | **Google Cloud Bigtable** | Google Cloud | Very many values per second by one key | Google keeps it running at enormous size; no joins and only one main key, so PostgreSQL is far easier for normal apps |
 | **FoundationDB** | Base for own databases | You build a database | Very strict and tested; not for apps directly |
 | **TiKV** | Large key-value data | You build on it, or use TiDB | Keeps data safe and equal over many servers; for experts, normal apps use PostgreSQL or Valkey |
 | **etcd** | Settings of clusters | Kubernetes or a lock between servers | Never gives two answers; only for small data |
 | **RocksDB** | Inside programs | You need fast own storage | Good with many writes; SQLite is easier |
 | **LMDB** | Inside programs | Mostly reading | Very fast reading and tiny; one writer |
-| **Fauna** | Nowhere any more | The service is closed since May 2025 | Not available; move saved data to PostgreSQL or DynamoDB |
 
 ## 3. Search
 
@@ -81,11 +76,9 @@ One row for each tool in [`../databases-more.md`](../databases-more.md), which h
 
 | Name | Where to use | When to use | Why, and what is better or worse than the others |
 |---|---|---|---|
-| **Dgraph** | Graph apps | Only when it already runs | Spreads a graph over several servers; the owner changed more than once, so check its future, Neo4j is safer |
 | **JanusGraph** | Very large graphs | Cassandra is already there | Can spread a graph over the Cassandra servers you have; hard to run, Neo4j is easier below that size |
 | **Amazon Neptune** | Graphs on AWS | Links matter and AWS is set | AWS looks after it; Neo4j has better tools and more guides |
 | **TigerBeetle** | Payment companies | Very many bookings per second | Made only for debit and credit, so very safe and fast |
-| **Amazon QLDB** | Nowhere any more | Support ended in July 2025 | Not available; an append-only table in PostgreSQL does the job |
 
 ## 7. Files and Block Storage
 

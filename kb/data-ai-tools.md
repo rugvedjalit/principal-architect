@@ -35,7 +35,6 @@ The first choices are in [security-auth-payments-obs-ai.md](./security-auth-paym
 | **Apache Iceberg** | Table format on files | Large tables in cheap file storage, used by many engines | Open Source | **Apache-2.0** (for data teams, not for a normal app) |
 | **Delta Lake** | Table format on files | Spark and Databricks users | Open Source | **Apache-2.0** (Iceberg is the more open choice) |
 | **Apache Hudi** | Table format on files | Many small changes to large tables | Open Source | **Apache-2.0** (harder to run) |
-| **Apache Hadoop** | Old large-data platform | Existing clusters | Open Source | **Apache-2.0** (for new work use file storage with Iceberg and Trino or Spark) |
 | **Databricks** | Data and AI platform | Companies with a data team | Paid | Proprietary (watch the cost of running clusters) |
 | **pandas** | Tables in Python | Files up to a few GB, reports | Open Source | **BSD-3** (all data must fit in memory) |
 | **Polars** | Fast tables (Python, Rust) | Larger files than pandas on one machine | Open Source | **MIT** (own way of writing) |
@@ -47,7 +46,6 @@ The first choices are in [security-auth-payments-obs-ai.md](./security-auth-paym
 | **Apache Superset** | Dashboards on SQL | Many dashboards, large data | Open Source | **Apache-2.0** (more set-up than Metabase) |
 | **Lightdash** | Dashboards on dbt | Teams that already use dbt | Open Source + Paid Cloud | **MIT** with paid parts (needs dbt) |
 | **Evidence** | Reports from SQL and Markdown | Reports kept in git | Open Source + Paid Cloud | **MIT** (for people who write SQL) |
-| **Redash** | SQL questions and charts | Existing Redash users | Open Source | **BSD-2** (slow development: Metabase or Superset for new work) |
 | **Streamlit** | Data apps in Python | Internal tools and demos in hours | Open Source | **Apache-2.0** (not for a public product with many users) |
 | **Gradio** | Screens for AI models (Python) | Showing a model to testers | Open Source | **Apache-2.0** (for demos) |
 | **Plotly Dash** | Data apps in Python | Scientific dashboards | Open Source + Paid | **MIT** (company features are paid) |
@@ -97,7 +95,6 @@ The first choices are in [security-auth-payments-obs-ai.md](./security-auth-paym
 | **Spring AI** | AI library (Java) | Spring Boot apps | Open Source | **Apache-2.0** (Java only) |
 | **Model Context Protocol** | Open way to give tools to AI | Your system offers its actions to AI assistants | Open Source | Open standard (limit rights and ask the user before changes) |
 | **Dify** | AI apps with a screen | Trying AI flows without much code | Source-Available + Paid | **⚠️ Changed Apache-2.0** (not for running it for several customers without permission) |
-| **Flowise** | AI flows with a screen | None: move away | Open Source | **Apache-2.0** (**STOPPED: development ended in July 2026 and the repository is archived**; use Dify, n8n or code) |
 | **Open WebUI** | Chat page for own models | A private company chat | Source-Available + Paid | **⚠️ Own licence** (the name must stay visible for larger use) |
 | **llama.cpp** | Runs models on normal computers | Small private models without a big graphics card | Open Source | **MIT** (slow for many users) |
 | **Unsloth** | Trains models cheaper | Adapting an open model | Open Source + Paid | **Apache-2.0** (try better instructions and examples first) |

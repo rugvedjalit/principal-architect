@@ -14,7 +14,6 @@ One row for each tool in [`../data-access-tools.md`](../data-access-tools.md), w
 | **Sequelize** | Existing Node apps | Only when it already runs | Old and known; weaker types than newer ones |
 | **Knex** | Existing Node apps | Simple queries and migrations | Easy and stable; Kysely is the typed follower |
 | **Mongoose** | Node with MongoDB | You have chosen MongoDB | Gives rules to documents; not for SQL |
-| **Objection.js** | Existing Knex apps | Only when it already runs | Comfort on top of Knex; no new functions come |
 
 ## 2. Python
 

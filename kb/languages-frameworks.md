@@ -10,7 +10,6 @@ Versions and support end dates are not in this table; `lookup_kb.py` adds them f
 |---|---|---|---|---|
 | **Node.js (TypeScript)** | JavaScript runtime | Web APIs and full-stack apps with one language for server and screens | Open Source | **MIT** (pick an LTS version only; check packages before adding them) |
 | **Bun** | JavaScript runtime and toolkit | Runs TypeScript directly; package manager, bundler and tests in one fast tool | Open Source | **MIT** (owned by Anthropic; most Node packages work, test yours first; Node.js LTS stays the safer choice for long-lived systems) |
-| **Deno** | JavaScript runtime | Existing Deno projects only | Open Source | **MIT** (**ENDING: on 2026-10-09 its makers announced one more year of fixes, then they stop developing it; Deno Deploy closes after six months.** Start nothing new on it, plan the move to Node.js or Bun: https://deno.com/blog/cloudflare) |
 | **Python** | Language | Admin-heavy apps, data, AI, automation | Open Source | **PSF (Permissive)** (easy to learn; slower for heavy calculation) |
 | **Java (OpenJDK)** | Language / JVM | Large business systems, banks, long-lived software | Open Source | **GPLv2 + Classpath Exception** (fine for your own apps; choose a free build such as Eclipse Temurin) |
 | **Go** | Language | Small fast services and network tools; one file to deploy | Open Source | **BSD-3** (fewer ready-made admin screens) |

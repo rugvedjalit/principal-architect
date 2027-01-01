@@ -25,9 +25,6 @@ One row for each tool in [`../languages-more.md`](../languages-more.md), which h
 | **MATLAB** | Engineers | University or car maker uses it | Ready tool boxes; expensive, Python is free |
 | **Zig** | System programs | You may take risks | Simpler than C++ and modern; not finished |
 | **Lua** | Inside other programs | Small scripts in games or Nginx | Tiny and made to be built into other programs; too small for a whole app |
-| **Perl** | Existing systems | Only when it already runs | Strong with text; Python for new work |
-| **COBOL** | Banks, government | Only when it already runs | Runs reliably for decades; people retire |
-| **Visual Basic .NET / VB6** | Existing programs | Only when it already runs | Easy to read; C# gets the new functions |
 | **Bash / PowerShell** | Server jobs | A few commands in order | Already on the server; longer jobs in Python |
 | **Crystal** | Small services | You like Ruby and need speed | Reads like Ruby, runs like Go; few packages |
 | **Nim** | Small tools | You like Python and need speed | Reads like Python but becomes a small fast program; few users, Go is the safer choice |

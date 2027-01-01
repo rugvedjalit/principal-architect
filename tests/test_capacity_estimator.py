@@ -68,7 +68,7 @@ class TestLookupKB(unittest.TestCase):
         self.assertNotIn("2026-04-30", line)
 
     def test_every_known_framework_is_found_as_people_write_it(self) -> None:
-        for name in ("Hono", "ElysiaJS", "Koa.js", "Hapi.js", "AdonisJS", "µWebSockets.js", "Ts.ED", "Encore.ts", "tRPC", "BlackSheep", "Gin", "Go-zero", "Actix Web", "Axum", "Litestar", "Aiohttp", "Symfony", "Vert.x", "Quarkus", "Sinatra", "Hummingbird", "Phoenix", "Dart Frog", "Serverpod", "Drogon", "Oat++"):
+        for name in ("Hono", "ElysiaJS", "Koa.js", "AdonisJS", "µWebSockets.js", "Ts.ED", "Encore.ts", "tRPC", "BlackSheep", "Gin", "Go-zero", "Actix Web", "Axum", "Litestar", "Aiohttp", "Symfony", "Vert.x", "Quarkus", "Sinatra", "Hummingbird", "Phoenix", "Dart Frog", "Serverpod", "Drogon"):
             self.assertTrue(lookup_kb.query_kb(domain="frameworks", query=name)["results"], name)
 
     def test_every_kind_of_technology_has_a_wide_choice(self) -> None:
@@ -109,12 +109,22 @@ class TestLookupKB(unittest.TestCase):
         self.assertNotIn("When: ", lookup_kb.format_markdown(wide))
         self.assertIn("When: ", lookup_kb.format_markdown(wide, why=True))
 
-    def test_short_words_stand_alone_and_stopped_projects_come_last(self) -> None:
+    def test_old_tools_are_out_of_the_tables_and_name_a_replacement(self) -> None:
+        tables = " | ".join(r["name"] for p in lookup_kb.KB_DIR.glob("*.md") for r in lookup_kb.parse_kb_file(p))
+        for name, better in (("MinIO", "SeaweedFS"), ("Hapi.js", "Fastify"), ("yii", "Laravel"), ("RedwoodJS", "Next.js"), ("Cordova", "Capacitor"), ("Chef", "Ansible"), ("Spark (Java)", "Javalin")):
+            self.assertIn(better, lookup_kb.retired(name)["use_instead"], name)
+            self.assertIn(better, tables)
+            self.assertIn("Do not start with", lookup_kb.format_markdown(lookup_kb.query_kb(query=name)))
+        for name in ("Spark", "Apache Spark", "Jenkins", "Go", "Node.js", "Next.js", "Koa", ""):
+            self.assertIsNone(lookup_kb.retired(name), name)
+
+    def test_short_words_stand_alone_and_no_stopped_project_is_listed(self) -> None:
         go = lookup_kb.query_kb(domain="frameworks", query="go", limit=60)["results"]
         self.assertEqual(go[0]["name"], "Go")
         self.assertNotIn("Django", [r["name"] for r in go])
-        self.assertEqual({r["name"] for r in go[-2:]}, {"Gorilla mux", "Revel"})
-        self.assertTrue(any("DO NOT START WITH IT" in f for f in go[-1]["facts"] + go[-2]["facts"]))
+        self.assertFalse([r["name"] for p in lookup_kb.KB_DIR.glob("*.md") for r in lookup_kb.parse_kb_file(p) if lookup_kb.is_over(r)], "stopped projects belong in retired.json")
+        self.assertTrue(lookup_kb.is_over({"license_and_gotcha": "**MIT** (**QUIET: last release in 2022**)"}))
+        self.assertIn("DO NOT START WITH IT", lookup_kb.describe_fact({"product": "X", "stopped": "it ended"}))
 
     def test_trial_versions_are_not_the_newest_release(self) -> None:
         import refresh_kb

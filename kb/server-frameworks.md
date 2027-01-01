@@ -17,26 +17,17 @@ How to use this list:
 | **Hono** | Small web framework (Node, Bun, Cloudflare Workers) | APIs that must also run on edge and serverless platforms; typed client | Open Source | **MIT** (few built-in parts: bring your own database and login) |
 | **Elysia** | Typed web framework (Bun first) | Very fast typed APIs on Bun with automatic documentation | Open Source | **MIT** (made for Bun; fewer people know it than Fastify) |
 | **Koa** | Minimal web framework (Node) | Existing Koa apps; small custom servers | Open Source | **MIT** (everything is an add-on; Fastify or Hono gives more for new work) |
-| **hapi** | Configuration-first web framework (Node) | Existing hapi systems; strict input checks | Open Source | **BSD-3** (small community today) |
 | **AdonisJS** | Full framework (Node) | Complete TypeScript web apps like Laravel: login, database, mail, queues and tests included | Open Source | **MIT** (best Node choice when you want everything from one team; smaller community than NestJS) |
-| **Restify** | REST framework (Node) | Existing Restify services | Open Source | **MIT** (slow development; use Fastify for new work) |
-| **Polka** | Tiny web server (Node) | Very small servers and tools | Open Source | **MIT** (**QUIET: last full release in 2018**; use Hono or tinyhttp) |
 | **Nitro** | Server toolkit (Node, the server inside Nuxt) | Servers that must deploy to many hosts without changes | Open Source | **MIT** (usually comes with Nuxt; on its own you build the structure) |
 | **H3** | Minimal web framework (Node, the base of Nitro) | Tiny portable endpoints | Open Source | **MIT** (a building block, not a full framework) |
-| **Sails.js** | Full MVC framework (Node) | Existing Sails apps | Open Source | **MIT** (little activity; use AdonisJS or NestJS for new work) |
 | **FeathersJS** | Realtime API framework (Node) | REST and live updates from the same service code | Open Source | **MIT** (small team behind it) |
 | **LoopBack** | API framework from IBM (Node) | Large APIs made from an OpenAPI description, many data connectors | Open Source | **MIT** (much structure to learn; few new users) |
 | **Moleculer** | Microservices framework (Node) | Several Node services with discovery, retries and message brokers built in | Open Source | **MIT** (only when you really need several services; still below version 1) |
 | **Ts.ED** | Structured framework on Express, Koa or Fastify (Node) | Decorator-style TypeScript APIs | Open Source | **MIT** (NestJS has the larger community) |
 | **Midway** | Structured framework from Alibaba (Node) | Node teams in China, serverless functions | Open Source | **MIT** (much of the community and help is in Chinese) |
-| **Egg.js** | Enterprise framework on Koa from Alibaba (Node) | Existing Egg systems | Open Source | **MIT** (much of the community and help is in Chinese) |
 | **Total.js** | Full platform (Node) | Business apps with its own screens, flow editor and storage | Open Source + Paid | **MIT** (own way of doing everything, one small team; the old repository `framework` has stopped, use version 5) |
-| **RedwoodJS (GraphQL)** | Full-stack React and GraphQL framework (Node) | Existing Redwood apps | Open Source | **MIT** (**QUIET: the team now works on RedwoodSDK**; do not start new projects on it) |
 | **RedwoodSDK** | Server-first React framework (Cloudflare) | React apps that will live on Cloudflare | Open Source | **MIT** (tied to the Cloudflare platform: a one-way choice) |
 | **Encore** | Backend framework and tool (TypeScript, Go) | Typed services whose databases, queues and schedules are created from the code | Open Source + Paid Cloud | **MPL-2.0** (the hosted platform is paid and optional; check that you can deploy without it) |
-| **Fresh** | Full-stack web framework (Deno) | Existing Fresh sites | Open Source | **MIT** (**built for Deno, whose development is ending**; choose Astro, SvelteKit or Next.js for new work) |
-| **Oak** | Web framework (Deno) | None: move away | Open Source | **MIT** (**STOPPED: no fixes, not even for security**; move to Hono) |
-| **Aleph.js** | React framework (Deno) | None: move away | Open Source | **MIT** (**STOPPED: no longer maintained**) |
 | **uWebSockets.js** | Web and WebSocket server in C++ (Node) | Very many live connections on few servers | Open Source | **Apache-2.0** (not on npm, installed from GitHub; low-level; only after a load test shows the need) |
 | **HyperExpress** | Express-like server on uWebSockets.js (Node) | Express style with very high speed | Open Source | **MIT** (one maintainer; not fully Express-compatible) |
 | **tinyhttp** | Small Express-like framework (Node) | Small modern servers in Express style | Open Source | **MIT** (small community) |
@@ -45,7 +36,6 @@ How to use this list:
 | **Apollo Server** | GraphQL server (Node) | GraphQL APIs for many different screens | Open Source + Paid | **MIT** (limit query depth and cost; most small apps are simpler with REST) |
 | **GraphQL Yoga** | GraphQL server (Node, Bun, edge) | Light GraphQL servers on any platform | Open Source | **MIT** (limit query depth and cost) |
 | **Meteor** | Full-stack realtime platform (Node) | Quick realtime apps with login included | Open Source + Paid Cloud | **MIT** (tied to MongoDB and its own way of working) |
-| **Rakkas** | React framework on Vite (Node) | None for new work | Open Source | **MIT** (**QUIET: last release in 2022**) |
 
 ## 2. Python
 | Name | Type | Main Use | Open Source / Paid | License & Gotcha |
@@ -55,13 +45,10 @@ How to use this list:
 | **Django Ninja** | Typed API add-on for Django (Python) | FastAPI-style APIs while keeping the Django admin and login | Open Source | **MIT** (smaller community than Django REST Framework) |
 | **Litestar** | API framework (Python) | Typed APIs with more built in than FastAPI, several maintainers | Open Source | **MIT** (fewer examples than FastAPI) |
 | **Starlette** | Async toolkit (Python, the base of FastAPI) | Small async services and WebSockets | Open Source | **BSD-3** (a building block; FastAPI adds input checks and documentation) |
-| **Sanic** | Async web framework with its own server (Python) | Fast async APIs | Open Source | **MIT** (releases are rare; check the last one) |
 | **Falcon** | Minimal API framework (Python) | Reliable, fast REST services with few dependencies | Open Source | **Apache-2.0** (no screens, no login) |
 | **BlackSheep** | Async web framework (Python) | Fast async APIs with automatic documentation | Open Source | **MIT** (mostly one maintainer) |
 | **Quart** | Async version of Flask (Python) | Flask apps that need WebSockets or many slow calls at once | Open Source | **MIT** (some Flask add-ons do not work) |
 | **aiohttp** | Async HTTP client and server (Python) | Calling many services at once; small async servers | Open Source | **Apache-2.0** (mostly used as a client; for an API take FastAPI) |
-| **Tornado** | Async server (Python) | Existing Tornado systems, long-held connections | Open Source | **Apache-2.0** (older style; FastAPI or Starlette for new work) |
-| **Pyramid** | Flexible web framework (Python) | Existing Pyramid systems | Open Source | **Repoze / BSD-like (Permissive)** (few new projects) |
 | **Bottle** | One-file web framework (Python) | Tiny tools and devices | Open Source | **MIT** (not for a growing system) |
 | **Robyn** | Web framework with a Rust core (Python) | Trying out very fast Python APIs | Open Source | **BSD-2** (still below version 1) |
 | **Frappe Framework** | Low-code business framework (Python) | Business apps from form descriptions: lists, rights, reports and printing included; the base of ERPNext | Open Source + Paid Cloud | **MIT** (own way of working; best when your app is mostly forms and records) |
@@ -72,14 +59,9 @@ How to use this list:
 | **Symfony** | Full framework (PHP) | Long-lived business systems; parts are used by many other PHP tools | Open Source | **MIT** (has long-support versions; more to learn than Laravel) |
 | **Slim** | Small framework (PHP) | Small APIs on ordinary PHP hosting | Open Source | **MIT** (bring your own database and login) |
 | **CodeIgniter** | Light full framework (PHP) | Simple apps on low-cost shared hosting, easy to learn | Open Source | **MIT** (use version 4; version 3 is old) |
-| **CakePHP** | Full framework (PHP) | Record-keeping apps with quick code generation | Open Source | **MIT** (smaller community than Laravel) |
-| **Yii 2** | Full framework (PHP) | Existing Yii systems, admin-heavy apps | Open Source | **BSD-3** (a new main version has been in the making for years) |
 | **API Platform** | API framework on Symfony or Laravel (PHP) | REST and GraphQL APIs from your data classes | Open Source | **MIT** (hides much; learn Symfony first) |
-| **Phalcon** | Full framework as a PHP extension (C) | Speed on existing PHP servers | Open Source | **BSD-3** (the extension must be installed on the server: not possible on most shared hosting) |
 | **Spiral** | Long-running application framework (PHP, with RoadRunner) | Fast PHP services with queues and gRPC | Open Source | **MIT** (small community; needs its own server process) |
 | **Hyperf** | Coroutine microservice framework (PHP, Swoole) | Very busy PHP services | Open Source | **MIT** (much of the community and help is in Chinese; needs the Swoole extension) |
-| **Lumen** | Small version of Laravel (PHP) | None: move away | Open Source | **MIT** (**STOPPED: the repository is archived**; use Laravel itself) |
-| **Laminas MVC** | Full framework, formerly Zend (PHP) | Existing Zend / Laminas systems only | Open Source | **BSD-3** (**ENDING: security fixes only, its makers say move to Mezzio**: https://getlaminas.org/blog/2026-03-06-laminas-mvc-eol-schedule.html) |
 
 ## 4. Java / Kotlin / Scala
 | Name | Type | Main Use | Open Source / Paid | License & Gotcha |
@@ -90,15 +72,11 @@ How to use this list:
 | **Javalin** | Small web framework (Java, Kotlin) | Simple REST services without much to learn | Open Source | **Apache-2.0** (small on purpose; no login or database part) |
 | **Vert.x** | Event-driven toolkit (Java, Kotlin) | Very many connections and messages at once | Open Source | **EPL-2.0 / Apache-2.0** (never block its event loop: needs experienced developers) |
 | **Helidon** | Microservice libraries from Oracle (Java) | Java microservices, MicroProfile standard | Open Source | **Apache-2.0** (small community outside Oracle) |
-| **Dropwizard** | REST service framework (Java) | Stable, plain REST services with health checks and metrics | Open Source | **Apache-2.0** (older style, still cared for) |
 | **Jooby** | Modular web framework (Java, Kotlin) | Small to medium Java web apps | Open Source | **Apache-2.0** (mostly one maintainer) |
 | **http4k** | Functional HTTP toolkit (Kotlin) | Kotlin services that are easy to test | Open Source + Paid | **⚠️ Apache-2.0 core, other parts under commercial terms** (read the LICENSE file for the parts you use) |
-| **Play Framework** | Full framework (Scala, Java) | Existing Play systems, Scala web apps | Open Source | **Apache-2.0** (kept alive by volunteers since Lightbend left it) |
-| **Grails** | Full framework on Spring Boot (Groovy) | Existing Grails systems, quick record-keeping apps | Open Source | **Apache-2.0** (now at the Apache foundation; few new developers) |
 | **Apache Pekko HTTP** | HTTP toolkit (Scala, Java) | Moving away from Akka HTTP; streaming services | Open Source | **Apache-2.0** (the free follow-up of Akka, whose licence changed) |
 | **http4s** | Functional HTTP library (Scala) | Scala teams that use Cats Effect | Open Source | **Apache-2.0** (needs strong functional Scala knowledge) |
 | **ZIO HTTP** | Functional HTTP library (Scala) | Scala teams that use ZIO | Open Source | **Apache-2.0** (needs strong functional Scala knowledge) |
-| **Spark (Java)** | Small web framework (Java) | None: move away | Open Source | **Apache-2.0** (**QUIET: no change since 2022**; Javalin is its natural follow-up; not the same as Apache Spark) |
 
 ## 5. Go
 | Name | Type | Main Use | Open Source / Paid | License & Gotcha |
@@ -114,11 +92,6 @@ How to use this list:
 | **Kratos** | Microservices framework (Go) | Go microservices with gRPC and HTTP from one description | Open Source | **MIT** (much of the community and help is in Chinese) |
 | **Hertz** | HTTP framework from ByteDance (Go) | Very busy Go services | Open Source | **Apache-2.0** (own network layer; only when speed is measured to be the problem) |
 | **GoFrame** | Full framework (Go) | Go teams that want database, cache and configuration from one source | Open Source | **MIT** (much of the community and help is in Chinese) |
-| **Beego** | Full MVC framework (Go) | Existing Beego systems | Open Source | **Apache-2.0** (older style, slower development) |
-| **Iris** | Full web framework (Go) | Existing Iris systems | Open Source | **BSD-3** (mostly one maintainer) |
-| **Buffalo** | Full-stack framework (Go) | Existing Buffalo apps | Open Source | **MIT** (few changes; check activity before you depend on it) |
-| **Gorilla mux** | Router (Go) | Existing Gorilla systems | Open Source | **BSD-3** (**QUIET: no change since 2024**; the standard library or Chi does the same) |
-| **Revel** | Full-stack framework (Go) | None: move away | Open Source | **MIT** (**QUIET: no change since 2022**) |
 | **PocketBase** | Ready backend in one file (Go, SQLite) | Small apps and first versions: database, login, files, live updates and an admin screen in one program | Open Source | **MIT** (moved away from GitHub in 2026, so the old repository looks stopped; below version 1; one server only, mostly one maintainer) |
 
 ## 6. Rust
@@ -131,9 +104,6 @@ How to use this list:
 | **Salvo** | Web framework (Rust) | Rust APIs with documentation and HTTP/3 built in | Open Source | **MIT / Apache-2.0** (small team) |
 | **Poem** | Web framework with OpenAPI (Rust) | Rust APIs with automatic documentation | Open Source | **MIT / Apache-2.0** (few changes lately) |
 | **ntex** | Network and web framework (Rust) | Network services beyond HTTP | Open Source | **MIT / Apache-2.0** (small community) |
-| **Warp** | Filter-based web framework (Rust) | Existing Warp services | Open Source | **MIT** (slow development; Axum for new work) |
-| **Gotham** | Web framework (Rust) | Existing Gotham services | Open Source | **MIT / Apache-2.0** (little used; Axum for new work) |
-| **Tide** | Web framework on async-std (Rust) | None: move away | Open Source | **MIT / Apache-2.0** (**QUIET: last release in 2021**) |
 
 ## 7. Ruby
 | Name | Type | Main Use | Open Source / Paid | License & Gotcha |
@@ -142,7 +112,6 @@ How to use this list:
 | **Hanami** | Full framework (Ruby) | Ruby apps with clearly separated parts | Open Source | **MIT** (much smaller community than Rails) |
 | **Roda** | Routing toolkit (Ruby) | Fast small Ruby apps that grow by plugins | Open Source | **MIT** (mostly one very steady maintainer) |
 | **Grape** | REST API framework (Ruby) | APIs inside or beside a Rails app | Open Source | **MIT** (API only) |
-| **Padrino** | Full framework on Sinatra (Ruby) | Existing Padrino apps | Open Source | **MIT** (few users; still below version 1) |
 
 ## 8. C# / F#
 | Name | Type | Main Use | Open Source / Paid | License & Gotcha |
@@ -172,8 +141,6 @@ How to use this list:
 | **userver** | Async service framework (C++) | Large, busy C++ services with many connections | Open Source | **Apache-2.0** (comes from Yandex; check your own rules about the source) |
 | **Crow** | Small web framework (C++) | Adding a small API to a C++ program | Open Source | **BSD-3** (small on purpose) |
 | **cpp-httplib** | One-file HTTP library (C++) | A simple server or client inside a C++ program | Open Source | **MIT** (one thread per connection: not for heavy traffic) |
-| **Oat++** | Web framework (C++) | Existing Oat++ services, small devices | Open Source | **Apache-2.0** (**QUIET: last release in 2024**) |
-| **Pistache** | REST toolkit (C++) | Existing Pistache services | Open Source | **Apache-2.0** (still below version 1) |
 
 ## 11. Other Languages
 | Name | Type | Main Use | Open Source / Paid | License & Gotcha |
@@ -183,7 +150,6 @@ How to use this list:
 | **Servant** | Typed API library (Haskell) | Haskell APIs described as types | Open Source | **BSD-3** (needs Haskell experts) |
 | **Yesod** | Full framework (Haskell) | Haskell web apps | Open Source | **MIT** (needs Haskell experts) |
 | **Dream** | Web framework (OCaml) | OCaml web apps | Open Source | **MIT** (very small community) |
-| **Mojolicious** | Full framework (Perl) | Keeping Perl systems modern | Open Source | **Artistic-2.0 (Permissive)** (few Perl developers to hire) |
 | **Kemal** | Small web framework (Crystal) | Crystal projects | Open Source | **MIT** (very small community) |
 | **OpenResty** | Web platform on Nginx (Lua) | Gateways and special rules inside the web server | Open Source | **BSD-2** (not for a whole business app) |
 | **Plumber** | API from R code (R) | Offering a statistics model as an API | Open Source | **MIT** (one request at a time per process; keep it behind the main app) |

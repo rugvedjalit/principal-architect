@@ -56,4 +56,3 @@
 | **Backblaze B2 / Wasabi / DO Spaces** | Low-Cost S3-Compat Storage | Cheap off-host backups & media with low/free CDN egress | Paid (Low $/TB) | Managed S3-compatible (easy exit). Wasabi bills at least 1 TB a month and 90 days for each file, so it is a poor fit for small or daily rotating backups |
 | **SeaweedFS** | Distributed Object Storage | Self-hosted S3-compatible object & file store | Open Source + Enterprise | **Apache-2.0 (Core)** — top permissive self-hosted replacement for MinIO |
 | **Garage** | Lightweight S3 Object Store | Geo-distributed self-hosted S3 storage for small–mid clusters | Open Source | **⚠️ AGPLv3** (lean, active, popular MinIO replacement) |
-| **MinIO** | Object Storage | *(⚠️ Community Edition is **EOL / archived**)* | Proprietary (AIStor) | **⚠️ AGPLv3** (old code). **DO NOT recommend MinIO OSS for greenfield** — use SeaweedFS, Garage, or R2 |

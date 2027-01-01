@@ -16,7 +16,6 @@
 | **Appium** | Phone app tests | Real Android and iPhone apps | Open Source | **Apache-2.0** (slow and much set-up) |
 | **Maestro** | Phone app tests in simple files | Quick main-path tests for mobile apps | Open Source + Paid Cloud | **Apache-2.0** (less control than Appium) |
 | **Detox** | Phone app tests (React Native) | React Native apps | Open Source | **MIT** (React Native only) |
-| **Protractor** | Browser tests for Angular | None: move away | Open Source | **MIT** (**STOPPED: ended in 2023**; use Playwright) |
 | **BrowserStack / Sauce Labs / TestMu AI (was LambdaTest)** | Rented phones and browsers | Testing on many real devices | Paid | Proprietary (monthly price per tester) |
 
 ## 2. Tests of Single Parts

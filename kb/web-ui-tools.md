@@ -24,15 +24,10 @@ The first choices are in [languages-frameworks.md](./languages-frameworks.md). S
 | **Inertia.js** | Bridge from server framework to React, Vue or Svelte | Laravel, Rails or Django with modern screens and no separate API | Open Source | **MIT** (a mobile app will still need an API) |
 | **Blazor** | Web screens in C# | .NET teams without JavaScript people | Open Source | **MIT** (first load is large (WebAssembly) or needs a live connection (Server)) |
 | **Vaadin** | Web screens in Java | Java teams that build internal business screens | Open Source + Paid | **Apache-2.0** core, some parts are paid; keeps screen state on the server |
-| **Ember.js** | Full screen framework | Existing Ember apps | Open Source | **MIT** (few new users) |
-| **Gatsby** | Static site framework (React) | Existing Gatsby sites | Open Source | **MIT** (very little activity: use Astro or Next.js for new work) |
-| **AngularJS** | Old screen framework | None: move away | Open Source | **MIT** (**STOPPED: no security fixes since January 2022**; move to Angular, React or Vue) |
 | **jQuery** | Page helper library | Existing sites and WordPress plugins | Open Source | **MIT** (not needed for new work, browsers do this themselves) |
-| **Create React App** | Starter for React | None: move away | Open Source | **MIT** (**STOPPED: the React team ended it in February 2025**; use Vite or Next.js) |
 | **Docusaurus** | Documentation site generator (React) | Help and developer documentation with versions | Open Source | **MIT** (made for documentation only) |
 | **VitePress** | Documentation site generator (Vue) | Fast, simple documentation | Open Source | **MIT** (fewer ready features than Docusaurus) |
 | **Eleventy (Build Awesome)** | Static site generator (Node) | Simple sites without client code | Open Source | **MIT** (you write the templates yourself; being renamed to Build Awesome) |
-| **Jekyll** | Static site generator (Ruby) | Existing GitHub Pages sites | Open Source | **MIT** (slow for big sites) |
 
 ## 2. Ready Screen Parts (Component Libraries)
 | Name | Type | Main Use | Open Source / Paid | License & Gotcha |
@@ -68,7 +63,6 @@ The first choices are in [languages-frameworks.md](./languages-frameworks.md). S
 | **UnoCSS** | Utility CSS engine | Tailwind-like styling with own rules | Open Source | **MIT** (Tailwind has far more help) |
 | **vanilla-extract** | Typed CSS in TypeScript | Design systems without run-time cost | Open Source | **MIT** (needs build tool support) |
 | **Emotion** | CSS in JavaScript (React) | Existing MUI and Emotion apps | Open Source | **MIT** (slow with React server parts; few changes) |
-| **styled-components** | CSS in JavaScript (React) | Existing apps only | Open Source | **MIT** (in maintenance only since 2025: Tailwind or CSS modules for new work) |
 
 ## 4. Data, State and Forms on the Screen
 | Name | Type | Main Use | Open Source / Paid | License & Gotcha |
@@ -80,7 +74,6 @@ The first choices are in [languages-frameworks.md](./languages-frameworks.md). S
 | **Jotai** | Small state library (React) | State made of many small pieces | Open Source | **MIT** (same authors as Zustand: choose one) |
 | **MobX** | Reactive state library | Apps with rich object models | Open Source | **MIT** (hidden updates are harder to follow) |
 | **Pinia** | State library (Vue) | The official choice for Vue | Open Source | **MIT** (Vue only) |
-| **Recoil** | State library (React) | None: move away | Open Source | **MIT** (**STOPPED: the repository is archived**; use Jotai or Zustand) |
 | **XState** | State machines | Screens and processes with many steps and rules | Open Source | **MIT** (too much for simple forms) |
 | **RxJS** | Event streams | Angular apps, many live events | Open Source | **Apache-2.0** (hard to learn) |
 | **React Hook Form** | Form library (React) | Fast forms with checks | Open Source | **MIT** (React only) |

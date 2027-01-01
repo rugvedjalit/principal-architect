@@ -69,7 +69,7 @@ git clone https://github.com/rugvedjalit/principal-architect.git ~/.agents/skill
 
 ## Tech Coverage: Types, Models & Examples
 
-The skill keeps **all pure types & models** internally and surfaces only what matches your project's genuine requirements—always comparing **Open-Source (Self-Hosted)**, **Managed Open-Source**, and **Paid / Cloud SaaS** options directly from its local [`kb/`](./kb/) (fewer web searches). Each of the 1,172 rows also says **where** to use the tool, **when**, and **why**, with what it does better or worse than the others: [`kb/guide/`](./kb/guide/).
+The skill keeps **all pure types & models** internally and surfaces only what matches your project's genuine requirements—always comparing **Open-Source (Self-Hosted)**, **Managed Open-Source**, and **Paid / Cloud SaaS** options directly from its local [`kb/`](./kb/) (fewer web searches). Old tools are left out; [`kb/retired.json`](./kb/retired.json) says what to use instead. Each of the 1,089 rows also says **where** to use the tool, **when**, and **why**, with what it does better or worse than the others: [`kb/guide/`](./kb/guide/).
 
 | Tech Category | Types & Models Covered | 3 Examples *(OSS · Managed · Paid)* | Deep Catalog |
 |---|---|---|---|

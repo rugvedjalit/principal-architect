@@ -136,6 +136,8 @@ def coverage() -> list[str]:
             rows.add((path.name, row["name"]))
             if (path.name, row["name"]) not in have:
                 missing.append(f"{path.name}: '{row['name']}' has no entry in sources.json")
+    names = {name for _, name in rows}
+    missing += [f"retired.json: '{old['name']}' still stands in a table" for old in json.loads((KB / "retired.json").read_text(encoding="utf-8")) if old["name"] in names]
     missing += [f"sources.json: '{row}' is in no table of {name}" for name, row in sorted(have - rows)]
     return missing
 

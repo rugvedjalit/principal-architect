@@ -290,6 +290,7 @@ class TestDataMap(Project):
         tech.update(name="Oak", version="17.0.0", supported_until="")
         found = [p for p in self.problems() if "Oak" in p]
         self.assertTrue(found)
+        self.assertIn("Hono", found[0])
         tech["keep_because"] = "The shop runs on it today; it moves to Hono before June 2027"
         self.assertLess(len([p for p in self.problems() if "Oak" in p]), len(found))
 

@@ -32,7 +32,6 @@ One row for each tool in [`../data-ai-tools.md`](../data-ai-tools.md), which has
 | **Apache Iceberg** | File storage of data teams | Several engines use the same tables | Safe changes on files and open to all; not for normal apps |
 | **Delta Lake** | Databricks and Spark | You use Databricks | Works best inside Databricks; outside it Apache Iceberg is understood by more tools |
 | **Apache Hudi** | Large data with many updates | Rows change all the time | Good at updates; harder than Iceberg |
-| **Apache Hadoop** | Existing clusters | Only when it already runs | Was the start of big data; cheaper ways exist now |
 | **Databricks** | Data teams | Reports and AI on the same large data | Ready platform around Spark; watch the bill |
 | **pandas** | Analysis in Python | Files up to a few GB | Everybody who works with data in Python knows it and most guides use it; Polars is faster with large files |
 | **Polars** | Analysis in Python or Rust | pandas is too slow | Uses all cores and less memory; other way of writing |
@@ -45,7 +44,6 @@ One row for each tool in [`../data-ai-tools.md`](../data-ai-tools.md), which has
 | **Apache Superset** | Dashboards for data teams | Many charts on large data | More charts and rights than Metabase; harder |
 | **Lightdash** | Dashboards on dbt | You use dbt | Uses the numbers already defined in dbt, so each report counts the same way; without dbt choose Metabase |
 | **Evidence** | Reports as text | Reports should be in git | Reports are text files, so changes can be checked like code; people who do not write SQL prefer Metabase |
-| **Redash** | Existing users | Only when it already runs | Simple SQL to chart; Metabase is more active |
 | **Streamlit** | Internal data apps | A data person shows results | Screen in a few lines of Python; not for many users |
 | **Gradio** | Demos of AI models | Testers try a model | Ready parts for pictures and sound; only demos |
 | **Plotly Dash** | Scientific dashboards | More control than Streamlit | Gives more control over layout and clicks than Streamlit; needs more code |
@@ -97,7 +95,6 @@ One row for each tool in [`../data-ai-tools.md`](../data-ai-tools.md), which has
 | **Spring AI** | AI in Java apps | You have Spring Boot | Feels like other Spring parts; only Java |
 | **Model Context Protocol** | Between AI assistants and your system | Assistants should use your functions | One connection works for many assistants |
 | **Dify** | AI apps by non-developers | Trying ideas with a screen | Search, chat and flows ready; licence limits resale |
-| **Flowise** | Only where it already runs | Until you have moved away | Not better any more: development ended in July 2026; use Dify, n8n or own code |
 | **Open WebUI** | Private chat in a company | Own models for staff | Looks like ChatGPT on your server; licence on the name |
 | **llama.cpp** | Laptops, small servers | No graphics card | Runs nearly anywhere; slow for many users |
 | **Unsloth** | Adapting open models | Good examples are there and prompts are not enough | Less memory and time; try better prompts first |

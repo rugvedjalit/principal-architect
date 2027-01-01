@@ -1,0 +1,358 @@
+[
+ {
+  "name": "Aleph.js",
+  "use_instead": "Next.js or Astro",
+  "stopped": "no longer maintained"
+ },
+ {
+  "name": "Amazon QLDB",
+  "use_instead": "PostgreSQL with an append-only table",
+  "stopped": "support ended on 2025-07-31"
+ },
+ {
+  "name": "AngularJS",
+  "use_instead": "Angular, React or Vue",
+  "stopped": "no security fixes since January 2022"
+ },
+ {
+  "name": "Apache Cordova",
+  "use_instead": "Capacitor"
+ },
+ {
+  "name": "Apache Geode",
+  "use_instead": "Hazelcast or Valkey"
+ },
+ {
+  "name": "Apache Hadoop",
+  "use_instead": "DuckDB, ClickHouse or Apache Spark with cloud file storage"
+ },
+ {
+  "name": "Apache HBase",
+  "use_instead": "Apache Cassandra or ScyllaDB"
+ },
+ {
+  "name": "AWS App Runner",
+  "use_instead": "AWS ECS with Fargate, or Google Cloud Run",
+  "stopped": "AWS takes no new customers"
+ },
+ {
+  "name": "Beanstalkd",
+  "use_instead": "pg-boss, BullMQ or RabbitMQ"
+ },
+ {
+  "name": "Beego",
+  "use_instead": "Gin or Chi"
+ },
+ {
+  "name": "Buffalo",
+  "use_instead": "Gin or Chi"
+ },
+ {
+  "name": "CakePHP",
+  "use_instead": "Laravel"
+ },
+ {
+  "name": "CapRover",
+  "use_instead": "Coolify or Dokploy"
+ },
+ {
+  "name": "COBOL",
+  "use_instead": "Java or C# for new work"
+ },
+ {
+  "name": "Create React App",
+  "use_instead": "Vite or Next.js",
+  "stopped": "the React team ended it in February 2025"
+ },
+ {
+  "name": "Delphi / Lazarus",
+  "use_instead": "C# with Avalonia, or a web app"
+ },
+ {
+  "name": "Deno",
+  "use_instead": "Node.js or Bun",
+  "stopped": "its makers end development one year after 2026-10-09"
+ },
+ {
+  "name": "Dgraph",
+  "use_instead": "Neo4j, or PostgreSQL for simple links"
+ },
+ {
+  "name": "Drone / Harness",
+  "use_instead": "GitHub Actions or Woodpecker CI"
+ },
+ {
+  "name": "Dropwizard",
+  "use_instead": "Spring Boot or Quarkus"
+ },
+ {
+  "name": "Egg.js",
+  "use_instead": "NestJS or Midway"
+ },
+ {
+  "name": "Ember.js",
+  "use_instead": "React or Vue"
+ },
+ {
+  "name": "Fauna",
+  "use_instead": "PostgreSQL or DynamoDB",
+  "stopped": "the service closed on 2025-05-30"
+ },
+ {
+  "name": "Firebird",
+  "use_instead": "PostgreSQL or SQLite"
+ },
+ {
+  "name": "Flowise",
+  "use_instead": "Dify, n8n or own code",
+  "stopped": "development ended in July 2026 and the repository is archived"
+ },
+ {
+  "name": "Fresh",
+  "use_instead": "Astro or SvelteKit",
+  "stopped": "built for Deno, whose development is ending"
+ },
+ {
+  "name": "Gatsby",
+  "use_instead": "Astro or Next.js"
+ },
+ {
+  "name": "Gorilla mux",
+  "use_instead": "Chi or the Go standard library"
+ },
+ {
+  "name": "Gotham",
+  "use_instead": "Axum"
+ },
+ {
+  "name": "Grails",
+  "use_instead": "Spring Boot"
+ },
+ {
+  "name": "hapi",
+  "use_instead": "Fastify"
+ },
+ {
+  "name": "Heroku",
+  "use_instead": "Render, Railway or Coolify"
+ },
+ {
+  "name": "Huginn",
+  "use_instead": "n8n or Activepieces"
+ },
+ {
+  "name": "Ingress-NGINX",
+  "use_instead": "Envoy Gateway, Traefik or Cilium",
+  "stopped": "no security fixes since March 2026"
+ },
+ {
+  "name": "Iris",
+  "use_instead": "Gin or Echo"
+ },
+ {
+  "name": "Jekyll",
+  "use_instead": "Astro or Hugo"
+ },
+ {
+  "name": "Joomla",
+  "use_instead": "WordPress or Drupal"
+ },
+ {
+  "name": "Kaniko",
+  "use_instead": "BuildKit",
+  "stopped": "archived by Google in 2025"
+ },
+ {
+  "name": "KeyDB",
+  "use_instead": "Valkey"
+ },
+ {
+  "name": "Keystone",
+  "use_instead": "Payload or Directus"
+ },
+ {
+  "name": "Laminas MVC",
+  "use_instead": "Laravel or Symfony",
+  "stopped": "security fixes only, then it ends; its makers say move to Mezzio"
+ },
+ {
+  "name": "Lumen",
+  "use_instead": "Laravel",
+  "stopped": "archived; use Laravel"
+ },
+ {
+  "name": "Microsoft Access",
+  "use_instead": "PostgreSQL with NocoDB or Appsmith"
+ },
+ {
+  "name": "MinIO",
+  "use_instead": "SeaweedFS, Garage or Cloudflare R2",
+  "stopped": "the free edition is archived; use SeaweedFS, Garage or Cloudflare R2"
+ },
+ {
+  "name": "Mojolicious",
+  "use_instead": "Python or Node.js"
+ },
+ {
+  "name": "Nagios",
+  "use_instead": "Uptime Kuma, Zabbix or Checkmk"
+ },
+ {
+  "name": "NativeScript",
+  "use_instead": "React Native or Flutter"
+ },
+ {
+  "name": "NSQ",
+  "use_instead": "NATS JetStream"
+ },
+ {
+  "name": "Oak",
+  "use_instead": "Hono",
+  "stopped": "no fixes any more, not even for security"
+ },
+ {
+  "name": "Oat++",
+  "use_instead": "Drogon"
+ },
+ {
+  "name": "Objection.js",
+  "use_instead": "Prisma, Drizzle or Kysely"
+ },
+ {
+  "name": "Opsgenie",
+  "use_instead": "PagerDuty or Better Stack",
+  "stopped": "Atlassian switches it off on 2027-04-05 and deletes the data"
+ },
+ {
+  "name": "Padrino",
+  "use_instead": "Ruby on Rails or Sinatra"
+ },
+ {
+  "name": "Parse Platform",
+  "use_instead": "Supabase or Appwrite"
+ },
+ {
+  "name": "Passport",
+  "use_instead": "Better Auth"
+ },
+ {
+  "name": "Perl",
+  "use_instead": "Python"
+ },
+ {
+  "name": "Phalcon",
+  "use_instead": "Laravel"
+ },
+ {
+  "name": "Pistache",
+  "use_instead": "Drogon"
+ },
+ {
+  "name": "Play Framework",
+  "use_instead": "Spring Boot, or Apache Pekko HTTP for Scala"
+ },
+ {
+  "name": "Polka",
+  "use_instead": "Hono or tinyhttp"
+ },
+ {
+  "name": "Protractor",
+  "use_instead": "Playwright",
+  "stopped": "ended in 2023"
+ },
+ {
+  "name": "Puppet / Chef",
+  "use_instead": "Ansible"
+ },
+ {
+  "name": "Pyramid",
+  "use_instead": "Django or Flask"
+ },
+ {
+  "name": "Rakkas",
+  "use_instead": "React Router or Next.js",
+  "stopped": "no release since 2022"
+ },
+ {
+  "name": "Recoil",
+  "use_instead": "Jotai or Zustand",
+  "stopped": "the repository is archived"
+ },
+ {
+  "name": "Redash",
+  "use_instead": "Metabase or Apache Superset"
+ },
+ {
+  "name": "RedwoodJS (GraphQL)",
+  "use_instead": "Next.js or RedwoodSDK"
+ },
+ {
+  "name": "Restify",
+  "use_instead": "Fastify"
+ },
+ {
+  "name": "RethinkDB",
+  "use_instead": "PostgreSQL or MongoDB"
+ },
+ {
+  "name": "Revel",
+  "use_instead": "Gin or Chi",
+  "stopped": "no change since 2022"
+ },
+ {
+  "name": "Sails.js",
+  "use_instead": "AdonisJS or NestJS"
+ },
+ {
+  "name": "Sanic",
+  "use_instead": "FastAPI"
+ },
+ {
+  "name": "Spark (Java)",
+  "use_instead": "Javalin",
+  "stopped": "no change since 2022"
+ },
+ {
+  "name": "styled-components",
+  "use_instead": "Tailwind CSS"
+ },
+ {
+  "name": "Tide",
+  "use_instead": "Axum",
+  "stopped": "no release since 2021"
+ },
+ {
+  "name": "Tornado",
+  "use_instead": "FastAPI"
+ },
+ {
+  "name": "Vagrant",
+  "use_instead": "Docker Compose or Dev Containers"
+ },
+ {
+  "name": "VerneMQ",
+  "use_instead": "EMQX or Eclipse Mosquitto"
+ },
+ {
+  "name": "Visual Basic .NET / VB6",
+  "use_instead": "C#"
+ },
+ {
+  "name": "Visual Studio App Center",
+  "use_instead": "Expo EAS, Codemagic or Firebase",
+  "stopped": "closed on 2025-03-31"
+ },
+ {
+  "name": "Warp",
+  "use_instead": "Axum"
+ },
+ {
+  "name": "Xamarin",
+  "use_instead": ".NET MAUI or Flutter",
+  "stopped": "support ended in May 2024"
+ },
+ {
+  "name": "Yii 2",
+  "use_instead": "Laravel"
+ }
+]

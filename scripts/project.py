@@ -28,6 +28,9 @@ import sys
 from pathlib import Path
 from typing import Any
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import lookup_kb  # noqa: E402
+
 SKILL_DIR = Path(__file__).resolve().parent.parent
 GATES = ("scope", "plan", "launch")
 
@@ -356,13 +359,15 @@ def rule_errors(data: dict[str, Any]) -> list[str]:
 
 
 def stopped(name: str) -> str | None:
-    """Why this tool has no future, if our checked table says so."""
+    """Why this tool is on the list of old tools, and what to use instead."""
     try:
         products = json.loads((SKILL_DIR / "kb" / "sources.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return None
     plain = re.sub(r"[\s\d.]+$", "", name).lower()
-    return next((text(p["stopped"]) for p in products if p.get("stopped") and text(p.get("product")).lower() == plain), None)
+    known = next((text(p["stopped"]) for p in products if p.get("stopped") and text(p.get("product")).lower() == plain), None)
+    old = None if known else lookup_kb.retired(name)
+    return f"{old.get('stopped') or 'it is old and a better choice exists'} (use {old['use_instead']})" if old else known
 
 
 def support_ended(name: str, version: str) -> str | None:
@@ -393,7 +398,7 @@ def stack_errors(data: dict[str, Any]) -> list[str]:
             errors.append(f"technology '{name}': 'layer' must be one of {', '.join(LAYERS)}")
         over = stopped(name)
         if over and not text(t.get("keep_because")):
-            errors.append(f"technology '{name}' has no future: {over}. Choose another one. Only if the user's existing system already runs on it: write 'keep_because' with the reason and the plan to move away")
+            errors.append(f"technology '{name}' is on the list of old tools: {over}. Choose another one. Only if the user's existing system already runs on it, or the user insists: write 'keep_because' with the reason and the plan to move away")
         if version.lower() == "service":
             continue
         if not re.search(r"\d", version):

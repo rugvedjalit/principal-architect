@@ -8,7 +8,6 @@ One row for each tool in [`../languages-frameworks.md`](../languages-frameworks.
 |---|---|---|---|
 | **Node.js (TypeScript)** | Web servers, APIs, tools | The team writes the screens in JavaScript too | One language for everything and the largest choice of packages; Python is better for data work |
 | **Bun** | Development tools, small fast services | Fast installs and starts matter and your packages were tested | Faster and more built in than Node.js; Node.js is the safer long-term base |
-| **Deno** | Only in projects already built on it | Until the move to Node.js or Bun | Safe by default and TypeScript built in; but its makers stop developing it, so Node.js is the safe choice |
 | **Python** | Data, AI, staff systems, automation | The work is about data or AI, or Django fits | Best libraries for data and AI, easy to read; slower than Go or Java |
 | **Java (OpenJDK)** | Banks, insurance, large companies | The system must live ten years with many developers | Very stable and many trained people; more code than Python or Node |
 | **Go** | Network services, tools, gateways | Many connections, small servers, one file to install | Simple and small; fewer ready web parts than Node or PHP |

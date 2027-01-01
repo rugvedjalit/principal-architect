@@ -11,7 +11,6 @@ The first choices are in [security-auth-payments-obs-ai.md](./security-auth-paym
 | Name | Type | Main Use | Open Source / Paid | License & Gotcha |
 |---|---|---|---|---|
 | **Auth.js (NextAuth)** | Login library (JavaScript) | Existing Next.js apps | Open Source | **ISC (Permissive)** (now kept by the Better Auth team, who suggest Better Auth for new work) |
-| **Passport** | Login building block (Node) | Existing Express apps | Open Source | **MIT** (**QUIET: no change since 2024**; you build the screens and safety yourself) |
 | **Logto** | Login server with ready pages | Apps with several customers | Open Source + Paid Cloud | **MPL-2.0** (only changed files must stay open) |
 | **ZITADEL** | Login server | Companies with many customer organisations | Open Source + Paid Cloud | **⚠️ AGPL-3.0** since version 3 |
 | **Casdoor** | Login server | Many login ways with an admin screen | Open Source + Paid Cloud | **Apache-2.0** (read its security notes and keep it updated) |
@@ -79,12 +78,10 @@ The first choices are in [security-auth-payments-obs-ai.md](./security-auth-paym
 | **Fluent Bit** | Collects and sends logs | Every larger system | Open Source | **Apache-2.0** (settings take time) |
 | **Vector** | Collects and sends logs | Fast, one program | Open Source | **MPL-2.0** (belongs to Datadog) |
 | **Grafana Alloy** | Collects logs, numbers and traces | Grafana users; follows Promtail and Grafana Agent | Open Source | **Apache-2.0** (own settings language) |
-| **Nagios** | Watches servers | Existing set-ups | Open Source + Paid | **⚠️ GPL-2.0** (old style: Zabbix or Prometheus for new work) |
 | **Checkmk** | Watches servers and networks | Many machines and network devices | Open Source + Paid | **⚠️ GPL-2.0** (larger version is paid) |
 | **Dynatrace** | Full monitoring service | Large companies | Paid | Proprietary (high price) |
 | **Amazon CloudWatch / Azure Monitor** | Monitoring of the cloud | Apps on that cloud | Paid | Proprietary (log price surprises: set how long logs stay) |
 | **PagerDuty** | Wakes the right person | Teams on duty day and night | Free Tier + Paid | Proprietary (price per person) |
-| **Opsgenie** | Wakes the right person | None: move away | Paid | Proprietary (**ENDING: Atlassian switches it off on 2027-04-05 and deletes the data**; use PagerDuty, Jira Service Management or Better Stack) |
 | **Healthchecks.io** | Alarm when a job did not run | Backups and nightly jobs | Open Source + Paid Cloud | **BSD-3** (small and very useful) |
 | **Gatus** | Checks addresses from a file | Status page kept in git | Open Source | **Apache-2.0** (no screen for settings) |
 | **Firebase Crashlytics** | Crash reports of phone apps | Android and iPhone apps | Free | Proprietary, free (Google service) |
@@ -112,10 +109,8 @@ The first choices are in [security-auth-payments-obs-ai.md](./security-auth-paym
 | **Sanity** | Content service | Teams that edit together | Free Tier + Paid | Proprietary (content lives in its cloud) |
 | **Contentful / Storyblok** | Content service | Large marketing teams | Free Tier + Paid | Proprietary (large price steps) |
 | **Drupal** | Content system (PHP) | Government and large sites with many rights | Open Source | **⚠️ GPL-2.0** (big updates need planning) |
-| **Joomla** | Content system (PHP) | Existing sites | Open Source | **⚠️ GPL-2.0** (fewer users each year) |
 | **TYPO3** | Content system (PHP) | Companies and government in Germany | Open Source | **⚠️ GPL-2.0** (few specialists elsewhere) |
 | **Wagtail** | Content system (Python, Django) | Django teams | Open Source | **BSD-3** (needs developers) |
-| **Keystone** | Content system (Node) | Existing GraphQL projects | Open Source | **MIT** (slow development: Payload for new work) |
 | **Decap CMS / Sveltia** | Editing pages kept in git | Small static sites | Open Source | **MIT** (editors need an account) |
 | **Umbraco** | Content system (.NET) | .NET agencies | Open Source + Paid | **MIT** (add-ons and cloud are paid) |
 | **BookStack / Wiki.js / Outline** | Own wiki | Staff handbook | Open Source | **MIT / AGPL-3.0 ⚠️ / BSL ⚠️** (check the one you choose) |
@@ -126,7 +121,6 @@ The first choices are in [security-auth-payments-obs-ai.md](./security-auth-paym
 | **n8n** | Automation with a screen | Linking products and AI steps | Source-Available + Paid | **⚠️ Sustainable Use License** (own company use is free; not for selling it as part of your product) |
 | **Zapier / Make** | Automation service | Small links without a server | Free Tier + Paid | Proprietary (price grows with steps) |
 | **Activepieces** | Automation with a screen | Open follower for simple links | Open Source + Paid Cloud | **MIT** core with paid parts |
-| **Huginn** | Automation (Ruby) | Hobby use | Open Source | **MIT** (few changes) |
 | **Windmill** | Scripts become tools and flows | Internal tools by developers | Open Source + Paid | **⚠️ AGPL-3.0** |
 | **Microsoft Power Automate** | Automation | Microsoft 365 companies | Paid | Proprietary (price per user or flow) |
 | **UiPath / Robocorp** | Robots that use old screens | Old programs without an API | Paid | Proprietary (breaks when the screen changes: an API is always better) |

@@ -14,7 +14,6 @@ One row for each tool in [`../testing-quality-tools.md`](../testing-quality-tool
 | **Appium** | Real phone apps | Android and iPhone with one test | Works with any app; slow and hard to set up |
 | **Maestro** | Phone apps | A few main paths, quick | Simple text files; Appium can do more |
 | **Detox** | React Native apps | Tests in each build | Waits for the app by itself; only React Native |
-| **Protractor** | Only old Angular tests | Until the tests are moved | Not better any more: ended in 2023; Playwright is faster and steadier |
 | **BrowserStack / Sauce Labs / TestMu AI (was LambdaTest)** | Before launch of public apps | Many phone models matter | No drawer full of phones; monthly price |
 
 ## 2. Tests of Single Parts

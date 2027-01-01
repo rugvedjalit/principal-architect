@@ -29,8 +29,6 @@ The first choices are in [queues-streaming-comms.md](./queues-streaming-comms.md
 | **Apache ActiveMQ / Artemis** | Message broker (Java) | Java companies with JMS | Open Source | **Apache-2.0** (RabbitMQ is easier for others) |
 | **Apache RocketMQ** | Message broker | Very much traffic, common in Asia | Open Source | **Apache-2.0** (much of the help is in Chinese) |
 | **ZeroMQ** | Message library | Inside own programs | Open Source | **MPL-2.0** (no broker: nothing is kept) |
-| **NSQ** | Message broker (Go) | Existing systems | Open Source | **MIT** (slow development: NATS for new work) |
-| **Beanstalkd** | Small job queue | Existing systems | Open Source | **MIT** (few changes) |
 | **IBM MQ / Solace** | Message broker | Banks | Paid | Proprietary (expensive) |
 | **Azure Event Hubs / Event Grid** | Event services | Azure apps | Paid | Proprietary (Azure only) |
 | **Amazon SNS / EventBridge** | Event services | AWS apps | Paid | Proprietary (AWS only) |
@@ -65,7 +63,6 @@ The first choices are in [queues-streaming-comms.md](./queues-streaming-comms.md
 | **Mattermost / Rocket.Chat** | Team chat on your server | Staff chat | Open Source + Paid | **⚠️ Mixed licences** (free versions have limits: read them) |
 | **Stream / Sendbird** | Chat service | Chat inside your app quickly | Free Tier + Paid | Proprietary (price jumps with users) |
 | **HiveMQ** | MQTT broker | Factories and cars | Open Source + Paid | **Apache-2.0** (the free version runs on one server) |
-| **VerneMQ** | MQTT broker | Existing systems | Open Source | **Apache-2.0** (small team) |
 | **AWS IoT Core** | MQTT service | Devices on AWS | Paid | Proprietary (price per message) |
 
 ## 5. Email and Messages to People

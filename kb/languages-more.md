@@ -29,9 +29,6 @@ The first choices are in [languages-frameworks.md](./languages-frameworks.md). S
 | **MATLAB** | Language for engineers | Research and control systems | Paid | Proprietary (price per user; GNU Octave is a free follower) |
 | **Zig** | System language | Small fast programs | Open Source | **MIT** (still below version 1) |
 | **Lua** | Small script language | Inside games, Nginx and Redis | Open Source | **MIT** (few own libraries) |
-| **Perl** | Script language | Existing systems | Open Source | **Artistic / GPL-1.0** (few new developers) |
-| **COBOL** | Business language | Existing bank and government systems | Free | Open standard (plan knowledge transfer before the experts leave) |
-| **Visual Basic .NET / VB6** | Business language | Existing programs | Free | Part of .NET (VB6 tools ended long ago: plan to move to C#) |
 | **Bash / PowerShell** | Script languages | Small server jobs | Open Source | **⚠️ GPL-3.0 / MIT** (above about 100 lines use Python or Go) |
 | **Crystal** | Ruby-like fast language | Small services | Open Source | **Apache-2.0** (small community) |
 | **Nim** | Python-like fast language | Small tools | Open Source | **MIT** (small community) |

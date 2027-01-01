@@ -11,7 +11,6 @@ One row for each tool in [`../caching-and-cdn.md`](../caching-and-cdn.md), which
 | **Memcached** | Cache for ready pages and query results | You only need to keep simple values for a short time | Simpler than Valkey and uses all processor cores; but loses everything at restart |
 | **Garnet (Microsoft)** | Cache in .NET and Azure systems | One cache server is too slow and your team knows .NET | Uses many cores where Redis mostly uses one; far fewer users than Valkey |
 | **Dragonfly** | One very large cache server | A single Valkey is proven too small and you do not want a cluster | One big machine instead of a cluster; but not open source |
-| **KeyDB** | Existing KeyDB set-ups | Only when it already runs | Was faster than old Redis by using more cores; today Valkey has more activity |
 | **Aerospike** | Advertising, fraud checks, very large key-value data | Answers in about a millisecond from more data than fits in memory | Keeps data on fast disks, cheaper than all in memory; harder than Valkey |
 | **Upstash Redis** | Vercel, Cloudflare Workers and other serverless apps | There is no server on which a cache could run | Pay per request and reached over HTTP; at high traffic an own Valkey is cheaper |
 | **Amazon ElastiCache** | Apps on AWS | You need a shared cache and do not want to look after it | AWS repairs and updates it; costs more than Valkey on your own server |
@@ -27,7 +26,6 @@ One row for each tool in [`../caching-and-cdn.md`](../caching-and-cdn.md), which
 | **Hazelcast** | Java systems with several servers | Servers must share data and work in memory | Cache and calculations in one; much heavier than Valkey |
 | **Apache Ignite** | Large Java data systems | Very much data must be searched with SQL in memory | SQL over memory, which Valkey cannot do; needs specialists |
 | **Infinispan** | Quarkus, WildFly and Keycloak systems | You already use Red Hat Java tools | Fits these tools best; outside them Valkey is easier |
-| **Apache Geode** | Existing large Java systems | Only when it already runs | Strong copies between servers; few new users, Hazelcast has more help |
 | **Oracle Coherence** | Oracle and WebLogic systems | The company already pays Oracle | Deep link to Oracle products; no reason without them |
 | **Ristretto / Otter (Go)** | Inside one Go program | Hot data is read thousands of times a second | Safe when many parts read and write at once, a plain Go map is not; limits its own size and needs no extra server |
 | **Moka (Rust)** | Inside one Rust program | Hot data is read very often | Limits size and age by itself; no extra server |

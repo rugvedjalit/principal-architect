@@ -42,6 +42,11 @@ REQUIRED_TOPICS = {
     "data": "what private or sensitive data it holds and how long to keep it",
 }
 
+# Kinds of data. Files are kept in file storage, and the database keeps only the
+# facts about them (name, owner, size, place), so a backup stays small and fast.
+FILE_KINDS = ("image", "video", "audio", "pdf", "document", "medical-image", "3d")
+DATA_KINDS = ("records", "money", "text", *FILE_KINDS, "map", "sensor", "events", "search", "vector", "graph", "session", "other")
+
 
 def any_language_output() -> None:
     """Windows consoles may not know every letter; never crash because of that."""
@@ -62,6 +67,15 @@ def load(root: Path) -> dict[str, Any]:
     if not isinstance(data, dict):
         raise ValueError("docs/project.json must contain one JSON object")
     return tidy(data)
+
+
+def new_enough(data: dict[str, Any]) -> bool:
+    """Records started with version 2.0 have no 'format' and need no data map."""
+    return tuple(int(n) for n in re.findall(r"\d+", text(data.get("format")))[:2]) >= (2, 1)
+
+
+def industries() -> list[str]:
+    return sorted(p.stem for p in (SKILL_DIR / "industries").glob("*.md"))
 
 
 LISTS_OF_WORDS = {"requirements": ("pages", "proof"), "questions": ("decides",), "changes": ("affects", "updated", "old_terms"), "proofs": ("proves",)}
@@ -93,6 +107,8 @@ def tidy(data: dict[str, Any]) -> dict[str, Any]:
             for field in fields:
                 if field in entry:
                     entry[field] = words(entry[field])
+    if "industry" in data["project"]:
+        data["project"]["industry"] = [w.lower().removesuffix(".md") for w in words(data["project"]["industry"])]
     for q in items(data, "questions"):
         if "asked_times" in q:
             q["asked_times"] = number(q["asked_times"])
@@ -150,6 +166,8 @@ def fingerprint(data: dict[str, Any], gate: str) -> str:
             "flows": [[text(n.get("label")) for n in items(f, "nodes")] for f in items(data, "flows")],
             "to_arrange": sorted(text(a.get("what")) for a in items(data, "to_arrange")),
         }
+        if items(data, "data_map"):
+            payload["data_map"] = sorted([text(d.get("what")), text(d.get("home"))] for d in items(data, "data_map"))
     raw = json.dumps(payload, sort_keys=True, ensure_ascii=False)
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:16]
 
@@ -179,6 +197,10 @@ def scope_ready(data: dict[str, Any]) -> list[str]:
             errors.append(f"project.{field} is empty")
     if project.get("mode") not in ("plan-only", "plan-and-build"):
         errors.append("project.mode must be 'plan-only' or 'plan-and-build' (ask the user which one they want)")
+    if new_enough(data):
+        known, chosen = industries(), words(project.get("industry"))
+        if not chosen or set(chosen) - set(known):
+            errors.append(f"project.industry: choose one or two of {', '.join(known)}, and read that file in industries/")
     if not any(text(u.get("name")) and text(u.get("does")) for u in items(data, "users")):
         errors.append("users: list who uses it and what each one does")
 
@@ -228,6 +250,54 @@ def scope_ready(data: dict[str, Any]) -> list[str]:
     return errors
 
 
+def _same_part(a: str, b: str) -> bool:
+    """'PostgreSQL 18' and 'PostgreSQL' are the same part."""
+    a, b = a.lower(), b.lower()
+    return bool(a and b) and (a in b or b in a)
+
+
+def data_map_errors(data: dict[str, Any]) -> list[str]:
+    """Every kind of data has one home, every copy can be rebuilt."""
+    entries = items(data, "data_map")
+    if not entries:
+        return ["data_map: list each kind of data, where it is kept and how it is backed up (see: fields data_map)"]
+    errors = []
+    parts = [text(t.get("name")) for t in tech_in_use(data)]
+    databases = [text(d.get("home")) for d in entries if d.get("kind") in ("records", "money")]
+    seen: set[str] = set()
+    for d in entries:
+        what, home, kind = text(d.get("what")) or "?", text(d.get("home")), d.get("kind")
+        if what.lower() in seen:
+            errors.append(f"data '{what}': listed twice. Each kind of data has exactly one home; put the others under 'copies'")
+        seen.add(what.lower())
+        for field in ("what", "home", "size", "keep", "backup"):
+            if not text(d.get(field)):
+                errors.append(f"data '{what}': '{field}' is empty")
+        if kind not in DATA_KINDS:
+            errors.append(f"data '{what}': kind must be one of {', '.join(DATA_KINDS)}")
+        if home and "disk folder" not in home.lower() and not any(_same_part(home, name) for name in parts):
+            errors.append(f"data '{what}': its home '{home}' is not in the technology list (for files on your own server write 'server disk folder ...')")
+        if kind in FILE_KINDS and any(_same_part(home, db) for db in databases) and not text(d.get("why_here")):
+            errors.append(f"data '{what}': files belong in file storage, not inside the database. Change 'home', or explain in 'why_here' (for example: 50 small logos)")
+        for copy in items(d, "copies"):
+            where = text(copy.get("where"))
+            if not any(_same_part(where, name) for name in parts):
+                errors.append(f"data '{what}': the copy in '{where or '?'}' is not in the technology list")
+            for field, meaning in (("updated_by", "what keeps it up to date"), ("max_age", "how old it may be"), ("rebuild", "how to make it again from the home")):
+                if not text(copy.get(field)):
+                    errors.append(f"data '{what}': copy in '{where or '?'}': '{field}' is empty ({meaning})")
+    return errors
+
+
+def rule_errors(data: dict[str, Any]) -> list[str]:
+    if not isinstance(data.get("rules"), list):
+        return ["rules: list the laws and official rules that touch this project and what we do about each (write [] only if there are none)"]
+    return [
+        f"rule '{text(r.get('rule')) or '?'}': '{field}' is empty"
+        for r in items(data, "rules") for field in ("rule", "why", "we_do", "source") if not text(r.get(field))
+    ]
+
+
 def plan_ready(data: dict[str, Any]) -> list[str]:
     errors = scope_ready(data)
     page_ids = {text(p.get("id")) for p in items(data, "pages")}
@@ -250,6 +320,9 @@ def plan_ready(data: dict[str, Any]) -> list[str]:
         for field in ("name", "job", "why", "kind", "monthly_cost"):
             if text(t.get(field)) == "":
                 errors.append(f"technology '{text(t.get('name')) or '?'}': '{field}' is empty")
+
+    if new_enough(data):
+        errors += data_map_errors(data) + rule_errors(data)
 
     server = data.get("server") or {}
     for field in ("where", "vcpu", "ram_gb", "disk_gb", "os"):
@@ -396,7 +469,9 @@ def check_gate(root: Path, data: dict[str, Any], gate: str, ready_only: bool = F
 
 
 FIELDS = {
-    "project": "mode: plan-only | plan-and-build. tier: 1, 2 or 3. has_ui: true | false",
+    "project": "mode: plan-only | plan-and-build. tier: 1, 2 or 3. has_ui: true | false. industry: one or two file names from industries/, without .md",
+    "data_map": f"one line for each kind of data. home: the ONE place that is right when two places differ. kind: {', '.join(DATA_KINDS)}. copies: search index, cache, report database; each with updated_by, max_age, rebuild",
+    "rules": "laws and official rules, from the industry file. source: official link or 'ask a lawyer'. [] only when there are none",
     "look": "accent: one colour like #2E6F57. feel: a few words",
     "users": "every type of person who uses it",
     "questions": f"decides: one or two of {', '.join(REQUIRED_TOPICS)}. status: open | answered | assumed. answer: full words, never just 'b'",
@@ -414,7 +489,7 @@ FIELDS = {
 }
 FIELD_GROUPS = {
     "scope": ("project", "users", "questions", "requirements"),
-    "plan": ("look", "technologies", "decisions", "server", "cost", "to_arrange", "flows", "pages"),
+    "plan": ("look", "data_map", "technologies", "decisions", "server", "cost", "to_arrange", "rules", "flows", "pages"),
     "build": ("technologies", "changes", "proofs", "waivers"),
 }
 
@@ -427,8 +502,8 @@ def cmd_fields(name: str) -> int:
     example = json.loads((SKILL_DIR / "templates" / "project.example.json").read_text(encoding="utf-8"))
     for part in parts:
         value = example.get(part)
-        shown = value[:1] if isinstance(value, list) else value
-        print(f'## "{part}"{" (a list; one example)" if isinstance(value, list) else ""}: {FIELDS[part]}')
+        shown = value[:2 if part == "data_map" else 1] if isinstance(value, list) else value
+        print(f'## "{part}"{" (a list; example)" if isinstance(value, list) else ""}: {FIELDS[part]}')
         print(json.dumps(shown, ensure_ascii=False, indent=1) + "\n")
     return 0
 

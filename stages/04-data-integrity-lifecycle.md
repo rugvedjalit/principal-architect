@@ -18,17 +18,18 @@ and [../references/hosting-oss-scorecard.md](../references/hosting-oss-scorecard
 
 ---
 
-## Step 4.1 — Map Hidden Data Workloads → Database Types (Gap-Filler)
-For every feature and lifecycle signal from Stage 1, silently consult the full
-catalog of **23 data models + 12 execution styles** and output **only matched
-workloads**:
-1. **Workload → Ideal Type** (e.g., Orders → Relational; Uploads → Object Store;
-   Product Search → Search/Inverted-Index; Sessions/Rate Limits → Key-Value).
-2. **Day-1 Required vs. Consolidated-for-Now** with exact split trigger (e.g.,
-   *"Start search in Postgres FTS; split to Meilisearch/Typesense when corpus >
-   500K items or p95 search > 150ms"*).
-3. **3-Tier Pick** (Open-Source Self-Hosted | Managed-OSS | Paid SaaS) +
-   OSS License check (flag AGPL/SSPL/BSL!) + **#1 Best Pick**.
+## Step 4.1 — From the Approved Data Map to the Design
+`data_map` was approved in step 2. For each line write the details, using
+[../references/data-kinds.md](../references/data-kinds.md):
+1. Tables, or folders and file names, with the facts kept about each file.
+2. What happens on arrival: checks, sizes, conversion, text reading, virus scan.
+3. Who may see it, and how a file is opened (private link that expires).
+4. For each copy: outbox event, version check, allowed age, alarm, rebuild command,
+   nightly comparison. Put the rebuild and the restore of database **and** files in
+   `proofs`.
+5. The number at which it gets its own database later.
+
+A data need found only now is a new fact: change `data_map` and ask again.
 
 ## Step 4.2 — Multi-Tenancy Isolation Model (If B2B / Multi-Org)
 This is a **One-Way Door**—confirm with the user:

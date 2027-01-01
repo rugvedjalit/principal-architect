@@ -1,4 +1,5 @@
 {
+ "format": "2.1",
  "project": {
   "name": "Village Library Desk",
   "one_line": "Members reserve books on their phone and the librarian lends and returns them at the desk.",
@@ -6,6 +7,7 @@
   "mode": "plan-and-build",
   "language": "English",
   "has_ui": true,
+  "industry": ["education"],
   "tier": 1
  },
 "look": {
@@ -168,6 +170,32 @@
    "confirmed_by": "plan"
   }
  ],
+ "data_map": [
+  {
+   "what": "Books, members and loans",
+   "kind": "records",
+   "home": "PostgreSQL",
+   "size": "6,000 books, 800 members, about 1 GB in 5 years",
+   "keep": "members: until 1 year after they leave",
+   "backup": "every night to a second disk outside the office PC",
+   "copies": [
+    {
+     "where": "PostgreSQL text search",
+     "updated_by": "saved together with the book",
+     "max_age": "0 seconds",
+     "rebuild": "manage.py rebuild_search, takes 1 minute"
+    }
+   ]
+  },
+  {
+   "what": "Book cover photos",
+   "kind": "image",
+   "home": "Server disk folder /srv/library/covers",
+   "size": "6,000 photos in 2 sizes, about 1 GB",
+   "keep": "while the library owns the book",
+   "backup": "every night, right after the database"
+  }
+ ],
  "technologies": [
   {
    "name": "Django",
@@ -237,6 +265,14 @@
    "who": "Librarian",
    "time": "before the first day",
    "cost": "0 if you have a spare disk"
+  }
+ ],
+ "rules": [
+  {
+   "rule": "Personal data protection law of your country",
+   "why": "Names and phone numbers of members are stored",
+   "we_do": "Ask only for name and phone, say why, delete on request",
+   "source": "ask a lawyer"
   }
  ],
  "flows": [

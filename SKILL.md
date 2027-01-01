@@ -11,7 +11,7 @@ description: >-
 license: Apache-2.0
 metadata:
   author: "Rugved Jalit"
-  version: "2.0.0"
+  version: "2.1.0"
   standard: "agentskills-v1"
 ---
 
@@ -85,6 +85,10 @@ Load one stage file at a time.
 | 3 | 11 Build | [stages/11-build.md](./stages/11-build.md) | working slices |
 | 4 | 12 Prove and hand over | [stages/12-prove-and-launch.md](./stages/12-prove-and-launch.md) | proofs, handoff, then **STOP 3** |
 
+In stage 1, read the one file in `industries/` that fits the project (`other.md` when
+none does). It lists the usual users, questions, rules to check, ready-made products
+and mistakes of that field.
+
 For a plan-only request, end after stage 10. Load
 [modes/brownfield.md](./modes/brownfield.md) when a codebase already exists and
 [modes/ai-llm.md](./modes/ai-llm.md) when the product uses AI.
@@ -107,15 +111,18 @@ data, backup, start and build sections are always needed.
 
 ## Choosing technology
 
-1. Match needs with [references/signals.md](./references/signals.md). Show the
+1. First ask whether a ready-made product does the job (`--domain readymade`).
+2. Map the data (`data_map`): one home for each kind, files outside the database,
+   copies that can be rebuilt. Guide: [references/data-kinds.md](./references/data-kinds.md).
+3. Match needs with [references/signals.md](./references/signals.md). Show the
    user only what applies to them, never the whole catalogue.
-2. Look up options in the local knowledge base first, which saves web searches:
+4. Look up options in the local knowledge base first, which saves web searches:
    `python3 $S/lookup_kb.py --domain <domain> [-q words]`. Domains: databases,
-   caching, comms, messaging, network, hosting, ownserver, frameworks, security,
-   observability, ai. Each result shows its official source, licence, latest
+   files (images, PDF, video, OCR), maps, caching, comms, protocols, messaging,
+   network, hosting, ownserver, frameworks, security, observability, ai, readymade. Each result shows its official source, licence, latest
    version, support end date and the date it was checked.
-3. Compare open source, managed and paid. Pick one and say why the runner-up lost.
-4. Search the web only for what is missing, marked old, or a price someone will
+5. Compare open source, managed and paid. Pick one and say why the runner-up lost.
+6. Search the web only for what is missing, marked old, or a price someone will
    pay. Never state a price, version or licence from memory as a fact.
 
 Follow [protocol/decision-protocol.md](./protocol/decision-protocol.md) and

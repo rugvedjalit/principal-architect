@@ -3,14 +3,32 @@
 **Goal:** decide the main parts, then show the whole plan simply enough that the
 user can say yes or no.
 
-**Load:** [../references/architecture-and-client.md](../references/architecture-and-client.md).
+**Load:** [../references/architecture-and-client.md](../references/architecture-and-client.md)
+and [../references/data-kinds.md](../references/data-kinds.md) (section 1, then only
+the kinds of data this project has).
 Look up options with `lookup_kb.py`; load other `references/` only for needs found
 in stage 1.
 
 Everything in this stage goes into `docs/project.json` (`project.py fields plan`
 shows how). Write **no other documents** before STOP 2: `render` makes the pack.
 
-## 3.1 Decide the shape
+## 3.1 Use, extend or build?
+Look at `lookup_kb.py --domain readymade` and the industry file. If a ready-made
+product covers about 80% of the `in` list, put it beside your own plan in
+`decisions` (topic `build-or-buy`) with cost and what would be missing. Say
+honestly when buying is better for the user.
+
+## 3.2 Map the data
+List every kind of data in `data_map` **before** choosing technology: what, kind,
+its one home, size after 1 to 3 years, how long it is kept, how it is backed up.
+- Photos, PDF, video and other files: file storage. Facts about them: database.
+- Maps, sensor values, search, reports: see the start and split points in the table.
+- `copies` only if a requirement or number needs one now. Each copy needs
+  `updated_by`, `max_age` and `rebuild`.
+- A small project has 2 to 5 lines. The file sizes here decide the disk size and
+  delivery cost: correct `server` and `cost` from stage 2 if needed.
+
+## 3.3 Decide the shape
 - Default: **one application with clear modules** and one database. Add a
   background worker only if a task takes longer than 1 to 2 seconds.
 - Anything more (several services, event streams, serverless) needs a number or
@@ -20,7 +38,7 @@ shows how). Write **no other documents** before STOP 2: `render` makes the pack.
 - Screens: web app, installable web app, or mobile app, according to who uses it,
   on which device, and whether the internet can drop.
 
-## 3.2 Choose the technologies
+## 3.4 Choose the technologies
 For each need: compare open source, managed and paid; pick one. Write in
 `technologies`: `name`, `job` (what it does **in this project**), `why`, `kind`,
 `monthly_cost`, `version` (still supported), `status: in-use`. Parts needed only
@@ -32,7 +50,7 @@ against the code.
 Put the main choices in `decisions` with `runner_up` and `door`. Hard-to-undo
 ones need `confirmed_by` (see [../protocol/gates-and-changes.md](../protocol/gates-and-changes.md)).
 
-## 3.3 Draw the flows
+## 3.5 Draw the flows
 Two flowcharts in `flows`, each about 5 to 16 boxes with short labels:
 - `journey`: what people do, step by step, with the yes/no questions and what
   happens when something goes wrong.
@@ -41,7 +59,7 @@ Two flowcharts in `flows`, each about 5 to 16 boxes with short labels:
 
 Box kinds: `person`, `screen`, `system`, `decision`, `data`, `external`.
 
-## 3.4 List the screens
+## 3.6 List the screens
 Every screen in `pages`: `id`, `name`, `user`, `device` (`phone` or `desktop`),
 `purpose`, `blocks`, and `goto` on buttons so the preview can be clicked through a
 whole journey. Use realistic sample data, clearly fake.
@@ -56,14 +74,19 @@ phone / desktop switch; every screen must work in both unless the user said othe
 Include login, first-time setup and the error or "internet is down" state. Each
 screen must serve a requirement marked `in`; if it serves none, remove it.
 
-## 3.5 List what the user must arrange
+## 3.7 List what the user must arrange, and the rules
 In `to_arrange`: everything only they can buy, register or prepare, each with
 `what`, `why`, `who`, `time` (how long it takes) and `cost`. Typical: domain,
 server or cloud account, internet line, payment provider approval, SMS or WhatsApp
 sender registration (can take weeks), app store account, backup place, devices,
 staff names, a lawyer's check. Write `[]` only when there is really nothing.
 
-## 3.6 Make and check the pack
+In `rules`: every law or official rule from the industry file that really applies,
+each with `rule`, `why`, `we_do` (the field, screen, log or setting that follows it)
+and `source`. Check on the official page that it is still right. What must be built
+for it becomes a requirement. You give guidance, not legal advice: say so.
+
+## 3.8 Make and check the pack
 ```bash
 python3 $S/project.py check  <project> --gate plan --ready
 python3 $S/project.py render <project>
@@ -81,7 +104,7 @@ this, or change something?" **End your turn.**
 
 Then: `project.py approve --gate plan --quote "..."`
 
-## 3.7 After approval (step 3)
+## 3.9 After approval (step 3)
 Write the architecture document ([template](../templates/03-architecture.md), or
 [small-design](../templates/small-design.md) for Tier 1) and a first `AGENTS.md`
 ([template](../templates/AGENTS-contract.md)).

@@ -62,7 +62,9 @@ Elevation of Privilege) + mandatory automated security tests:
 - Webhook invalid-signature rejection & SSRF block tests
 
 ## Step 7.5 — Privacy, Legal & Compliance Applicability Matrix
-- Map applicable regimes (GDPR, CCPA, PCI-DSS, HIPAA, SOC2, Data Residency).
+- Start from `rules` in `project.json` and the industry file. For each rule write the
+  field, screen, log or setting that follows it, and the test that shows it.
+- Check also: DPDP (India), GDPR, CCPA, PCI-DSS, HIPAA, SOC2, data residency.
 - Maintain a **Sub-Processor List** (hosting, DB, auth, email, payments, logs,
   LLM provider), DPA/Privacy/ToS skeleton requirements, DSAR export/deletion SLA,
   and legal-hold rules.

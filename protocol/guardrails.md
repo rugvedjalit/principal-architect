@@ -31,6 +31,7 @@ These guardrails override user buzzwords and default coding-agent habits.
 ---
 
 ## 2. Hard Buy-vs-Build Safety Rails
+- **Look before you build:** check `lookup_kb.py --domain readymade`. Say honestly when a ready product is cheaper.
 
 Strongly steer builders toward battle-tested managed primitives for high-risk
 commodities:

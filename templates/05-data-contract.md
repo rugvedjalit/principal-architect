@@ -6,6 +6,16 @@
 | `<Core transactional entities>` | Relational | `<PostgreSQL>` | `<7-step ladder>` | `PostgreSQL (Permissive)` |
 | `<User file uploads>` | Object / Blob | `<R2 / S3 / SeaweedFS>` | `Day-1 Separate` | `<Permissive / SaaS>` |
 
+### One home, and copies that can be rebuilt
+| Data | Home | Copy in | Updated by | May be how old | Rebuild command | Compared |
+|---|---|---|---|---|---|---|
+| `<products>` | `<PostgreSQL>` | `<Meilisearch>` | `<outbox worker, newer version wins>` | `<30 seconds, alarm at 5 minutes>` | `<manage.py rebuild_search>` | `<every night>` |
+
+### Files
+| File | Limit and checks | Sizes or formats made | Who may open it | Deleted when |
+|---|---|---|---|---|
+| `<product photo>` | `<10 MB, 40 megapixels, real type, hidden data removed>` | `<320, 800, 1600 px WebP>` | `<everyone, through CDN>` | `<product deleted + 30 days>` |
+
 ## 2. Entity-Relationship Diagram (Core Tables)
 ```mermaid
 erDiagram

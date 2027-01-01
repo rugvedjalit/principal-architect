@@ -154,6 +154,86 @@ class TestGates(Project):
         self.assertProblem(tracker.change_errors(self.root, self.data), "still says 'Cloud Run'")
 
 
+class TestDataMap(Project):
+    """Where each kind of data lives is decided before the plan is approved."""
+
+    def problems(self) -> list[str]:
+        return tracker.plan_ready(tracker.tidy(self.data))
+
+    def test_example_is_complete(self) -> None:
+        self.assertEqual(self.problems(), [])
+
+    def test_plan_without_a_data_map_is_stopped(self) -> None:
+        self.data["data_map"] = []
+        self.assertProblem(self.problems(), "list each kind of data")
+
+    def test_photos_inside_the_database_are_questioned(self) -> None:
+        photo = {"what": "Covers", "kind": "image", "home": "PostgreSQL", "size": "2 GB", "keep": "always", "backup": "nightly"}
+        self.data["data_map"].append(photo)
+        self.assertProblem(self.problems(), "files belong in file storage")
+        photo["home"] = "Server disk folder /srv/files"
+        self.assertEqual(self.problems(), [])
+
+    def test_every_home_is_a_planned_technology(self) -> None:
+        self.data["data_map"][0]["home"] = "MongoDB"
+        self.assertProblem(self.problems(), "not in the technology list")
+
+    def test_a_copy_must_say_how_it_is_rebuilt(self) -> None:
+        self.data["data_map"][0]["copies"] = [{"where": "PostgreSQL text search", "updated_by": "trigger", "max_age": "0 seconds"}]
+        self.assertProblem(self.problems(), "'rebuild' is empty")
+
+    def test_one_home_only(self) -> None:
+        self.data["data_map"].append(dict(self.data["data_map"][0]))
+        self.assertProblem(self.problems(), "exactly one home")
+
+    def test_rules_cannot_be_forgotten(self) -> None:
+        self.data["rules"] = None
+        self.assertProblem(self.problems(), "rules: list the laws")
+
+    def test_industry_file_must_exist(self) -> None:
+        self.data["project"]["industry"] = "space travel"
+        self.assertProblem(tracker.scope_ready(tracker.tidy(self.data)), "project.industry")
+        self.data["project"]["industry"] = "other"
+        self.assertEqual(tracker.scope_ready(self.data), [])
+
+    def test_projects_from_version_2_0_still_work(self) -> None:
+        for key in ("format", "data_map", "rules"):
+            del self.data[key]
+        del self.data["project"]["industry"]
+        self.assertEqual(self.problems(), [])
+
+    def test_moving_data_after_approval_closes_the_plan(self) -> None:
+        self.approve("scope", "plan")
+        self.data["data_map"][0]["home"] = "Django"
+        self.assertProblem(tracker.check_gate(self.root, self.data, "plan"), "changed after the user approved")
+
+    def test_user_sees_data_and_rules(self) -> None:
+        files = render_pack.outputs(self.root, self.data)
+        for name in ("00-PLAN-PACK.md", "00-preview.html"):
+            self.assertIn("Your information and where it is kept", files[name])
+            self.assertIn("Rules that apply", files[name])
+
+
+class TestIndustries(unittest.TestCase):
+    def test_every_file_is_complete_and_short(self) -> None:
+        names = tracker.industries()
+        self.assertEqual(len(names), 11)
+        for name in names:
+            body = (ROOT / "industries" / f"{name}.md").read_text(encoding="utf-8")
+            self.assertNotIn("{{", body, name)
+            self.assertLess(len(body.splitlines()), 75, name)
+            self.assertIn("## Rules to check", body, name)
+            self.assertRegex(body, r"Checked 20\d\d-\d\d-\d\d", name)
+            if name != "other":
+                for part in ("**People:**", "**First version", "## Questions worth asking", "## Must never go wrong", "## Data", "## Ready-made first", "## Common mistakes"):
+                    self.assertIn(part, body, name)
+
+    def test_links_inside_the_skill_work(self) -> None:
+        for path in [*ROOT.glob("*.md"), *(p for folder in ("stages", "references", "industries", "modes", "protocol", "kb") for p in (ROOT / folder).glob("*.md"))]:
+            for target in re.findall(r"\]\((\.{1,2}/[^)#\s]+)", path.read_text(encoding="utf-8")):
+                self.assertTrue((path.parent / target).exists(), f"{path.name}: {target}")
+
+
 class TestPlanPack(Project):
     def test_pack_answers_what_people_ask_for(self) -> None:
         files = render_pack.outputs(self.root, self.data)
@@ -429,7 +509,7 @@ class TestCannotCheat(Project):
     def test_every_part_of_the_record_is_explained(self) -> None:
         """A small model got stuck reading the scripts to learn the fields."""
         blank = json.loads((ROOT / "templates" / "project.blank.json").read_text(encoding="utf-8"))
-        self.assertEqual(set(blank) - set(tracker.FIELDS), {"gates"})
+        self.assertEqual(set(blank) - set(tracker.FIELDS), {"gates", "format"})
         for name in [*tracker.FIELD_GROUPS, *tracker.FIELDS]:
             code, out = quiet(tracker.main, ["fields", name])
             self.assertEqual(code, 0, name)

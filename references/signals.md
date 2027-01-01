@@ -11,11 +11,11 @@ Surface **ONLY matched rows** to the user; load only the referenced catalog/mode
 | 4 | B2B SaaS / multiple customer companies | Multi-tenancy isolation (One-Way Door), tenant offboarding, noisy-neighbor limits | 3, 4, 7 | `references/databases-and-storage.md` |
 | 5 | Money, checkout, credits, inventory, seats, bookings | ACID transactions, locking/FSM, `Idempotency-Key`, reconciliation, PCI offload | 4, 5, 7 | `references/databases-and-storage.md` |
 | 6 | Subscriptions, usage billing, marketplace payouts | PSP (Stripe/Paddle/Razorpay), webhooks, dunning, metering, failed-payment SLO | 1, 5, 7 | `references/security-auth-legal.md` |
-| 7 | Image, PDF, video, audio, or document uploads | Object/Blob storage (never container disk!), presigned direct uploads, CDN/egress | 4, 5, 6 | `references/databases-and-storage.md` |
+| 7 | Photos, PDF, video, audio, scans, Excel or other files, in or out | File storage apart from the database, checks, sizes, hidden photo data, text reading (OCR), virus scan, backup of files, delivery cost | 2, 3, 4, 5, 6 | `references/data-kinds.md` sections 2 to 5, `lookup_kb.py --domain files` |
 | 8 | Search bar, typo tolerance, autocomplete, filters | Full-text search (Postgres FTS Day-1 → Meilisearch/Typesense on trigger) | 4 | `references/databases-and-storage.md` |
 | 9 | Semantic search, "find similar", recommendations | Vector search (`pgvector` Day-1 → Qdrant/Weaviate on trigger) | 4 | `references/databases-and-storage.md` |
-| 10 | Maps, "near me", delivery radius, geofencing | Geospatial indexing (PostGIS / R-trees) | 4 | `references/databases-and-storage.md` |
-| 11 | IoT sensors, telemetry, stock ticks, metrics | Time-series ingestion, downsampling, retention windows, MQTT/batching | 4, 5 | `references/databases-and-storage.md` |
+| 10 | Maps, GIS, plots, land, survey, drones, "near me", delivery zones, live location | PostGIS, coordinate systems, map tiles, base-map terms and credit, accuracy, private location data | 2, 3, 4 | `references/data-kinds.md` section 6, `lookup_kb.py --domain maps` |
+| 11 | Sensors, machines, meters, vehicles, metrics | Time-series storage, late and double values, averages, "no data" alarm, MQTT, machine protocols behind a gateway | 3, 4, 5 | `references/data-kinds.md` section 7, `lookup_kb.py --domain protocols` |
 | 12 | Admin analytics, BI dashboards, clickstreams | OLTP→OLAP separation (read replica / DuckDB / ClickHouse on trigger) | 4 | `references/databases-and-storage.md` |
 | 13 | Deep fraud rings, multi-hop social/knowledge graphs | Graph DB or SQL recursive CTEs (start SQL unless >3-hop hot traversal) | 4 | `references/databases-and-storage.md` |
 | 14 | Strict legal/financial tamper-proof audit trail | Append-only ledger / event store + immutable log retention | 4, 7 | `references/databases-and-storage.md` |
@@ -43,3 +43,8 @@ Surface **ONLY matched rows** to the user; load only the referenced catalog/mode
 | 36 | QR or barcode, printing slips, scanners, TV displays | Camera needs https; which printer and paper; typing fallback; what the display shows about private people | 1, 3 | `references/architecture-and-client.md` |
 | 37 | Many people behind one internet connection (office, school, event) | Rate limits by account or device, not only by address; local copy of pages; load test from one address | 5, 7, 12 | `references/security-auth-legal.md` |
 | 38 | Staff with little training, several languages, older people | Large simple screens, local language, paper or phone alternative, half-hour training plan | 1, 3 | `references/architecture-and-client.md` |
+| 39 | Several different kinds of data in one system | One home for each kind, copies with an age limit and a rebuild, files and database backed up together | 3, 4 | `references/data-kinds.md` sections 1 and 10 |
+| 40 | Hospital machines, banks, factories, sensors far away, big-company orders, night files | Protocol forced by a partner (FHIR, DICOM, ISO 20022, Modbus, OPC UA, LoRaWAN, SFTP, EDI), test system, adapter | 1, 3, 5 | `references/comms-transfer-email.md`, `lookup_kb.py --domain protocols` |
+| 41 | Invoices, certificates, tickets, letters | PDF from a template in a worker, fixed copy of the data, numbering, fonts for the script, check page with QR | 3, 4 | `references/data-kinds.md` section 3 |
+| 42 | CCTV, courses, recorded lessons, reels | Video sizes, delivery cost per minute watched, subtitles, how long to keep | 2, 3, 4 | `references/data-kinds.md` section 5 |
+| 43 | "Like ERP / Shopify / Moodle", accounts, payroll, school office, hospital system | A ready-made product may be cheaper than building | 1, 3 | `lookup_kb.py --domain readymade` |

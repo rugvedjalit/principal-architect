@@ -8,7 +8,7 @@ One row for each tool in [`../databases.md`](../databases.md), which has the use
 |---|---|---|---|
 | **PostgreSQL** | Main database of nearly every app | Always start here unless a clear reason says otherwise | Tables, documents, search, maps and vectors in one; stricter and richer than MySQL |
 | **MySQL / MariaDB** | WordPress, PHP apps, shared hosting | The product or hoster expects it | Available on every cheap host; PostgreSQL is stronger for new own systems |
-| **SQLite / LibSQL (Turso)** | Inside phone apps, desktop programs, small single-server sites | One program writes at a time | No server at all, just a file; PostgreSQL when many people write |
+| **SQLite / LibSQL (Turso)** | Inside phone apps, desktop programs, small single-server sites | One program writes at a time | SQLite is only a file, no server to run; Turso is an online service that keeps copies near users; PostgreSQL when many people write |
 | **Neon / Supabase** | Web apps of small teams | You want PostgreSQL without looking after a server | Ready in minutes and easy to leave; own server is cheaper when you have the skill |
 | **AWS RDS / Aurora / Cloud SQL** | Business apps on AWS or Google | Data loss or hours of standstill would be expensive | Backups, updates and a second machine are done for you; costs more than an own server |
 | **CockroachDB** | Apps with users on several continents | The system must survive the loss of a whole region | Survives more than a normal PostgreSQL; slower per request, harder, not open source |
@@ -56,7 +56,7 @@ One row for each tool in [`../databases.md`](../databases.md), which has the use
 |---|---|---|---|
 | **Cloudflare R2** | Photos, videos, uploads, backups | Files are downloaded often | No fee for sending data out, S3 has one; fewer extras than S3 |
 | **AWS S3 / Google Cloud Storage** | Files of apps on that cloud, archives | Long keeping, rules for old files, many connected services | The standard all tools understand; sending data out costs money |
-| **Backblaze B2 / Wasabi / DO Spaces** | Backups and large archives | Price per TB matters most | Cheaper than S3 and speaks the same language; fewer regions |
+| **Backblaze B2 / Wasabi / DO Spaces** | Backups (B2, Spaces), archives kept for long (Wasabi) | Price per TB matters most | Cheaper than S3 and speak the same language; Wasabi bills at least 1 TB and 90 days per file, so not for small or daily changing backups |
 | **SeaweedFS** | Own server or data centre | Files may not leave the house and there are very many small ones | Open licence and fast with small files; you must care for copies yourself |
 | **Garage** | Own servers in two or three places | Small team wants copies in several buildings | Light and made for weak links; fewer features than SeaweedFS |
 | **MinIO** | Only where the old free edition already runs | Until the files are moved | Was the easiest own S3 storage; the free edition is ended, use SeaweedFS, Garage or Cloudflare R2 |

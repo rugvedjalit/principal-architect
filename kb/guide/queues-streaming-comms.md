@@ -9,9 +9,9 @@ One row for each tool in [`../queues-streaming-comms.md`](../queues-streaming-co
 | **pg-boss / River / Graphile Worker** | Background work in the main database | Mails, PDFs and reminders at normal load | No new server, and a job is saved together with your data; Redis queues are faster |
 | **BullMQ** | Node apps with Valkey | Many jobs a second, delays, limits | More functions than pg-boss; needs Valkey |
 | **Celery / Dramatiq / Sidekiq** | Python (first two), Ruby (Sidekiq) | Work longer than a web request | The normal choice in their language; Dramatiq is simpler than Celery |
-| **RabbitMQ** | Between several programs | Messages need different ways and rules | Smart delivery in any language; does not keep history like Kafka |
+| **RabbitMQ** | Between several programs | Messages need different ways and rules | Smart delivery in any language; normal queues delete a message after reading, so for long history Kafka is stronger |
 | **Amazon SQS** | Apps on AWS | Work must wait safely | No server and very low price; RabbitMQ has more rules |
-| **Google Cloud Tasks / Azure Service Bus** | Apps on Google or Azure | Calls must be repeated later | No server; stay with the queue of your cloud |
+| **Google Cloud Tasks / Azure Service Bus** | Apps on Google or Azure | Calls must be repeated later (Tasks), or programs exchange messages (Service Bus) | No server to run; Service Bus can do much more, such as several receivers and order; stay with your cloud |
 | **Upstash QStash** | Vercel and Workers apps | There is no server that could run jobs | Calls your address again until it works; costs per message |
 
 ## 2. Event Streaming & Pub/Sub Platforms

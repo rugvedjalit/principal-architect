@@ -101,7 +101,7 @@ One row for each tool in [`../server-frameworks.md`](../server-frameworks.md), w
 |---|---|---|---|
 | **Go standard library (net/http)** | Go services | Small and middle APIs | Nothing to install and never goes out of date; Gin saves typing |
 | **Gin** | Go APIs | You want the best-known Go framework | Most examples and add-ons of all Go frameworks; the standard library is enough for a small API |
-| **Echo** | Go APIs | You want more checks and order than Gin | Handles errors and input checks more cleanly than Gin; smaller community |
+| **Echo** | Go APIs | You want cleaner error handling than Gin | Errors are handled in one place, cleaner than in Gin; Gin checks input without add-ons and has more users |
 | **Chi** | Go APIs | You want plain Go with better routes | Works with every part made for standard Go, Fiber does not; you add checks and documents yourself |
 | **Fiber** | Go APIs | Team comes from Express | Feels like Express and is fast; not compatible with standard Go parts |
 | **Huma** | Go APIs with documentation | Others use your API | OpenAPI by itself, Gin needs add-ons |

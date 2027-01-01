@@ -31,7 +31,7 @@ One row for each tool in [`../load-balancers-networking.md`](../load-balancers-n
 | Name | Where to use | When to use | Why, and what is better or worse than the others |
 |---|---|---|---|
 | **PgBouncer** | Between app and PostgreSQL | More than about 50 connections, or serverless code | Small and proven; the first choice before PgCat |
-| **PgCat / Odyssey** | Between app and several PostgreSQL servers | Reads go to copies | Splits reads and writes, PgBouncer does not; fewer users |
+| **PgCat / Odyssey** | Between app and busy PostgreSQL servers | PgBouncer is proven too small, or reads must go to copies (PgCat) | PgCat splits reads and writes by itself, Odyssey uses many processor cores, PgBouncer does neither; fewer users |
 | **Supavisor** | Services with many customers' databases | Thousands of small databases | Made for very many customers; PgBouncer for one |
 | **ProxySQL** | Between app and MySQL | Reads go to copies or too many connections | The PgBouncer of MySQL with more rules |
 | **AWS RDS Proxy** | Between Lambda and RDS | Lambda opens too many connections | No server to run; PgBouncer is cheaper on own servers |

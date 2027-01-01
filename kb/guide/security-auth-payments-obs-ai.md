@@ -7,8 +7,8 @@ One row for each tool in [`../security-auth-payments-obs-ai.md`](../security-aut
 | Name | Where to use | When to use | Why, and what is better or worse than the others |
 |---|---|---|---|
 | **Better Auth** | Login in TypeScript apps | Users log in to your own app | Users stay in your database and cost nothing per user; Keycloak when many apps share one login |
-| **Keycloak / Authentik** | One login for many programs | Companies want their own login (SAML, OIDC) | Full company functions for free; heavier than a library |
-| **Ory Kratos / SuperTokens** | Login apart from the app | Any language, own design | Only the login engine, you make the pages; Keycloak brings pages |
+| **Keycloak / Authentik** | One login for many programs | Companies want their own login (SAML, OIDC) | Keycloak has all company functions for free, Authentik is lighter but some company functions cost money; both are heavier than a library |
+| **Ory Kratos / SuperTokens** | Login apart from the app | Any language, own design | Kratos is only the engine, you make the pages; SuperTokens also brings ready login parts; Keycloak is a whole login server with pages |
 | **Supabase Auth** | Apps on Supabase | You use Supabase | Login and table rights fit together; not alone |
 | **Clerk / Auth0** | Web products of small teams | Login should be ready today | Finished pages; price per user grows, Better Auth has none |
 | **WorkOS** | Software sold to large companies | A customer demands company login | Adds only this function; Keycloak is free but is your work |

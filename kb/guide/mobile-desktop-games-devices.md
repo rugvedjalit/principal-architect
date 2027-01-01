@@ -16,7 +16,7 @@ One row for each tool in [`../mobile-desktop-games-devices.md`](../mobile-deskto
 | **Apache Cordova** | Existing apps | Only when it already runs | First of its kind; Capacitor is the follower |
 | **NativeScript** | Existing apps | Only when it already runs | Native parts from JavaScript; React Native is larger |
 | **Lynx** | Trying | You may take risks | Shows the first picture very quickly; much younger than React Native and Flutter |
-| **Unity / Flutter kiosk modes** | Counters, self-service | Device shows only your app | Customers cannot leave the app; plan updates |
+| **Unity / Flutter kiosk modes** | Counters, self-service | Device shows only your app | Together with the lock mode of Android, iOS or the device manager customers cannot leave the app; the app alone does not lock the device |
 
 ## 2. Desktop Programs
 

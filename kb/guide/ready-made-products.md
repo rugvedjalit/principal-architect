@@ -41,7 +41,7 @@ One row for each tool in [`../ready-made-products.md`](../ready-made-products.md
 |---|---|---|---|
 | **Cal.com / Cal.diy** | Advisers, doctors, sales | People book a time with a person | Like Calendly with more freedom; Cal.diy only for private use |
 | **QloApps** | Small hotels | Rooms are sold on your own site | No share per booking as with portals; few connections to them |
-| **TastyIgniter / URY** | Restaurants | Online orders without food-app share | Yours alone; Petpooja is easier at the counter |
+| **TastyIgniter / URY** | Restaurants | Online orders (TastyIgniter), or tables and counter on ERPNext (URY) | No share per order as with food apps and yours alone; Petpooja is easier at the counter |
 | **Petpooja** | Restaurants in India | Billing, kitchen and food apps together | Connected to the Indian food apps; monthly fee |
 
 ## 6. People and Payroll

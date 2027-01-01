@@ -25,7 +25,7 @@
 | **OPC UA** | Modern machine data | Controllers (PLC) and machines of several makers | Open Standard (Free) | Turn on certificates; many installations leave security off |
 | **Eclipse Milo / open62541 / asyncua** | OPC UA libraries | Read machine values in Java, C or Python | Open Source | **EPL-2.0** (Milo) / **MPL-2.0** (open62541) / **⚠️ LGPL-3.0** (asyncua) |
 | **Node-RED** | Flow tool between machines and apps | Modbus or OPC UA to MQTT or database without much code | Open Source | **Apache-2.0** (set a password: it has none at first) |
-| **ThingsBoard** | IoT platform | Devices, dashboards and alarms ready-made | Source-Available + Paid | **⚠️ BSL 1.1** from version 4.4 (older versions were Apache-2.0). Read what production use is allowed |
+| **ThingsBoard** | IoT platform | Devices, dashboards and alarms ready-made | Source-Available + Paid | **⚠️ BSL 1.1** from version 4.4 (older versions were Apache-2.0). Free in business only up to 100 devices on one server, with a licence key and the ThingsBoard name visible; above that it is paid |
 
 ## 4. Long-Range Sensors, Vehicles and Charging
 | Name | Type | Main Use | Open Source / Paid | License & Gotcha |

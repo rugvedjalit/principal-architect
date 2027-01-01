@@ -7,7 +7,7 @@ One row for each tool in [`../data-ai-tools.md`](../data-ai-tools.md), which has
 | Name | Where to use | When to use | Why, and what is better or worse than the others |
 |---|---|---|---|
 | **Apache Airflow** | Data teams | Ten or more nightly jobs in order | Most known and most connectors; Dagster is clearer for new work |
-| **Dagster** | Data teams | Tables and their origin matter | Shows which data is old, Airflow only which job ran |
+| **Dagster** | Data teams | Tables and their origin matter | Built around tables and how fresh they are; Airflow thinks in jobs first, though newer versions know tables too |
 | **Prefect** | Python teams | Scripts need retry and overview | Least change to your code; fewer connectors |
 | **Kestra** | Mixed teams | Jobs in several languages | Simple files and a good screen; younger than Airflow |
 | **Apache NiFi** | Company integration | Files and messages from old systems | Draw the flow and follow each file; heavy |

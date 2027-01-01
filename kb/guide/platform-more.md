@@ -48,7 +48,7 @@ One row for each tool in [`../platform-more.md`](../platform-more.md), which has
 | **Envoy Gateway** | Kubernetes | New cluster needs a way in | Follows the new official Gateway API; replaces Ingress-NGINX |
 | **Harbor** | Companies with own servers | Images may not be outside | Scans and rights included; GitHub's store is easier |
 | **containerd** | Under Kubernetes | Your platform needs it | Small engine; people use Docker on top |
-| **BuildKit / Buildpacks** | Build servers | Images build slowly (BuildKit), no Dockerfile wanted (Buildpacks) | Keeps finished parts; comes with Docker |
+| **BuildKit / Buildpacks** | Build servers | Images build slowly (BuildKit), no Dockerfile wanted (Buildpacks) | BuildKit comes with Docker and reuses finished parts; Buildpacks need their own tool but you write no Dockerfile |
 | **Kaniko** | Only old build servers | Until moved to BuildKit | Built images without Docker rights; archived in 2025, BuildKit does this today |
 
 ## 4. Describe and Set Up Servers

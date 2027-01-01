@@ -29,7 +29,7 @@ One row for each tool in [`../caching-and-cdn.md`](../caching-and-cdn.md), which
 | **Infinispan** | Quarkus, WildFly and Keycloak systems | You already use Red Hat Java tools | Fits these tools best; outside them Valkey is easier |
 | **Apache Geode** | Existing large Java systems | Only when it already runs | Strong copies between servers; few new users, Hazelcast has more help |
 | **Oracle Coherence** | Oracle and WebLogic systems | The company already pays Oracle | Deep link to Oracle products; no reason without them |
-| **Ristretto / Otter (Go)** | Inside one Go program | Hot data is read thousands of times a second | Safe under many parallel reads, a plain map is not; no extra server |
+| **Ristretto / Otter (Go)** | Inside one Go program | Hot data is read thousands of times a second | Safe when many parts read and write at once, a plain Go map is not; limits its own size and needs no extra server |
 | **Moka (Rust)** | Inside one Rust program | Hot data is read very often | Limits size and age by itself; no extra server |
 | **lru-cache (Node/TS)** | Inside one Node.js program | A few hundred hot items, one or two servers | No extra server and answers at once; use Valkey when several servers must agree |
 

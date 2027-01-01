@@ -98,9 +98,9 @@ One row for each tool in [`../testing-quality-tools.md`](../testing-quality-tool
 | **Nuclei** | Own servers | Check for known holes each week | Thousands of ready checks; permission needed |
 | **Burp Suite** | Work of security experts | An expert tests by hand | The best tool for an expert who tests by hand; its scanner costs money, ZAP is free |
 | **Snyk** | Companies | One service with support | Good advice for repairs; Trivy is free |
-| **Renovate** | All code hosts | Updates are forgotten | Groups updates and works outside GitHub, Dependabot does not |
+| **Renovate** | All code hosts | Updates are forgotten | Works with GitLab and others and has far more settings; Dependabot is simpler but only for GitHub |
 | **Dependabot** | GitHub projects | Nothing should be installed | One switch in GitHub; fewer settings |
-| **Cosign** | Released images and files | Others install your software | Shows that nobody changed it; no keys to keep |
+| **Cosign** | Released images and files | Others install your software | Shows that nobody changed it; signing without own keys writes who built it into a public list, so private projects should use own keys |
 
 ## 7. Accessibility and Speed
 

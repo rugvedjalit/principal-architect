@@ -26,7 +26,7 @@ One row for each tool in [`../sms-whatsapp-push.md`](../sms-whatsapp-push.md), w
 |---|---|---|---|
 | **Firebase Cloud Messaging** | Phone and web notifications | You have an app | Free for all platforms; OneSignal adds a screen for marketing |
 | **Apple Push Notification service** | iPhone notifications | Always behind iPhone notifications | The only way on iPhone; Firebase uses it for you |
-| **Web Push (VAPID)** | Installable web apps | No store app | Free, built into browsers and no company in between; on iPhone it works only after the user adds the app to the home screen |
+| **Web Push (VAPID)** | Installable web apps | No store app | Free and built into browsers, no extra service to pay (messages pass through Google, Apple or Mozilla); on iPhone it works only after the user adds the app to the home screen |
 | **OneSignal** | Notifications by marketing | People without code send messages | Screen and groups ready; Firebase is free but bare |
 | **ntfy** | Alarms to staff | A server or job must call a person | One line in any script sends an alarm to a phone; for messages to customers use Firebase or OneSignal |
 

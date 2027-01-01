@@ -49,7 +49,7 @@ One row for each tool in [`../files-images-documents.md`](../files-images-docume
 | **FFmpeg** | Background job after a video upload | You convert video or sound yourself | Can do nearly everything; a paid video service is easier for small teams |
 | **hls.js / Video.js** | Web page with video | Videos are longer than a minute or the net is slow | Changes quality by itself, a plain video file cannot |
 | **Cloudflare Stream / Bunny Stream / Mux** | Courses, media, product videos | You do not want to run converting servers | Upload and play; cheaper than own servers at small size |
-| **MediaMTX** | Cameras in shops, farms, sites | Camera pictures must be seen in a browser | One small program for many camera types; recording and alarms are up to you |
+| **MediaMTX** | Cameras in shops, farms, sites | Camera pictures must be seen in a browser | One small program for many camera types, and it can record; finding movement and raising alarms are up to you |
 | **Whisper / whisper.cpp** | Calls, lectures, dictation | Sound may not leave the house, or volume is large | Free and many languages; paid services are faster live |
 
 ## 6. Safe Uploads
@@ -68,4 +68,4 @@ One row for each tool in [`../files-images-documents.md`](../files-images-docume
 | **That Open Engine (IFC)** | Building companies | Plans come as IFC from Revit or ArchiCAD | Opens building models in the browser without paid viewers |
 | **Potree** | Survey and drone companies | Scans have millions of points | Shows them in a browser without special programs |
 | **Orthanc** | Clinics and labs | Machines send X-ray, CT or MRI pictures | Small and quick to start; dcm4chee is for large hospitals |
-| **OHIF Viewer / dcm4chee** | Clinics (OHIF), large hospitals (dcm4chee) | Doctors must see pictures in the browser | Free, unlike most hospital viewers; not certified for diagnosis by itself |
+| **OHIF Viewer / dcm4chee** | Clinics (OHIF, shows pictures), large hospitals (dcm4chee, stores them) | Doctors must see scans in the browser, or a hospital needs an archive | Free, unlike most hospital products, and often used together; not certified for diagnosis by themselves |

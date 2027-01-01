@@ -53,7 +53,7 @@ One row for each tool in [`../security-payments-monitoring-more.md`](../security
 | **Mollie** | Small shops in Europe | iDEAL, Bancontact and others | Easy contract and the local ways Europeans like to pay; only for companies in Europe, Stripe works wider |
 | **Checkout.com** | Large online companies | High volume and special prices | More control than Stripe; needs volume |
 | **Cashfree / PayU / CCAvenue** | Shops in India | Compare with Razorpay, or payouts | Cashfree is strong in payouts; ask for the real fee |
-| **PhonePe / Paytm** | Shops in India | Mostly UPI | Customers in India know and trust the names; Razorpay covers cards and banks as well in one contract |
+| **PhonePe / Paytm** | Shops in India | Mostly UPI | Customers in India know and trust the names, and both also take cards and net banking; compare fees and guides with Razorpay |
 | **Paystack / Flutterwave** | Shops in Africa | Nigeria, Ghana, Kenya and others | Local cards and mobile money, Stripe has few |
 | **Mercado Pago** | Latin America | Brazil, Argentina, Mexico | Local ways such as Pix; not elsewhere |
 | **Xendit / Midtrans** | South-East Asia | Indonesia, Philippines | Offer the local wallets and banks that Stripe lacks there; of no use in other regions |
@@ -84,7 +84,7 @@ One row for each tool in [`../security-payments-monitoring-more.md`](../security
 | **Amazon CloudWatch / Azure Monitor** | Apps on that cloud | Always as a base there | Already on; weak for reading over services |
 | **PagerDuty** | Teams on duty | Somebody must wake at night | Calls the next person if nobody answers; price per person |
 | **Opsgenie** | Only teams that still have it | Move before 5 April 2027, then the data is deleted | Not better any more: it is switched off; use PagerDuty or Better Stack |
-| **Healthchecks.io** | Backups, nightly jobs | Every job that may fail silently | Tells you when something did not happen, Uptime Kuma checks addresses |
+| **Healthchecks.io** | Backups, nightly jobs | Every job that may fail silently | Made for jobs that did not run, and its service watches from outside; Uptime Kuma can do it too on your own server |
 | **Gatus** | Small systems | Checks should be in git | All checks are in one file that can be reviewed in git; Uptime Kuma is easier because you click |
 | **Firebase Crashlytics** | Phone apps | Every store app | Free and good for phones; Sentry also covers the server |
 
@@ -96,7 +96,7 @@ One row for each tool in [`../security-payments-monitoring-more.md`](../security
 | **Matomo** | Government, health, Europe | Data must stay at home | Most like Google Analytics on your server |
 | **Plausible** | Small sites | Only visitors and sources matter | One simple page without cookies; few details |
 | **Umami** | Small sites, own server | Free and light | Easiest to host; fewer reports than Matomo |
-| **Google Analytics** | Sites with Google Ads | You pay for adverts | The only one with a direct link to Google Ads; needs consent, Plausible or Matomo are kinder to privacy |
+| **Google Analytics** | Sites with Google Ads | You pay for adverts | The closest link to Google Ads in both directions; needs consent, Plausible or Matomo are kinder to privacy |
 | **Mixpanel / Amplitude** | Apps and products | Product team asks where users stop | Show exactly at which step users give up, better than Google Analytics; the price grows with use, PostHog can be hosted yourself |
 | **Microsoft Clarity** | Public sites | You want to watch visitors struggle | Free recordings and heat maps, others ask money for them; users must agree first |
 | **Unleash** | Larger teams | Turn functions on for some users | Own server and strong rules; a table is enough for few |

@@ -33,7 +33,7 @@ One row for each tool in [`../hosting-compute-cicd.md`](../hosting-compute-cicd.
 | Name | Where to use | When to use | Why, and what is better or worse than the others |
 |---|---|---|---|
 | **OpenTofu** | Cloud set-up of any company | More than a few cloud parts, or test and live must be equal | Open licence, same files as Terraform |
-| **Terraform** | Companies that already use it | Existing files and paid Terraform cloud | Most guides and trained people; OpenTofu is the free twin |
+| **Terraform** | Companies that already use it | Existing files and paid Terraform cloud | Most guides and trained people, free for your own servers; OpenTofu does the same with a truly open licence |
 | **Pulumi** | Developer teams | Your team prefers TypeScript or Python to a new language | Real programming language; fewer examples than Terraform |
 | **Ansible** | Own Linux servers | The same set-up on two or more servers | Needs nothing on the server, Puppet does; not for creating cloud parts |
 | **GitHub Actions** | Projects on GitHub | Always, from the first week | Already there and many ready steps; Jenkins needs its own server |

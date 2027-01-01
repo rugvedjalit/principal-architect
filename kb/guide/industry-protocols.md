@@ -7,7 +7,7 @@ One row for each tool in [`../industry-protocols.md`](../industry-protocols.md),
 | Name | Where to use | When to use | Why, and what is better or worse than the others |
 |---|---|---|---|
 | **HL7 FHIR** | Between hospital, lab, insurance and government systems | A health partner asks for data exchange | Modern and web-based, easier than HL7 v2 |
-| **HL7 v2 / DICOM** | Inside hospitals: lab machines (v2), X-ray (DICOM) | A machine speaks only this | Nearly all hospital machines know it; FHIR is better for new apps |
+| **HL7 v2 / DICOM** | Inside hospitals: lab machines (v2), X-ray (DICOM) | A machine speaks only this | Nearly all hospital machines know them; for new data exchange FHIR replaces HL7 v2, but DICOM stays the standard for medical pictures |
 | **HAPI FHIR / Medplum** | Java teams (HAPI), TypeScript teams (Medplum) | You must offer or store FHIR | Years of work are ready; do not build FHIR yourself |
 | **Mirth Connect / Open Integration Engine** | Hospital server room | Several old systems must talk | Ready translators between formats; for one link small own code may do |
 
@@ -27,7 +27,7 @@ One row for each tool in [`../industry-protocols.md`](../industry-protocols.md),
 | **OPC UA** | Factories with machines of several makers | Machine data goes to office systems | Has login and names for values, Modbus has neither |
 | **Eclipse Milo / open62541 / asyncua** | Java, C, Python programs | Your program talks to machines directly | Free, no paid driver; Node-RED is easier for small links |
 | **Node-RED** | Small computer beside the machine | Values must go from machine to MQTT or database | Draw instead of program; not for the main business app |
-| **ThingsBoard** | Sensor projects | You need device lists, charts and alarms soon | Ready screens, months saved; read the licence before selling it |
+| **ThingsBoard** | Sensor projects | You need device lists, charts and alarms soon | Ready screens that save months; free for a business only up to 100 devices on one server, with a free key and its logo visible, so ask the price before you grow |
 
 ## 4. Long-Range Sensors, Vehicles and Charging
 

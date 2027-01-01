@@ -16,6 +16,8 @@ Versions follow [Semantic Versioning](https://semver.org).
   products: about 180 more products with official sources.
 - Rules for messages: repeats, order, overload, version changes, failed messages.
 - `data_map` and `rules` in the project record, shown in the plan pack and checked.
+- A rented server needs `price_from`: a real machine and its price. Prices that cannot
+  be true are refused, so a plan is not bent to fit the budget.
 
 ### Changed
 - Data is mapped **before** the plan is approved, because it can change server and cost.
@@ -24,7 +26,7 @@ Versions follow [Semantic Versioning](https://semver.org).
 
 ### Compatibility
 - Projects started with 2.0 keep working. Only new records (`"format": "2.1"`) need
-  `project.industry`, `data_map` and `rules`.
+  `project.industry`, `data_map`, `rules` and `server.price_from`.
 
 ### Known limits
 - Indian Reserve Bank pages could not be read automatically: finance rows marked ○ must

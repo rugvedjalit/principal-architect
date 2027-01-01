@@ -8,7 +8,7 @@
 ## Questions worth asking
 1. Which order, scheme or form does this follow? (Ask for the paper: it fixes the fields and the steps.)
 2. Where must it be hosted, and who gives the security certificate before it goes live?
-3. Which languages, and what is the way for people without a phone?
+3. Which languages must the screens have (always ask, also for staff), and what is the way for people without a phone?
 
 ## Must never go wrong
 | Action | Protection |

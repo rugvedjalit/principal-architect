@@ -24,7 +24,7 @@
   "decisions": [],
   "data_map": [],
   "technologies": [],
-  "server": {"where": "", "already_owned": false, "vcpu": "", "ram_gb": "", "disk_gb": "", "os": "", "notes": ""},
+  "server": {"where": "", "already_owned": false, "vcpu": "", "ram_gb": "", "disk_gb": "", "os": "", "price_from": "", "notes": ""},
   "cost": {"currency": "", "monthly_low": "", "monthly_high": "", "one_time": "", "price_date": "", "assumptions": ""},
   "to_arrange": null,
   "rules": null,

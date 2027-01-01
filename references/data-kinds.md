@@ -89,12 +89,23 @@ attached to each object (owner, type, date measured).
 |---|---|
 | Show a few hundred pins | Leaflet or MapLibre with GeoJSON |
 | Show 1,000 to 100,000+ objects | Vector tiles from PostGIS (Martin), or one PMTiles file; group pins that are close |
-| Show satellite or drone pictures | Cloud Optimized GeoTIFF in file storage and a tile server |
+| Show satellite or drone pictures on the map | See "Drone `.tif` files" below |
 | "Near me" | `ST_DWithin` on a `geography` column with its own GiST index, so the distance is in **metres**. On plain 4326 `geometry` the same number means degrees and finds everything |
 | "Is it inside the zone?" | `ST_Covers` with the zone polygon |
 | Area and length | Calculate on `geography`, or in the local metre system (UTM) |
 | Draw and edit plots | OpenLayers or MapLibre with snapping; keep every old version with who and when |
 | Give data to GIS staff | GeoPackage or WFS. They can open the same PostGIS tables in QGIS |
+
+**Drone `.tif` files.** A `.tif` of 50 MB or more is nearly always a **map picture**
+(orthomosaic) that lies exactly under the plots, not a photo. Ask: "Should it lie on the
+map?" Check with `gdalinfo` that it has a coordinate system. Then make a Cloud Optimized
+GeoTIFF with GDAL, keep it in file storage, and show it as tiles (TiTiler, or tiles cut
+once with GDAL). Do not turn it into a JPEG with an image library: the place is lost and
+the memory fills up. Ordinary photos of a plot are a separate kind of data.
+
+**Base map.** Name where the background comes from and list it under `technologies`, for
+example a PMTiles file with OpenStreetMap data. Without one the plots lie on an empty page,
+which is enough when the drone picture covers the whole area.
 
 **Mistakes that cost weeks**
 - **Coordinate system (SRID).** Save in WGS 84 (EPSG:4326). Files from surveyors often
@@ -104,7 +115,7 @@ attached to each object (owner, type, date measured).
 - **Broken shapes.** Check `ST_IsValid` on import and repair with `ST_MakeValid`.
 - **Accuracy.** A phone is right to about 5 to 20 m outside, worse inside. Save the
   accuracy with the point. It is not a survey and proves no boundary.
-- **Base map.** OpenStreetMap's own tile server is not for busy apps. Show its credit.
+- **Terms.** OpenStreetMap's own tile server is not for busy apps. Show its credit.
   Google: keep coordinates at most 30 days, the Place ID may stay.
 - **Borders and fine data.** India has rules about the country outline and about data finer
   than 1 m: read the maps rows in [../industries/real-estate.md](../industries/real-estate.md).

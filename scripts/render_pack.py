@@ -275,6 +275,8 @@ def plan_pack_md(data: dict[str, Any]) -> str:
         ["Disk", size(server.get("disk_gb"), "GB")], ["System", server.get("os")],
         ["Monthly cost", f"{money(data, 'monthly_low')} to {money(data, 'monthly_high')}"], ["One-time cost", money(data, "one_time")],
         ["Based on", f"{tracker.text(cost.get('assumptions'))} (prices checked {tracker.text(cost.get('price_date'))})"]])
+    if tracker.text(server.get("price_from")):
+        out += ["", f"Server price taken from: {tracker.text(server.get('price_from'))}"]
     if tracker.text(server.get("notes")):
         out += ["", tracker.text(server.get("notes"))]
     out += ["", "## 5. How it works", ""]

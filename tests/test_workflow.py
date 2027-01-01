@@ -243,6 +243,23 @@ class TestDataMap(Project):
         self.data["project"]["industry"] = ["education", "finance", "other"]
         self.assertProblem(tracker.scope_ready(tracker.tidy(self.data)), "one or two")
 
+    def test_price_is_not_bent_to_the_budget(self) -> None:
+        """A trial planned an 8 GB government server for 300 rupees a month."""
+        self.data["server"].update(already_owned=False, where="Rented cloud server in India", ram_gb="8")
+        self.data["cost"].update(currency="INR", monthly_low="300 (estimate)", monthly_high="1000 (estimate)")
+        errors = self.problems()
+        self.assertProblem(errors, "too good to be true")
+        self.assertProblem(errors, "server.price_from is empty")
+        self.data["server"]["price_from"] = "DigitalOcean 4 vCPU / 8 GB, USD 48 a month, read 2027-01-01"
+        self.data["cost"].update(monthly_low="4,500", monthly_high="6,500")
+        self.assertEqual(self.problems(), [])
+        self.assertIn("DigitalOcean", render_pack.plan_pack_md(self.data))
+        self.data["server"]["price_from"] = "Free plan of a cloud provider, 8 GB, read 2027-01-01"
+        self.data["cost"]["monthly_low"] = "0"
+        self.assertEqual(self.problems(), [])
+        self.data["server"].update(ram_gb="managed by provider", price_from="")
+        self.assertEqual(self.problems(), [])
+
     def test_projects_from_version_2_0_still_work(self) -> None:
         for key in ("format", "data_map", "rules"):
             del self.data[key]

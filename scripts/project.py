@@ -313,6 +313,29 @@ def data_map_errors(data: dict[str, Any]) -> list[str]:
     return errors
 
 
+# Roughly what one unit is worth in US dollars (2027-01). Only used to notice prices
+# that cannot be true, so small changes do not matter.
+DOLLARS = {"USD": 1.0, "$": 1.0, "EUR": 1.1, "€": 1.1, "GBP": 1.25, "£": 1.25, "INR": 0.011, "RS": 0.011, "₹": 0.011}
+LOWEST_PER_GB = 0.7  # even the cheapest provider asks more than this for 1 GB of memory a month
+
+
+def price_errors(data: dict[str, Any]) -> list[str]:
+    """A price is found, not wished: it must not be bent to fit the budget."""
+    server, cost = data.get("server") or {}, data.get("cost") or {}
+    memory = re.fullmatch(r"\s*(\d+(?:\.\d+)?)\s*(?:GB)?\s*", text(server.get("ram_gb")), re.IGNORECASE)
+    if server.get("already_owned") or not memory:
+        return []
+    errors = []
+    source = text(server.get("price_from"))
+    if not re.search(r"\d", source) or len(source) < 12:
+        errors.append("server.price_from is empty: name a real machine of this size with its price and where you read it (lookup_kb.py --domain hosting), or the quote. If the real provider is not known yet, use the nearest one and say so")
+    low = re.search(r"\d[\d,]*(?:\.\d+)?", text(cost.get("monthly_low")))
+    rate = DOLLARS.get(text(cost.get("currency")).upper().rstrip("."))
+    if low and rate and "free" not in source.lower() and float(low.group().replace(",", "")) * rate < float(memory.group(1)) * LOWEST_PER_GB:
+        errors.append(f"cost.monthly_low is too good to be true for a rented server with {text(server.get('ram_gb'))} GB memory. Write the real price. If it is above the user's budget, say so and offer a smaller plan")
+    return errors
+
+
 def rule_errors(data: dict[str, Any]) -> list[str]:
     if not isinstance(data.get("rules"), list):
         return ["rules: list the laws and official rules that touch this project and what we do about each (write [] only if there are none)"]
@@ -346,7 +369,7 @@ def plan_ready(data: dict[str, Any]) -> list[str]:
                 errors.append(f"technology '{text(t.get('name')) or '?'}': '{field}' is empty")
 
     if new_enough(data):
-        errors += data_map_errors(data) + rule_errors(data)
+        errors += data_map_errors(data) + rule_errors(data) + price_errors(data)
 
     server = data.get("server") or {}
     for field in ("where", "vcpu", "ram_gb", "disk_gb", "os"):
@@ -502,7 +525,7 @@ FIELDS = {
     "requirements": "source: user (then quote their words) | suggested. scope: in | later | out. Before STOP 2 add feature and pages (or no_page_reason)",
     "decisions": "door: one-way (hard to undo) | two-way. confirmed_by: a question id or 'plan'",
     "technologies": "status: in-use | later (then add 'when'). proof_in_code is filled in step 3; for something outside the code write not_in_code_because",
-    "server": "the machine for the live system. Write 'managed by provider' where there is none",
+    "server": "the machine for the live system. Write 'managed by provider' where there is none. Rented: price_from = a real machine of this size, its price, where you read it",
     "cost": "own server: rent is 0, but list what it still costs",
     "to_arrange": "what the user must buy, register or prepare. [] only when there is nothing",
     "flows": "one kind 'journey' and one kind 'system'. nodes have id, label, kind (person, screen, system, decision, data, external). edges have from, to, label",

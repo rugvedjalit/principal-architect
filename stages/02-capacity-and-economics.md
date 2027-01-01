@@ -63,6 +63,12 @@ compliance**—not ambition:
   date, and what it assumes. Own server: rent is 0, but list what it still costs
   (UPS, outside backup, internet, domain, messages). Use prices from
   `lookup_kb.py` or a fetched price page; label anything else an estimate.
+- **Price first, budget second.** Find a real machine of the size you need, write its
+  price in `server.price_from`, then compare with the budget. Never lower a price to
+  fit. When it is above the budget, say it in the first lines of STOP 2 and offer a
+  smaller plan. Provider not known yet (tender, GeM): use the nearest one, for example
+  "DigitalOcean 4 vCPU / 8 GB, USD 48, read 2027-01-01; government cloud can cost more".
+- **Small costs too:** domain, messages, tax, and the exchange rate used.
 - `project.tier`.
 
 ## Exit Deliverable (written in step 3, Tier 2 and 3)

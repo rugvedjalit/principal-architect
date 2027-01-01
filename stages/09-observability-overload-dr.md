@@ -6,6 +6,15 @@ gives a non-expert operator clear 2 AM instructions.
 
 **Load:** [../protocol/prr-gate.md](../protocol/prr-gate.md) (for unified FMEA format).
 
+> **The plan is already approved.** Work out the details of the technology, server
+> and screens in `project.json`; do not choose again. If something must change,
+> follow "When a new fact arrives" in [gates-and-changes](../protocol/gates-and-changes.md).
+>
+> **Small project (Tier 1):** write only "Backup and recovery" and "When something breaks" in `08-SECURITY-AND-OPERATIONS.md`
+> ([design](../templates/small-design.md), [security and operations](../templates/small-security-and-operations.md)).
+> Needed: one alert, backup with a tested restore, short fixes for likely problems. Skip: tracing, standby regions, on-call tables.
+> The "Exit Deliverable" files below are for Tier 2 and 3.
+
 ---
 
 ## Step 9.1 — Telemetry & Alerting (Signal Over Noise)
@@ -33,6 +42,10 @@ Define how the system behaves at **2× peak** or when a dependency hangs:
   retry non-idempotent writes or 4xx); circuit breakers; bulkheads (separate
   worker pools for slow vs. fast jobs); admission control / load shedding (`503`
   with `Retry-After` before exhausting RAM/DB pool).
+
+- **Offline and retry queues:** an action leaves the queue only when the server
+  accepted it. Expired login, "too many requests" and conflicts stay in the queue
+  and are shown to the person. Never count a refusal as "synced".
 
 ## Step 9.3 — Full Disaster Recovery (DR) Posture
 Select DR architecture matched to Stage 2 RPO/RTO & budget:

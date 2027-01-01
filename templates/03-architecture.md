@@ -3,7 +3,7 @@
 - **Macro Topology:** `<e.g., Modular Monolith + Async Worker>`
 - **Internal Structure:** `<e.g., Vertical Slice Architecture>`
 - **Client Delivery:** `<e.g., SSR Web + Static CDN>`
-- **Multi-Tenancy Model:** `<N/A | Shared DB + RLS | Schema | DB-per-Tenant>` *(One-Way Door confirmed: Yes/No)*
+- **Multi-Tenancy Model:** `<N/A | Shared DB + RLS | Schema | DB-per-Tenant>` *(hard to undo; agreed in `<question id or plan>`)*
 
 ## 1. System Context & Container Diagram
 ```mermaid

@@ -1,0 +1,578 @@
+{
+ "project": {
+  "name": "Village Library Desk",
+  "one_line": "Members reserve books on their phone and the librarian lends and returns them at the desk.",
+  "date": "2027-01-01",
+  "mode": "plan-and-build",
+  "language": "English",
+  "has_ui": true,
+  "tier": 1
+ },
+"look": {
+  "accent": "#2E6F57",
+  "feel": "calm and plain, like a library"
+ },
+ "users": [
+  {
+   "name": "Member",
+   "does": "finds a book and reserves it",
+   "device": "phone"
+  },
+  {
+   "name": "Librarian",
+   "does": "adds books, lends and returns them",
+   "device": "desk computer"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "ask": "Which of these do you want in the first version: reserve, lend and return, late fees?",
+   "options": {
+    "a": "Reserve a book from home",
+    "b": "Lend and return at the desk",
+    "c": "Late fees"
+   },
+   "recommended": "a and b",
+   "decides": [
+    "scope"
+   ],
+   "status": "answered",
+   "asked_times": 1,
+   "answer": "Reserve, lend and return. Fees later."
+  },
+  {
+   "id": "Q2",
+   "ask": "How many members and books, and when is it busiest?",
+   "decides": [
+    "scale"
+   ],
+   "status": "answered",
+   "asked_times": 1,
+   "answer": "800 members, 6,000 books, Saturday morning"
+  },
+  {
+   "id": "Q3",
+   "ask": "Do you already have a server, a computer that stays on, or a cloud account? Or should we choose one?",
+   "decides": [
+    "hosting"
+   ],
+   "status": "answered",
+   "asked_times": 1,
+   "answer": "We have a small office PC that stays on"
+  },
+  {
+   "id": "Q4",
+   "ask": "What can you spend once, and every month?",
+   "decides": [
+    "budget"
+   ],
+   "status": "assumed",
+   "asked_times": 2,
+   "answer": "As close to zero per month as possible"
+  },
+  {
+   "id": "Q5",
+   "ask": "Who will install it and fix it if it stops?",
+   "decides": [
+    "operations"
+   ],
+   "status": "answered",
+   "asked_times": 1,
+   "answer": "Our computer teacher"
+  },
+  {
+   "id": "Q6",
+   "ask": "What personal details will you store, and for how long?",
+   "decides": [
+    "data"
+   ],
+   "status": "answered",
+   "asked_times": 1,
+   "answer": "Name and phone number while they are a member"
+  }
+ ],
+ "requirements": [
+  {
+   "id": "R1",
+   "text": "Members can reserve a book",
+   "source": "user",
+   "quote": "let people book a book from home",
+   "scope": "in",
+   "feature": "Search and reserve page; one copy can be held by one member only",
+   "pages": [
+    "P1"
+   ],
+   "proof": [
+    "T3"
+   ]
+  },
+  {
+   "id": "R2",
+   "text": "Librarian can lend and return a book",
+   "source": "user",
+   "quote": "desk should give and take back",
+   "scope": "in",
+   "feature": "Desk page with lend and return buttons",
+   "pages": [
+    "P2",
+    "P3"
+   ],
+   "proof": [
+    "T3"
+   ]
+  },
+  {
+   "id": "R3",
+   "text": "Daily copy of the data kept outside the office PC",
+   "source": "suggested",
+   "scope": "in",
+   "feature": "Nightly encrypted backup to a second place",
+   "pages": [],
+   "no_page_reason": "runs by itself at night",
+   "proof": [
+    "T5"
+   ]
+  },
+  {
+   "id": "R4",
+   "text": "Late fees",
+   "source": "user",
+   "quote": "fees later",
+   "scope": "later"
+  },
+  {
+   "id": "R5",
+   "text": "Online payment",
+   "source": "suggested",
+   "scope": "out"
+  }
+ ],
+ "decisions": [
+  {
+   "id": "D1",
+   "topic": "hosting",
+   "pick": "Your own office PC",
+   "why": "You already own it, and 800 members is a light load",
+   "runner_up": "Small cloud server: costs money every month",
+   "door": "two-way",
+   "confirmed_by": "Q3"
+  },
+  {
+   "id": "D2",
+   "topic": "database",
+   "pick": "PostgreSQL",
+   "why": "Stops two people reserving the same copy",
+   "runner_up": "SQLite: simpler, but weaker when many people write at once",
+   "door": "one-way",
+   "confirmed_by": "plan"
+  }
+ ],
+ "technologies": [
+  {
+   "name": "Django",
+   "job": "The application and the admin screens",
+   "why": "Ready-made admin saves weeks",
+   "kind": "Open source",
+   "monthly_cost": "0",
+   "status": "in-use",
+   "proof_in_code": {
+    "file": "requirements.txt",
+    "contains": "Django"
+   }
+  },
+  {
+   "name": "PostgreSQL",
+   "job": "Stores books, members and loans",
+   "why": "Safe when many people reserve at once",
+   "kind": "Open source",
+   "monthly_cost": "0",
+   "status": "in-use",
+   "proof_in_code": {
+    "file": "compose.yaml",
+    "contains": "postgres:"
+   }
+  },
+  {
+   "name": "Caddy",
+   "job": "Gives the site a secure https address",
+   "why": "Renews the certificate by itself",
+   "kind": "Open source",
+   "monthly_cost": "0",
+   "status": "in-use",
+   "proof_in_code": {
+    "file": "compose.yaml",
+    "contains": "caddy:"
+   }
+  }
+ ],
+ "server": {
+  "where": "Your own office PC",
+  "already_owned": true,
+  "vcpu": "2",
+  "ram_gb": "4",
+  "disk_gb": "40",
+  "os": "Ubuntu Server LTS",
+  "notes": "Keep it on a UPS. Saturday peak is about 1 request per second."
+ },
+ "cost": {
+  "currency": "USD",
+  "monthly_low": "0",
+  "monthly_high": "5",
+  "one_time": "60 (UPS)",
+  "price_date": "2027-01-01",
+  "assumptions": "Own PC and internet; second figure is paid backup space"
+ },
+ "to_arrange": [
+  {
+   "what": "A web address (domain) for the library",
+   "why": "Members open the site on their phones with a secure connection",
+   "who": "Librarian",
+   "time": "1 day",
+   "cost": "check the price at the domain seller"
+  },
+  {
+   "what": "A second disk or computer for backup copies",
+   "why": "If the office PC breaks, the records are not lost",
+   "who": "Librarian",
+   "time": "before the first day",
+   "cost": "0 if you have a spare disk"
+  }
+ ],
+ "flows": [
+  {
+   "title": "How a book is reserved and lent",
+   "kind": "journey",
+   "nodes": [
+    {
+     "id": "a",
+     "label": "Member searches on phone",
+     "kind": "person"
+    },
+    {
+     "id": "b",
+     "label": "Copy free?",
+     "kind": "decision"
+    },
+    {
+     "id": "c",
+     "label": "Reserve: copy held 2 days",
+     "kind": "screen"
+    },
+    {
+     "id": "d",
+     "label": "Show when it will be back",
+     "kind": "screen"
+    },
+    {
+     "id": "e",
+     "label": "Librarian lends at the desk",
+     "kind": "person"
+    },
+    {
+     "id": "f",
+     "label": "Member returns the book",
+     "kind": "person"
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "b"
+    },
+    {
+     "from": "b",
+     "to": "c",
+     "label": "yes"
+    },
+    {
+     "from": "b",
+     "to": "d",
+     "label": "no"
+    },
+    {
+     "from": "c",
+     "to": "e"
+    },
+    {
+     "from": "e",
+     "to": "f"
+    }
+   ]
+  },
+  {
+   "title": "How the parts connect",
+   "kind": "system",
+   "nodes": [
+    {
+     "id": "m",
+     "label": "Member phone",
+     "kind": "person"
+    },
+    {
+     "id": "l",
+     "label": "Desk computer",
+     "kind": "person"
+    },
+    {
+     "id": "w",
+     "label": "Caddy (secure address)",
+     "kind": "system"
+    },
+    {
+     "id": "g",
+     "label": "Django application",
+     "kind": "system"
+    },
+    {
+     "id": "p",
+     "label": "PostgreSQL database",
+     "kind": "data"
+    },
+    {
+     "id": "k",
+     "label": "Backup outside the office",
+     "kind": "external"
+    }
+   ],
+   "edges": [
+    {
+     "from": "m",
+     "to": "w"
+    },
+    {
+     "from": "l",
+     "to": "w"
+    },
+    {
+     "from": "w",
+     "to": "g"
+    },
+    {
+     "from": "g",
+     "to": "p"
+    },
+    {
+     "from": "p",
+     "to": "k",
+     "label": "every night"
+    }
+   ]
+  }
+ ],
+ "pages": [
+  {
+   "id": "P1",
+   "name": "Find and reserve",
+   "user": "Member",
+   "device": "phone",
+   "purpose": "Search a book and hold it",
+   "blocks": [
+    {
+     "type": "form",
+     "fields": [
+      {
+       "label": "Book or author",
+       "value": "The Jungle Book"
+      }
+     ],
+     "buttons": [
+      {
+       "label": "Search"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Book",
+      "Copies free"
+     ],
+     "rows": [
+      [
+       "The Jungle Book",
+       "2"
+      ],
+      [
+       "Malgudi Days",
+       "0"
+      ]
+     ]
+    },
+    {
+     "type": "buttons",
+     "buttons": [
+      {
+       "label": "Reserve The Jungle Book"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P2",
+   "name": "Desk",
+   "user": "Librarian",
+   "device": "desktop",
+   "purpose": "See today's reservations and lend",
+   "blocks": [
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Waiting to collect",
+       "value": "7"
+      },
+      {
+       "label": "Out now",
+       "value": "212"
+      },
+      {
+       "label": "Late",
+       "value": "9"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Member",
+      "Book",
+      "Until"
+     ],
+     "rows": [
+      [
+       "Asha (sample)",
+       "The Jungle Book",
+       "Saturday"
+      ]
+     ]
+    },
+    {
+     "type": "buttons",
+     "buttons": [
+      {
+       "label": "Lend",
+       "goto": "P3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P3",
+   "name": "Return a book",
+   "user": "Librarian",
+   "device": "desktop",
+   "purpose": "Take a book back",
+   "blocks": [
+    {
+     "type": "form",
+     "fields": [
+      {
+       "label": "Book number",
+       "value": "0042"
+      }
+     ],
+     "buttons": [
+      {
+       "label": "Return",
+       "goto": "P2"
+      }
+     ]
+    },
+    {
+     "type": "notice",
+     "text": "Sample message: returned on time."
+    }
+   ]
+  }
+ ],
+ "gates": {
+  "scope": {},
+  "plan": {},
+  "launch": {}
+ },
+ "changes": [
+  {
+   "id": "C1",
+   "date": "2027-01-01",
+   "fact": "The library has its own office PC, so no cloud server is rented",
+   "affects": [
+    "docs/08-SECURITY-AND-OPERATIONS.md"
+   ],
+   "updated": [
+    "docs/08-SECURITY-AND-OPERATIONS.md"
+   ],
+   "old_terms": [
+    "cloud server rental"
+   ]
+  }
+ ],
+ "proofs": [
+  {
+   "id": "T1",
+   "kind": "tests",
+   "what": "Automatic tests pass",
+   "command": "python manage.py test",
+   "proves": []
+  },
+  {
+   "id": "T2",
+   "kind": "production-start",
+   "what": "Starts from nothing with the real settings",
+   "command": "./proof/start_clean.sh",
+   "proves": []
+  },
+  {
+   "id": "T3",
+   "kind": "journey",
+   "what": "Create first librarian, add a book, reserve, lend, return",
+   "command": "python proof/journey.py",
+   "proves": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "id": "T4",
+   "kind": "restart",
+   "what": "Loans are still there after a restart",
+   "command": "./proof/restart.sh",
+   "proves": []
+  },
+  {
+   "id": "T5",
+   "kind": "restore",
+   "what": "Backup restores into an empty database",
+   "command": "./proof/restore.sh",
+   "proves": [
+    "R3"
+   ]
+  },
+  {
+   "id": "T6",
+   "kind": "first-use",
+   "what": "First librarian can be created and can log in on an empty system",
+   "command": "./proof/first_use.sh",
+   "proves": []
+  },
+  {
+   "id": "T7",
+   "kind": "failure",
+   "what": "Two members reserve the last copy together; only one gets it and the other is told",
+   "command": "python proof/last_copy.py",
+   "proves": [
+    "R1"
+   ]
+  },
+  {
+   "id": "T8",
+   "kind": "load",
+   "what": "Twice the Saturday peak",
+   "command": "python proof/load.py",
+   "proves": []
+  }
+ ],
+ "waivers": []
+}

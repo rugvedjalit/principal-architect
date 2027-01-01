@@ -1,0 +1,33 @@
+{
+  "project": {
+    "name": "",
+    "one_line": "",
+    "date": "",
+    "mode": "",
+    "language": "English",
+    "has_ui": true,
+    "tier": 1
+  },
+  "look": {"accent": "", "feel": ""},
+  "users": [],
+  "questions": [
+    {"id": "Q1", "ask": "", "options": {}, "recommended": "", "decides": ["scope"], "status": "open", "asked_times": 0, "answer": ""},
+    {"id": "Q2", "ask": "", "options": {}, "recommended": "", "decides": ["scale"], "status": "open", "asked_times": 0, "answer": ""},
+    {"id": "Q3", "ask": "", "options": {}, "recommended": "", "decides": ["hosting"], "status": "open", "asked_times": 0, "answer": ""},
+    {"id": "Q4", "ask": "", "options": {}, "recommended": "", "decides": ["budget"], "status": "open", "asked_times": 0, "answer": ""},
+    {"id": "Q5", "ask": "", "options": {}, "recommended": "", "decides": ["operations"], "status": "open", "asked_times": 0, "answer": ""},
+    {"id": "Q6", "ask": "", "options": {}, "recommended": "", "decides": ["data"], "status": "open", "asked_times": 0, "answer": ""}
+  ],
+  "requirements": [],
+  "decisions": [],
+  "technologies": [],
+  "server": {"where": "", "already_owned": false, "vcpu": "", "ram_gb": "", "disk_gb": "", "os": "", "notes": ""},
+  "cost": {"currency": "", "monthly_low": "", "monthly_high": "", "one_time": "", "price_date": "", "assumptions": ""},
+  "to_arrange": null,
+  "flows": [],
+  "pages": [],
+  "gates": {"scope": {}, "plan": {}, "launch": {}},
+  "changes": [],
+  "proofs": [],
+  "waivers": []
+}

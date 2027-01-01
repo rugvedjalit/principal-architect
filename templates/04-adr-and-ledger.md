@@ -10,7 +10,8 @@
 
 ### ADR-001: `<Decision Title>`
 - **Status:** `Proposed` | `Accepted` | `Superseded`
-- **Door Type:** `One-Way Door (Requires Client Sign-Off)` | `Two-Way Door`
+- **Door Type:** `One-Way Door` | `Two-Way Door`
+- **Agreed by the user in:** `<id of the question about this exact topic, or plan>` *(leave "not yet" if they have not; never cite an answer about something else)*
 - **Context & Workload Signal:** `<why this decision exists>`
 - **Decision:** `<chosen option + license class>`
 - **Alternatives Considered (OSS / Managed-OSS / Paid):**

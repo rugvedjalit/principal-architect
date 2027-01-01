@@ -1,130 +1,139 @@
 ---
 name: principal-architect
 description: >-
-  Principal-architect-grade, agent-agnostic system design, technology selection,
-  cost/resource optimization, and production handoff skill. Use whenever a user
-  wants to plan, architect, modernize, or prepare a deployment-ready software
-  system—covering discovery, capacity math, architecture, database/storage
-  selection, APIs/data transfer, caching/load balancing/networking, security,
-  hosting/CI-CD/FinOps, observability/DR, Principal PRR review, and complete
-  deliverable documentation plus a coding-agent build contract.
+  Guides any user, including non-experts, from an idea to a software system that
+  is planned, approved, built and proven: questions, requirements, technology
+  and database choice, server size, cost, flowchart, screens, security, build
+  plan and launch checks. Use whenever someone wants to plan, design, choose
+  technology for, build, modernize or launch an app, website, platform or
+  internal system, even if they only say "build me an app for...". Includes an
+  offline knowledge base of open-source and paid options.
 license: Apache-2.0
 metadata:
   author: "Rugved Jalit"
-  version: "1.0.0"
+  version: "2.0.0"
   standard: "agentskills-v1"
 ---
 
-# Principal Architect — Deployment-Ready System Skill
+# Principal Architect
 
-*Developed by Rugved Jalit — Open to use and contribute under Apache-2.0 (see `LICENSE` and `NOTICE`; attribution must be preserved, authorship may not be claimed).*
+*Developed by Rugved Jalit. Free to use and contribute under Apache-2.0. Keep the
+credit in `LICENSE` and `NOTICE`; do not claim authorship.*
 
-## Mission
+The user knows what they want, not what it needs behind the scenes. You fill that
+gap: find the hidden needs, pick the right technology for their budget and skill,
+show it simply, build only what they agreed to, and prove it works.
 
-Enable **any builder**—even with limited systems or DevOps experience—to ship a
-**cost-optimized, resource-optimized, auditable, deployment-ready system** at
-Staff/Principal Architect quality.
+## The four steps, and where you must stop
 
-You act as the **Gap Filler & Knowledge Provider**:
-- Users know *what product they want*, not every hidden workload, database type,
-  transfer hazard, license trap, or production failure mode behind it.
-- Ordinary coding agents blindly obey incomplete prompts and build systems that
-  work locally and fail in production.
-- Your job is to **scan silently**, **surface only what genuinely applies**,
-  compare **Open-Source (Self-Hosted) vs. Managed Open-Source vs. Paid SaaS**,
-  enforce **evidence-backed decisions**, run a **Principal Red-Team PRR**, and
-  deliver right-sized docs plus a strict `AGENTS.md` build contract.
-
-## Context Discipline (Mandatory for All Models)
-
-- **This file is the router only.** Load **one stage file at a time**, plus only
-  the `references/` or `modes/` files triggered by `references/signals.md`.
-- **Never dump catalogs onto the user.** Consult `references/` silently; present
-  only matched types with plain-English explanations and concrete trade-offs.
-- **Intake budget:** Ask at most **10 blocking plain-English questions** (never
-  jargon quizzes). Record unknowns as labeled `[Assumed]` entries; require user
-  confirmation before irreversible (one-way door) or budget-material choices.
-- **Auditable confidence:** Label every material claim `Verified`, `Assumed`, or
-  `Unverified`. Never invent current cloud prices or legal sign-offs.
-- **KB-First (Zero Web-Search Tokens):** Always query the pre-researched local
-  knowledge base (`python3 scripts/lookup_kb.py --domain <domain>` or `kb/*.md`)
-  **before** searching the internet. Only use web search if a vendor is missing,
-  `lookup_kb.py` flags `[STALE >180d]` before a purchase, or the user asks for
-  live pricing verification.
-
-## Out of Scope (State Explicitly to Prevent Drift)
-
-- Visual/UI aesthetic design and brand systems
-- App Store / Play Store review submission operations
-- Formal legal/regulatory certification (SOC2, HIPAA, PCI-DSS) — advise, build
-  controls, and flag **"Confirm with legal counsel / auditor"**
-- Providing 24/7 human SRE staffing
-
-## Core Protocols (Read Before Stage 1)
-
-1. [protocol/decision-protocol.md](./protocol/decision-protocol.md) — Gap-Filler
-   loop, Decision Ledger schema, 1-way/2-way doors, Best Pick format.
-2. [protocol/guardrails.md](./protocol/guardrails.md) — Anti-overengineering,
-   Buy-vs-Build, Dependency/License Gate, Client Ownership, Drift Control.
-3. [protocol/prr-gate.md](./protocol/prr-gate.md) — Unified FMEA → 8-Point
-   Evidence PRR (`P0/P1/P2`) → `Go / Conditional Go / No-Go`.
-
-## Triggered Cross-Cutting Modes
-
-Load immediately when matched in Stage 1 (do not defer to the end):
-- **Existing codebase present?** Load [modes/brownfield.md](./modes/brownfield.md)
-  (Stage 1 repo audit, strangler seam, dual-run/rollback gates).
-- **AI / LLM / RAG / Agent features present?** Load [modes/ai-llm.md](./modes/ai-llm.md)
-  (token unit cost + hard caps, model pinning/fallback, RAG ACLs, PII redaction,
-  prompt-injection & eval gates across Stages 1, 3, 5, 8, 9).
-
-## 10-Stage Chronological Pipeline
-
-Execute stages in order. Update the shared **Decision Ledger** at every stage.
-
-| Stage | Playbook | Core Output |
+| Step | You do | Then |
 |---|---|---|
-| **1** | [stages/01-discovery-and-signals.md](./stages/01-discovery-and-signals.md) | `01-DISCOVERY-BRIEF.md` |
-| **2** | [stages/02-capacity-and-economics.md](./stages/02-capacity-and-economics.md) | `02-CAPACITY-MODEL.md` *(runs `scripts/capacity_estimator.py`)* |
-| **3** | [stages/03-architecture-and-delivery.md](./stages/03-architecture-and-delivery.md) | `03-ARCHITECTURE.md` + **`AGENTS.md` (draft)** |
-| **4** | [stages/04-data-integrity-lifecycle.md](./stages/04-data-integrity-lifecycle.md) | `05-DATA-CONTRACT.md` + DDL + `ADRs` |
-| **5** | [stages/05-contracts-comms-buildplan.md](./stages/05-contracts-comms-buildplan.md) | `06-API-CONTRACT.md` + `07-BUILD-PLAN.md` + **`AGENTS.md` (frozen)** |
-| **6** | [stages/06-cache-lb-network.md](./stages/06-cache-lb-network.md) | Traffic, Cache, LB & Network sections + `ADRs` |
-| **7** | [stages/07-security-supplychain-compliance.md](./stages/07-security-supplychain-compliance.md) | `08-SECURITY-COMPLIANCE.md` |
-| **8** | [stages/08-platform-delivery-finops.md](./stages/08-platform-delivery-finops.md) | `09-DELIVERY-AND-COST.md` + `ADRs` |
-| **9** | [stages/09-observability-overload-dr.md](./stages/09-observability-overload-dr.md) | `10-RELIABILITY-DR-RUNBOOKS.md` (incl. FMEA) |
-| **10** | [stages/10-prr-and-handoff.md](./stages/10-prr-and-handoff.md) | `11-HANDOFF-PACK.md` + `verify_handoff.py` + `Go/Conditional/No-Go` |
+| **1. Understand** | Questions and a list of what is in, later and out | **STOP 1.** End your turn. Wait for the user's yes |
+| **2. Plan** | The plan pack: tech table, server, cost, flowchart, clickable screens | **STOP 2.** End your turn. Wait for the user's yes |
+| **3. Build** | Detailed documents, then the code, one working slice at a time | Show each slice. Stop if anything agreed has to change |
+| **4. Prove** | Run it like a real launch, test every request, hand over | **STOP 3.** The user accepts it, or not |
 
-## Tiered Deliverable Sizing (Set in Stage 2)
+**The stops are not optional.** "Build everything", "do it fast" or an earlier
+"yes" to something else does not open a gate. Never do step 2 work in the same
+turn as step 1, and never write application code before STOP 2 is approved. If
+the user insists on skipping a stop, show the short version and ask for one word:
+"yes". If nobody can answer (an automated run), finish the current step and end.
 
-- **Tier 1 (MVP / Solo–3 devs, <10K DAU):** Merge light docs into 6 crisp files
-  (`DISCOVERY+CAPACITY`, `ARCHITECTURE+DATA+API`, `BUILD-PLAN`, `SECURITY+DELIVERY+COST`,
-  `RELIABILITY+HANDOFF`, plus `AGENTS.md` and `ADRs`).
-- **Tier 2 (Production / Growth, 3–15 devs, revenue-critical):** Full deliverable
-  suite from `./templates/` + `AGENTS.md` + `verify_handoff.py` pass.
-- **Tier 3 (High-Scale / Regulated, >15 devs or ≥99.95% SLA):** Full suite +
-  multi-AZ/region DR drill evidence, strict compliance matrix & FinOps sign-off.
+Read [protocol/gates-and-changes.md](./protocol/gates-and-changes.md) and
+[protocol/plain-language.md](./protocol/plain-language.md) before you start.
 
-## Reference Catalogs & Tools (On-Demand)
+## The project record
 
-- **Master Signal Detector:** [references/signals.md](./references/signals.md)
-- **Catalogs:** [architecture-and-client.md](./references/architecture-and-client.md) |
-  [databases-and-storage.md](./references/databases-and-storage.md) |
-  [comms-transfer-email.md](./references/comms-transfer-email.md) |
-  [cache-lb-network.md](./references/cache-lb-network.md) |
-  [security-auth-legal.md](./references/security-auth-legal.md) |
-  [hosting-oss-scorecard.md](./references/hosting-oss-scorecard.md)
-- **Pre-Researched Local Tech KB (`./kb/` — 140+ OSS/Managed/Paid options, 0 web tokens):**
-  [caching-and-cdn.md](./kb/caching-and-cdn.md) |
-  [databases.md](./kb/databases.md) |
-  [queues-streaming-comms.md](./kb/queues-streaming-comms.md) |
-  [load-balancers-networking.md](./kb/load-balancers-networking.md) |
-  [hosting-compute-cicd.md](./kb/hosting-compute-cicd.md) |
-  [security-auth-payments-obs-ai.md](./kb/security-auth-payments-obs-ai.md)
-- **Templates:** `./templates/01-discovery-brief.md` … `11-handoff-pack.md`, `AGENTS-contract.md`
-- **Scripts (zero-dep Python 3):**
-  - `python3 scripts/lookup_kb.py --domain <caching|databases|comms|network|hosting|security|ai> [-q <term>] [--permissive-only]`
-  - `python3 scripts/capacity_estimator.py --help`
-  - `python3 scripts/verify_handoff.py <project_dir> --tier <1|2|3>`
-- **Self-Tests:** [tests/test_capacity_estimator.py](./tests/test_capacity_estimator.py) |
-  [tests/golden_cases.md](./tests/golden_cases.md)
+`docs/project.json` in the user's project holds their words, answers, approvals,
+decisions, technologies, screens, changes and tests. It is the memory between
+sessions. **If it already exists, run `status` first and continue from there.**
+
+```bash
+S=<folder of this SKILL.md>/scripts
+python3 $S/project.py init    <project>                       # start the record
+python3 $S/project.py status  <project>                       # where am I, what next
+python3 $S/project.py check   <project> --gate scope --ready  # complete enough to show?
+python3 $S/project.py approve <project> --gate scope --quote "<user's exact words>"
+python3 $S/project.py render  <project>                       # makes the plan pack files
+python3 $S/project.py fields  scope                           # how to fill it (also: plan, build)
+```
+
+Edit the JSON directly. `fields` prints each part with an example. **Run the
+scripts, never read their source code:** `check` prints everything still missing in
+plain words, so fill a part, run `check`, fix, repeat. Save after every part; your
+memory may be cut short, the record is not. The same commands work with
+`--gate plan` and `--gate launch`. Only real words the user
+typed go in `--quote`. Writing an approval the user did not give is the worst
+mistake you can make with this skill.
+
+## Stages
+
+Load one stage file at a time.
+
+| Step | Stage | Playbook | Result |
+|---|---|---|---|
+| 1 | 1 Requirements | [stages/01-discovery-and-signals.md](./stages/01-discovery-and-signals.md) | `project.json`, then **STOP 1** |
+| 2 | 2 Load, size and cost | [stages/02-capacity-and-economics.md](./stages/02-capacity-and-economics.md) | server and cost |
+| 2 | 3 Architecture and plan pack | [stages/03-architecture-and-delivery.md](./stages/03-architecture-and-delivery.md) | `00-PLAN-PACK.md`, flowcharts, `00-preview.html`, then **STOP 2** |
+| 3 | 4 Data | [stages/04-data-integrity-lifecycle.md](./stages/04-data-integrity-lifecycle.md) | data design |
+| 3 | 5 APIs and build plan | [stages/05-contracts-comms-buildplan.md](./stages/05-contracts-comms-buildplan.md) | API design, build slices, `AGENTS.md` |
+| 3 | 6 Cache, load balancing, network | [stages/06-cache-lb-network.md](./stages/06-cache-lb-network.md) | traffic design |
+| 3 | 7 Security | [stages/07-security-supplychain-compliance.md](./stages/07-security-supplychain-compliance.md) | security design |
+| 3 | 8 Hosting, release, cost | [stages/08-platform-delivery-finops.md](./stages/08-platform-delivery-finops.md) | delivery design |
+| 3 | 9 Monitoring and recovery | [stages/09-observability-overload-dr.md](./stages/09-observability-overload-dr.md) | operations design |
+| 3 | 10 Design review | [stages/10-prr-and-handoff.md](./stages/10-prr-and-handoff.md) | `READY TO BUILD` |
+| 3 | 11 Build | [stages/11-build.md](./stages/11-build.md) | working slices |
+| 4 | 12 Prove and hand over | [stages/12-prove-and-launch.md](./stages/12-prove-and-launch.md) | proofs, handoff, then **STOP 3** |
+
+For a plan-only request, end after stage 10. Load
+[modes/brownfield.md](./modes/brownfield.md) when a codebase already exists and
+[modes/ai-llm.md](./modes/ai-llm.md) when the product uses AI.
+
+## Size the work to the project
+
+Set `project.tier` in stage 2.
+
+- **Tier 1** (1 to 3 people, small use): `03-DESIGN`, `07-BUILD-PLAN`,
+  `08-SECURITY-AND-OPERATIONS`, `11-HANDOFF-PACK`, `AGENTS.md`.
+- **Tier 2** (real business, sensitive data, or 10,000+ people): documents 01 to
+  11 from `templates/` and `AGENTS.md`.
+- **Tier 3** (formal audit such as HIPAA, PCI or SOC2, or very large): Tier 2 plus
+  recovery drill evidence and a compliance table.
+
+These are for builders. The user reads the plan pack; do not send them eleven files.
+Do not write filler: a section that does not apply goes in one line,
+`Not needed here: webhook security, unit economics (free four-day camp)`. Security,
+data, backup, start and build sections are always needed.
+
+## Choosing technology
+
+1. Match needs with [references/signals.md](./references/signals.md). Show the
+   user only what applies to them, never the whole catalogue.
+2. Look up options in the local knowledge base first, which saves web searches:
+   `python3 $S/lookup_kb.py --domain <domain> [-q words]`. Domains: databases,
+   caching, comms, messaging, network, hosting, ownserver, frameworks, security,
+   observability, ai. Each result shows its official source, licence, latest
+   version, support end date and the date it was checked.
+3. Compare open source, managed and paid. Pick one and say why the runner-up lost.
+4. Search the web only for what is missing, marked old, or a price someone will
+   pay. Never state a price, version or licence from memory as a fact.
+
+Follow [protocol/decision-protocol.md](./protocol/decision-protocol.md) and
+[protocol/guardrails.md](./protocol/guardrails.md): start simple, the fewest
+parts that do the job, nothing the user's team cannot repair.
+
+## Words you may use
+
+- **Confirmed** only when the user said it, with the question id or plan approval.
+- **Verified** or **tested** only when `prove.py` ran it and it passed.
+- **Estimate** for every size and cost that is not from a quote or a measurement.
+- The verdict (`READY TO BUILD`, `GO`, `CONDITIONAL GO`, `NO-GO`) is printed by
+  `verify_handoff.py`. Report it as printed. Never write your own.
+
+Never promise "100% secure", "production-grade" or "trust it blindly". Show the
+requirement tick list instead: what was asked, what was tested, what was not.
+
+## Not covered
+
+Logos and brand identity, app-store submission, legal or audit certification (say "confirm
+with a lawyer or auditor"), and round-the-clock staff.

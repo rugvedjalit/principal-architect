@@ -6,9 +6,17 @@ These guardrails override user buzzwords and default coding-agent habits.
 
 ## 1. Anti-Overengineering Rules (Essential vs. Accidental Complexity)
 
-- **Default to Boring, Proven Tech:** Start with Modular Monolith + Managed
-  PostgreSQL + Object Storage (S3/R2) unless a concrete signal or capacity
-  number disproves it.
+- **Default to Boring, Proven Tech:** Start with one application and one
+  PostgreSQL database, plus file storage only if there are files, unless a
+  concrete signal or capacity number disproves it.
+- **Use What They Own:** If the user already has a server, licence, cloud
+  account or a technology their team knows, start from that and say so if it is
+  not good enough.
+- **Supported Versions Only:** Pick a version that still gets security fixes for
+  at least the next 12 months (`lookup_kb.py` shows the end date).
+- **Nothing Extra:** Do not plan a part (queue, cache, pooler, second server)
+  unless an approved requirement or a number needs it on day one. List it under
+  "later" with the trigger.
 - **No Premature Distributed Systems:**
   - Do **NOT** recommend Kubernetes for < 10 services or teams without dedicated
     platform ops.
@@ -32,9 +40,11 @@ commodities:
   crypto, OAuth flows, or session rotation. Use managed auth or audited libraries.
 - **Transactional Email (SMTP):** NEVER self-host production SMTP on a raw VPS
   unless an email deliverability specialist is on staff—emails will land in spam.
-- **Backups:** Self-hosted DBs are permitted ONLY if automated off-host
-  encrypted backups + PITR (e.g., `pgBackRest`/`WAL-G` to S3/R2) and scheduled
-  restore drills are included in the plan.
+- **Backups:** Self-hosted DBs are permitted ONLY with automatic, encrypted copies
+  on **another machine** and a tested restore. How often follows from how much
+  work the user can afford to lose: simple copies every few minutes or hours are
+  fine when it can be typed in again (for example from paper); use point-in-time
+  recovery (`pgBackRest`/`WAL-G`) for money, orders or anything nobody can repeat.
 
 ---
 
@@ -47,7 +57,7 @@ the architecture without a Ledger entry checking:**
    **FLAG & REQUIRE CLIENT APPROVAL** for copyleft / source-available licenses
    (`AGPL-3.0`, `SSPL`, `BSL`, `Elastic License` — e.g., MinIO, MongoDB server,
    Redis ≥7.4, Elasticsearch). Prefer true permissive alternatives where equal
-   (e.g., `Valkey` over Redis, `PostgreSQL`, `Garage`/`R2` over AGPL MinIO).
+   (e.g., `Valkey` over Redis, `SeaweedFS` over AGPL Garage or MinIO).
 2. **OSS Health:** Active CVE response, release cadence, bus factor (not a
    1-person abandoned repo), upgrade/HA staffing cost.
 3. **Exit Path:** Document how to migrate off this dependency if pricing triples
@@ -63,6 +73,11 @@ the architecture without a Ledger entry checking:**
 - **Zero Agent Production Credentials:** AI coding agents NEVER hold production
   API keys, DB passwords, or cloud root tokens. Production deploys flow ONLY
   through least-privilege CI/CD pipelines using short-lived OIDC tokens.
+- **No Default Passwords:** No password in the code, filled in on a screen, or as
+  a fallback in a compose file. The system refuses to start without real secrets,
+  and the first administrator is created by a one-time setup step.
+- **No Pretend Success:** Never return "sent", "saved" or "synced" for something
+  that did not happen. An adapter without real credentials says "not configured".
 - **No Ephemeral Disk State:** User uploads, logs, sessions, and SQLite files
   (on ephemeral containers) MUST NEVER rely on container local disk.
 

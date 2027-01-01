@@ -37,3 +37,9 @@ Surface **ONLY matched rows** to the user; load only the referenced catalog/mode
 | 30 | **Abuse:** Public signup, free tier, user URLs | Strict rate limiting, bot defense, per-user quotas, SSRF egress allowlist | 7, 8 | `references/security-auth-legal.md` |
 | 31 | **Compliance:** EU (GDPR), Health (HIPAA), Gov, FinTech | Residency, KMS/field encryption, sub-processor list, DPA, flag **"Confirm w/ counsel"** | 7 | `references/security-auth-legal.md` |
 | 32 | **OSS / Self-Hosted Preference** | License gate (block unapproved AGPL/SSPL/BSL), CVE/bus-factor/ops staffing scorecard | 4, 8 | `references/hosting-oss-scorecard.md` |
+| 33 | Event, camp, clinic, exam, counter or any place with desks and opening hours | Can the desks serve everyone (people × minutes)? Arrival waves, token and queue rules, no-shows, walk-ins, closing time | 1, 2 | `scripts/capacity_estimator.py --visitors` |
+| 34 | "We have our own server / computer / data centre" | Virtual machine size, UPS, outside backup, https on a local network, reaching it from outside, who repairs it | 1, 2, 8 | `kb/own-server-virtualization.md` |
+| 35 | SMS, OTP, WhatsApp or push messages | Provider registration and templates (weeks of lead time in some countries), cost per message, delivery reports, opt-in | 1, 5, 8 | `kb/sms-whatsapp-push.md` |
+| 36 | QR or barcode, printing slips, scanners, TV displays | Camera needs https; which printer and paper; typing fallback; what the display shows about private people | 1, 3 | `references/architecture-and-client.md` |
+| 37 | Many people behind one internet connection (office, school, event) | Rate limits by account or device, not only by address; local copy of pages; load test from one address | 5, 7, 12 | `references/security-auth-legal.md` |
+| 38 | Staff with little training, several languages, older people | Large simple screens, local language, paper or phone alternative, half-hour training plan | 1, 3 | `references/architecture-and-client.md` |

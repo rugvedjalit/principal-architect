@@ -6,6 +6,15 @@ third-party dependency isolation, produce a sequenced vertical-slice
 
 **Load:** [../references/comms-transfer-email.md](../references/comms-transfer-email.md).
 
+> **The plan is already approved.** Work out the details of the technology, server
+> and screens in `project.json`; do not choose again. If something must change,
+> follow "When a new fact arrives" in [gates-and-changes](../protocol/gates-and-changes.md).
+>
+> **Small project (Tier 1):** write only "API and outside services" in `03-DESIGN.md`, `07-BUILD-PLAN.md` and `AGENTS.md`
+> ([design](../templates/small-design.md), [security and operations](../templates/small-security-and-operations.md)).
+> Needed: the build plan and `AGENTS.md`. Skip: event streams, webhooks and protocols nobody asked for.
+> The "Exit Deliverable" files below are for Tier 2 and 3.
+
 ---
 
 ## Step 5.1 — Select Communication & Transfer Protocols (Only What Applies)
@@ -48,10 +57,15 @@ Never reduce email to "just add SPF/DKIM":
 ## Step 5.5 — Machine-Readable Contracts, `BUILD-PLAN.md` & `AGENTS.md` Freeze
 1. Draft concrete **API/Event Contract** (`06-API-CONTRACT.md` + OpenAPI/JSON schemas).
 2. Create sequenced **`07-BUILD-PLAN.md`** ([../templates/07-build-plan.md](../templates/07-build-plan.md)):
-   vertical slices in dependency order, acceptance criteria per slice, exact
+   vertical slices in dependency order, **each slice naming the requirement ids it
+   covers (R1, R2...)**, acceptance criteria per slice, exact
    **"First 3 Agent Tasks"**, and Definition of Done.
 3. **Freeze `AGENTS.md`** with locked contracts, `.env.example` inventory,
    forbidden zones, and anti-drift rule (*contract & code update in same PR*).
+
+4. Fill `proof_in_code` for every technology in `project.json` (the file and text
+   that will show it is really used) and list the `proofs` that will test each
+   requirement (see [12-prove-and-launch.md](./12-prove-and-launch.md)).
 
 ## Exit Deliverable
 - `06-API-CONTRACT.md`, `07-BUILD-PLAN.md`, frozen `AGENTS.md`, updated Decision Ledger.

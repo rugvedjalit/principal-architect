@@ -2,7 +2,8 @@
 
 *(Optional for Claude Code: add a 1-line `CLAUDE.md` containing `See AGENTS.md` so all coding agents obey this identical contract.)*
 
-- **Status:** `Draft (Stage 3)` | `Frozen (Stage 5)` | `Verified (Stage 10)`
+- **Status:** `Draft (Stage 3)` | `Frozen (Stage 5)`
+- **What the user approved:** `docs/project.json` (never change an approval or a quote; build only requirements marked `in`)
 - **System Tier:** `Tier <1|2|3>` | **Architecture:** `<e.g., Modular Monolith + Worker, Vertical Slice>`
 - **Source-of-Truth Docs:** `docs/03-ARCHITECTURE.md`, `docs/05-DATA-CONTRACT.md`, `docs/06-API-CONTRACT.md`, `docs/07-BUILD-PLAN.md`
 
@@ -14,6 +15,8 @@
 - **Object Storage:** `<e.g., Cloudflare R2 / S3>`
 - **Cache / Queue:** `<e.g., Valkey / pg-boss>`
 - **Auth / Payments / Email:** `<providers>`
+
+*List every technology marked `in-use` in `docs/project.json`, and nothing that is not built.*
 
 ## 2. Repository Conventions & Module Boundaries
 - Organize features as vertical slices under `src/modules/<domain>/`.
@@ -33,7 +36,9 @@
 6. **Timeouts & Graceful Failure:** Every outbound HTTP/DB/LLM call MUST have an explicit timeout and bounded retry cap; cache failure MUST degrade gracefully (never crash app).
 7. **Zero-Downtime Migrations:** Strictly Expand-and-Contract (N-1 compatible); never drop/rename live columns in one release.
 8. **Dependency & License Gate:** Do NOT install new external packages/services without verifying permissive license (`MIT`/`Apache-2.0`/`BSD`/`ISC`) and logging in `docs/04-ADR-AND-LEDGER.md`.
-9. **Zero Prod Credentials:** Never read, store, or request production secrets; all prod deploys flow via CI/CD OIDC only.
+9. **No Pretend Success:** Never report "sent", "saved" or "synced" unless it happened. Refused actions stay visible and are not lost.
+10. **No Default Passwords:** Not in code, screens or compose fallbacks. First administrator comes from a one-time setup.
+11. **Zero Prod Credentials:** Never read, store, or request production secrets; all prod deploys flow via CI/CD OIDC only.
 
 ## 5. Human-Approval Zones (Pause and Ask Before Modifying)
 Coding agents MUST request explicit human sign-off before changing:
@@ -48,5 +53,6 @@ Coding agents MUST request explicit human sign-off before changing:
 ## 7. Required Verification Before Marking Any Task Done
 - `make dev` / `docker compose up` boots cleanly with seed data
 - Lint, typecheck, unit tests, and real-DB integration tests pass
+- `python3 <skill>/scripts/prove.py .` passes for the requirement ids you touched
 - Cross-tenant BOLA security test passes (if multi-tenant)
 - Zero secrets detected; contracts updated to match code

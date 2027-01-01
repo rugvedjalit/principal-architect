@@ -1,50 +1,87 @@
-# Stage 3: System Architecture, Client Delivery & `AGENTS.md` Birth
+# Stage 3: Architecture & Plan Pack (Step 2, Plan)
 
-**Goal:** Lock the macro topology, internal code boundaries, client/frontend
-delivery architecture, evolution triggers, and create the **living `AGENTS.md`
-skeleton** *before* any code or detailed schemas exist.
+**Goal:** decide the main parts, then show the whole plan simply enough that the
+user can say yes or no.
 
 **Load:** [../references/architecture-and-client.md](../references/architecture-and-client.md).
+Look up options with `lookup_kb.py`; load other `references/` only for needs found
+in stage 1.
 
----
+Everything in this stage goes into `docs/project.json` (`project.py fields plan`
+shows how). Write **no other documents** before STOP 2: `render` makes the pack.
 
-## Step 3.1 — Select Macro Topology & Internal Structure
-- Default to **Modular Monolith** (+ **Async Worker** if any task > 1–2s).
-- Only deviate to Serverless, Macro-Services, Microservices, Event-Driven,
-  Local-First, or Data Pipeline when a concrete Stage 1–2 signal proves it.
-- Choose an **Internal Code Architecture** optimized for safe AI-agent edits:
-  - **Vertical Slice Architecture** *(default for most apps — self-contained feature folders minimize cross-file regressions)*
-  - **Hexagonal / Ports & Adapters** *(when complex domain rules or vendor swap isolation is critical)*
-- Define explicit **bounded module boundaries** (no cross-module direct DB table joins without interface ownership).
+## 3.1 Decide the shape
+- Default: **one application with clear modules** and one database. Add a
+  background worker only if a task takes longer than 1 to 2 seconds.
+- Anything more (several services, event streams, serverless) needs a number or
+  requirement that proves it.
+- Inside the code: vertical slices (one folder per feature); ports and adapters
+  for outside services.
+- Screens: web app, installable web app, or mobile app, according to who uses it,
+  on which device, and whether the internet can drop.
 
-## Step 3.2 — Client & Frontend Delivery Architecture
-Match client rendering and delivery strictly to product requirements:
-- **Web Rendering:** SSR (SEO + dynamic auth), SSG/ISR (marketing/docs/catalogs),
-  CSR/SPA (authenticated heavy dashboards), or Hybrid/Islands.
-- **Mobile / Desktop / API-only:** PWA vs. Cross-Platform Mobile vs. Native vs.
-  Desktop vs. Headless API/SDK.
-- **Cross-Cutting Client Rules:**
-  - Store all timestamps in **UTC**; localize only at presentation layer.
-  - Store money in **integer minor units** (cents/paise) + ISO-4217 currency code—never floats!
-  - Define image optimization, bundle-size budget, offline/push requirements, and
-    WCAG 2.1 AA accessibility baseline where user-facing.
+## 3.2 Choose the technologies
+For each need: compare open source, managed and paid; pick one. Write in
+`technologies`: `name`, `job` (what it does **in this project**), `why`, `kind`,
+`monthly_cost`, `version` (still supported), `status: in-use`. Parts needed only
+after growth: `status: later` with `when`.
 
-## Step 3.3 — Stage 1 → Stage 2 → Stage 3 Scaling Roadmap
-Define the exact evolution path with **numeric split triggers** (e.g., *"Extract
-media/PDF worker when web p95 > 400ms or queue depth > 500; never pre-split"*).
-Confirm any **One-Way Door** structural choice with the user.
+Write only what will really be built. Everything `in-use` is later checked
+against the code.
 
-## Step 3.4 — Create the Living `AGENTS.md` Skeleton (Critical!)
-Using [../templates/AGENTS-contract.md](../templates/AGENTS-contract.md), create
-the initial `AGENTS.md` draft in the client repo locking:
-- Chosen architecture & folder/module layout
-- Forbidden AI-coding traps (no ephemeral disk uploads, no float money, no bypassing module boundaries)
-- Human-Approval Zones (auth, billing, destructive migrations, IaC, secrets)
-- Contract-first anti-drift rule
+Put the main choices in `decisions` with `runner_up` and `door`. Hard-to-undo
+ones need `confirmed_by` (see [../protocol/gates-and-changes.md](../protocol/gates-and-changes.md)).
 
-*(Note: `AGENTS.md` will be **frozen** with concrete schemas/APIs/build order at Stage 5 and **re-verified** at Stage 10.)*
+## 3.3 Draw the flows
+Two flowcharts in `flows`, each about 5 to 16 boxes with short labels:
+- `journey`: what people do, step by step, with the yes/no questions and what
+  happens when something goes wrong.
+- `system`: devices, application, database, outside services, backup, and how they
+  connect.
 
-## Exit Deliverable
-- Draft `03-ARCHITECTURE.md` (with Mermaid system context & container diagram)
-  using [../templates/03-architecture.md](../templates/03-architecture.md).
-- Draft `AGENTS.md` skeleton + update `04-adr-and-ledger.md`.
+Box kinds: `person`, `screen`, `system`, `decision`, `data`, `external`.
+
+## 3.4 List the screens
+Every screen in `pages`: `id`, `name`, `user`, `device` (`phone` or `desktop`),
+`purpose`, `blocks`, and `goto` on buttons so the preview can be clicked through a
+whole journey. Use realistic sample data, clearly fake.
+
+Block types: `form` (fields, buttons), `table` (columns, rows), `buttons`, `stats`,
+`list`, `text`, `heading`, `notice`, `code` (QR or barcode box).
+
+Follow [../references/simple-screens.md](../references/simple-screens.md). Set
+`look` in the record (`accent` colour and a one-line `feel`). The preview has a
+phone / desktop switch; every screen must work in both unless the user said otherwise.
+
+Include login, first-time setup and the error or "internet is down" state. Each
+screen must serve a requirement marked `in`; if it serves none, remove it.
+
+## 3.5 List what the user must arrange
+In `to_arrange`: everything only they can buy, register or prepare, each with
+`what`, `why`, `who`, `time` (how long it takes) and `cost`. Typical: domain,
+server or cloud account, internet line, payment provider approval, SMS or WhatsApp
+sender registration (can take weeks), app store account, backup place, devices,
+staff names, a lawyer's check. Write `[]` only when there is really nothing.
+
+## 3.6 Make and check the pack
+```bash
+python3 $S/project.py check  <project> --gate plan --ready
+python3 $S/project.py render <project>
+```
+This writes `00-PLAN-PACK.md`, `00-REQUIREMENTS.md`, the flowchart images and the
+clickable `00-preview.html`. Open the preview and the images yourself if you can,
+and fix overlapping or unclear labels.
+
+## STOP 2
+Show in the chat: what it is, the tech table, server and cost, the flowcharts, the
+preview link, what they must arrange and how long it takes, what is hard to change
+later, what you assumed. Write "estimate" beside every price you did not read on an
+official page or in `lookup_kb.py`. Ask: "Shall I build
+this, or change something?" **End your turn.**
+
+Then: `project.py approve --gate plan --quote "..."`
+
+## 3.7 After approval (step 3)
+Write the architecture document ([template](../templates/03-architecture.md), or
+[small-design](../templates/small-design.md) for Tier 1) and a first `AGENTS.md`
+([template](../templates/AGENTS-contract.md)).

@@ -26,6 +26,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
+import architecture
 import project as tracker
 import prove
 import render_pack
@@ -295,6 +296,18 @@ def proof_errors(root: Path, data: dict[str, Any]) -> tuple[list[str], list[str]
     return errors, skipped
 
 
+def missing_code(root: Path, data: dict[str, Any]) -> list[str]:
+    """The deep dive says where the code of each part is. At the end it must really be there."""
+    found = []
+    for p in architecture.section(data, "parts"):
+        place = tracker.text(p.get("code"))
+        if place:
+            path = (root / place).resolve()
+            if not path.is_relative_to(root.resolve()) or not path.exists():
+                found.append(f"architecture part '{tracker.text(p.get('id'))}': its code '{place}' is not in the project. Correct 'code', or build it")
+    return found
+
+
 def verify(root: Path, phase: str = "plan", today: datetime.date | None = None) -> dict[str, Any]:
     report: dict[str, Any] = {"phase": phase, "errors": [], "warnings": [], "skipped": []}
     try:
@@ -311,7 +324,7 @@ def verify(root: Path, phase: str = "plan", today: datetime.date | None = None) 
             report["errors"] += [f"{path.relative_to(root)}: contains a {label}" for label, pattern in SECRET_PATTERNS if pattern.search(read(path))]
         if phase == "launch":
             errors, report["warnings"] = code_errors(root, data, today or datetime.date.today())
-            report["errors"] += errors
+            report["errors"] += errors + missing_code(root, data)
             errors, report["skipped"] = proof_errors(root, data)
             report["errors"] += errors
     bad = bool(report["errors"])

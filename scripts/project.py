@@ -70,7 +70,7 @@ def load(root: Path) -> dict[str, Any]:
 
 
 def new_enough(data: dict[str, Any], needed: tuple[int, int] = (2, 1)) -> bool:
-    """Older records keep their own rules: 2.0 has no 'format' and no data map, 2.1 has no stack layers."""
+    """Older records keep their own rules: 2.0 has no 'format' and no data map, 2.1 has no stack layers, 2.2 no deep dive."""
     return tuple(int(n) for n in re.findall(r"\d+", text(data.get("format")))[:2]) >= needed
 
 
@@ -463,6 +463,11 @@ def plan_ready(data: dict[str, Any]) -> list[str]:
     if parts and not any({"system", "data"} <= found for found in parts):
         errors.append("flows: no 'system' flowchart shows the software parts: devices, application (kind 'system'), stored data or files (kind 'data'), backup, and how they connect")
 
+    if new_enough(data, (2, 3)) or data.get("architecture"):
+        import architecture  # local import: architecture imports this module
+
+        errors += architecture.errors(data)
+
     if has_ui:
         if not page_ids:
             errors.append("pages: list every screen")
@@ -585,6 +590,12 @@ FIELDS = {
     "cost": "own server: rent is 0, but list what it still costs",
     "to_arrange": "what the user must buy, register or prepare. [] only when there is nothing",
     "flows": "one kind 'journey' and one kind 'system'. nodes have id, label, kind (person, screen, system, decision, data, external). edges have from, to, label",
+    "architecture": "the deep dive: the system split into parts, each part into components (2 to 4 levels). "
+    "parts: id, in (the id of the part it is inside of, or empty), name, kind (person, screen, system, job, data, external), does, tech (the exact names from technologies), requirements. "
+    "For every component also: steps (what it does inside, in order), interfaces ({name, takes, gives, for}: each address, screen action, event or function others use), fails, protects, grows, code (its folder). "
+    "For data: holds ({name, keeps, key}: each table, folder or cache key). "
+    "links: from, to, what, how (protocol and format), wait (waits | later). Link components, not the boxes around them. "
+    "paths: the most important and the most dangerous actions, {title, requirements, steps: [{from, to, what, if_fails}]}",
     "pages": "blocks: form, table, buttons, stats, list, text, heading, notice, code. A button with 'goto' opens another page",
     "changes": "a new fact after a yes. old_terms: words that are now wrong",
     "proofs": "kind: tests, production-start, first-use, journey, restart, restore, failure, load. proves: requirement ids",
@@ -606,8 +617,12 @@ def cmd_fields(name: str) -> int:
     for part in parts:
         value = example.get(part)
         shown = value[:2 if part == "data_map" else 1] if isinstance(value, list) else value
+        if part == "architecture":  # one whole branch: a part, its components, its data, and one action through them
+            shown = {"parts": [p for p in value["parts"] if p["id"] in ("phone", "app", "reserve", "expire", "db")], "links": value["links"][:3], "paths": value["paths"][:1]}
         print(f'## "{part}"{" (a list; example)" if isinstance(value, list) else ""}: {FIELDS[part]}')
         print(json.dumps(shown, ensure_ascii=False, indent=1) + "\n")
+    if name == "plan":
+        print("Then the deep dive into parts and components: project.py fields architecture")
     return 0
 
 

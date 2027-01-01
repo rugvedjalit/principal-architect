@@ -11,7 +11,7 @@ description: >-
 license: Apache-2.0
 metadata:
   author: "Rugved Jalit"
-  version: "2.2.0"
+  version: "2.3.0"
   standard: "agentskills-v1"
 ---
 
@@ -74,7 +74,7 @@ Load one stage file at a time.
 |---|---|---|---|
 | 1 | 1 Requirements | [stages/01-discovery-and-signals.md](./stages/01-discovery-and-signals.md) | `project.json`, then **STOP 1** |
 | 2 | 2 Load, size and cost | [stages/02-capacity-and-economics.md](./stages/02-capacity-and-economics.md) | server and cost |
-| 2 | 3 Architecture and plan pack | [stages/03-architecture-and-delivery.md](./stages/03-architecture-and-delivery.md) | `00-PLAN-PACK.md`, flowcharts, `00-preview.html`, then **STOP 2** |
+| 2 | 3 Architecture, deep dive and plan pack | [stages/03-architecture-and-delivery.md](./stages/03-architecture-and-delivery.md) | `00-PLAN-PACK.md`, `00-ARCHITECTURE.md`, flowcharts, `00-preview.html`, then **STOP 2** |
 | 3 | 4 Data | [stages/04-data-integrity-lifecycle.md](./stages/04-data-integrity-lifecycle.md) | data design |
 | 3 | 5 APIs and build plan | [stages/05-contracts-comms-buildplan.md](./stages/05-contracts-comms-buildplan.md) | API design, build slices, `AGENTS.md` |
 | 3 | 6 Cache, load balancing, network | [stages/06-cache-lb-network.md](./stages/06-cache-lb-network.md) | traffic design |

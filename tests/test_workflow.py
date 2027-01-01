@@ -22,6 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import architecture  # noqa: E402
 import capacity_estimator  # noqa: E402
 import project as tracker  # noqa: E402
 import prove  # noqa: E402
@@ -84,6 +85,16 @@ class Project(unittest.TestCase):
         (self.root / "app").mkdir(exist_ok=True)
         (self.root / "app" / "views.py").write_text("def reserve():\n    return 'saved'\n", encoding="utf-8")
         (self.root / "compose.yaml").write_text("services:\n  db:\n    image: postgres:18\n  caddy:\n    image: caddy:2\n", encoding="utf-8")
+        self.code_places()
+
+    def code_places(self) -> None:
+        """Every place the deep dive names."""
+        for p in self.data["architecture"]["parts"]:
+            if p.get("code"):
+                path = self.root / p["code"]
+                (path if p["code"].endswith("/") else path.parent).mkdir(parents=True, exist_ok=True)
+                if not p["code"].endswith("/"):
+                    path.write_text("x\n", encoding="utf-8")
 
     def ready(self) -> None:
         self.approve("scope", "plan")
@@ -207,6 +218,7 @@ class TestDataMap(Project):
         photo = {"what": "Covers", "kind": "image", "size": "2 GB", "keep": "always", "backup": "nightly"}
         self.data["data_map"].append(photo)
         self.data["technologies"][1]["name"] = "Supabase"
+        next(p for p in self.data["architecture"]["parts"] if p["id"] == "db")["tech"] = "Supabase"
         self.data["data_map"][0].update(home="Supabase", copies=[])
         for home in ("Supabase Storage", "Server folder /srv/files", "सर्वर फ़ोल्डर /srv/files", "Git repository", "C:\\files"):
             photo["home"] = home
@@ -680,6 +692,70 @@ class TestSkillFiles(unittest.TestCase):
 
     def test_example_record_is_complete(self) -> None:
         self.assertEqual(tracker.plan_ready(copy.deepcopy(EXAMPLE)), [])
+
+
+class TestDeepDive(Project):
+    """An overview with six boxes is not an architecture."""
+
+    def part(self, pid: str) -> dict:
+        return next(p for p in self.data["architecture"]["parts"] if p["id"] == pid)
+
+    def test_the_example_is_complete_and_written_down(self) -> None:
+        self.assertEqual(architecture.errors(self.data), [])
+        files = render_pack.outputs(self.root, self.data)
+        paper = files["00-ARCHITECTURE.md"]
+        self.assertIn("  - **Reservations** (Software): Holds one copy", paper)
+        for words in ("POST /books/<id>/reserve", "one open hold for each copy (unique)", "does not wait", "Someone was faster", "Runs by itself"):
+            self.assertIn(words, paper)
+        self.assertIn("Find books, Reservations, Lending desk, End old holds", files["00-PLAN-PACK.md"])
+
+    def test_a_new_plan_needs_it_and_an_old_one_does_not(self) -> None:
+        del self.data["architecture"]
+        self.assertProblem(tracker.plan_ready(self.data), "split the system into its parts")
+        self.assertNotIn("00-ARCHITECTURE.md", render_pack.outputs(self.root, self.data))
+        self.data["format"] = "2.2"
+        self.assertEqual([e for e in tracker.plan_ready(self.data) if "architecture" in e], [])
+        self.data["architecture"] = {"parts": [{"id": "a"}]}
+        self.assertProblem(tracker.plan_ready(self.data), "architecture part 'a'")
+        for broken in ([], "text", {"parts": "text", "links": [1], "paths": None}):
+            self.data.update(format="2.3", architecture=broken)
+            self.assertProblem(tracker.plan_ready(self.data), "split the system into its parts")
+
+    def test_shallow_or_wrong_maps_are_refused(self) -> None:
+        cases = [
+            (lambda d: [p.update({"in": ""}) for p in d["parts"] if p.get("in") == "app"], "part 'app': look inside it"),
+            (lambda d: self.part("reserve").pop("steps"), "'steps' is empty"),
+            (lambda d: self.part("expire").pop("fails"), "'fails' is empty"),
+            (lambda d: self.part("db").pop("holds"), "'holds' is empty"),
+            (lambda d: self.part("reserve").update({"in": "shop"}), "inside 'shop', which does not exist"),
+            (lambda d: self.part("app").update({"in": "reserve"}), "inside itself"),
+            (lambda d: self.part("dump").update({"in": ""}), "only one component inside"),
+            (lambda d: d["parts"].append(dict(self.part("db"))), "two parts have the id 'db'"),
+            (lambda d: d["links"][0].update(to="cloud"), "part 'cloud' does not exist"),
+            (lambda d: d["links"][0].update({"from": "app", "to": "reserve"}), "one is inside the other"),
+            (lambda d: d["links"][2].update(how="", wait="sometimes"), "'how' is empty"),
+            (lambda d: d["links"][2].update(wait="sometimes"), "'wait' must be"),
+            (lambda d: d.update(links=[k for k in d["links"] if "lend" not in (k["from"], k["to"])]), "nothing is connected to it"),
+            (lambda d: d.update(paths=[]), "at least one important action"),
+            (lambda d: d["paths"][0]["steps"][1].update(to="check"), "no link joins 'web' and 'check'"),
+            (lambda d: [s.pop("if_fails", 0) for s in d["paths"][0]["steps"]], "what happens 'if_fails'"),
+            (lambda d: [p.update(requirements=["R1"]) for p in d["parts"]], "responsible for R2"),
+            (lambda d: self.part("app").update(requirements=["R1", "R77"]), "R77, which is not a requirement"),
+            (lambda d: self.part("web").update(tech="nginx", name="Door"), "'Caddy' is in the tech stack"),
+        ]
+        good = copy.deepcopy(self.data)
+        for change, problem in cases:
+            with self.subTest(problem):
+                self.data = copy.deepcopy(good)
+                change(self.data["architecture"])
+                self.assertProblem(architecture.errors(self.data), problem)
+
+    def test_code_folders_are_looked_up_at_the_end(self) -> None:
+        self.assertEqual(len(verify_handoff.missing_code(self.root, self.data)), 7)
+        self.code_places()
+        self.assertEqual(verify_handoff.missing_code(self.root, self.data), [])
+        self.part("web")["code"] = "../outside"
+        self.assertEqual(len(verify_handoff.missing_code(self.root, self.data)), 1)
 
 
 if __name__ == "__main__":

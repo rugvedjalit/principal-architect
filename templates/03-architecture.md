@@ -5,24 +5,14 @@
 - **Client Delivery:** `<e.g., SSR Web + Static CDN>`
 - **Multi-Tenancy Model:** `<N/A | Shared DB + RLS | Schema | DB-per-Tenant>` *(hard to undo; agreed in `<question id or plan>`)*
 
-## 1. System Context & Container Diagram
-```mermaid
-flowchart LR
-    User["User / Browser / Mobile"] --> CDN["CDN / Edge Cache"]
-    CDN --> LB["Reverse Proxy / L7 LB"]
-    LB --> App["Modular Monolith API"]
-    App --> DB["Primary DB (Private Subnet)"]
-    App --> Obj["Object Storage (Presigned)"]
-    App --> Queue["Job Queue"]
-    Queue --> Worker["Background Worker"]
-    Worker --> DB
-```
+## 1. Parts, Components & Paths
+See [00-ARCHITECTURE.md](./00-ARCHITECTURE.md), made from `architecture` in
+`project.json`. Do not copy it here.
 
-## 2. Bounded Modules & Ownership
-| Module / Component | Owns Data | Sync vs. Async | External Dependencies |
-|---|---|---|---|
-| `<e.g., auth>` | `users, sessions` | Sync | `<Auth provider>` |
-| `<e.g., billing>` | `subscriptions, invoices` | Sync + Webhook Queue | `<Stripe/Paddle>` |
+## 2. Rules Between Components
+- **Who owns which data:** each table is written by one component only. `<exceptions and why>`
+- **Who may call whom:** `<e.g., features never import each other; they go through payments and notices>`
+- **Calls outside:** `<timeout, number of tries, what happens after the last one, for each outside service>`
 
 ## 3. Traffic, Cache, Load Balancing & Network Summary
 - **Caching Layers Active Day-1:** `<Browser/CDN + In-Memory | Valkey>`

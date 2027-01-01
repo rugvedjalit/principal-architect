@@ -2,6 +2,21 @@
 
 Versions follow [Semantic Versioning](https://semver.org).
 
+## 2.3.0 (2027-01-01)
+
+### Added
+- Deep dive: `architecture` in the record splits the system into parts and each part into
+  its components, with what happens inside, interfaces, tables, failure, protection and
+  growth; links with protocol and waiting; and the important actions step by step.
+  `render` writes it to `00-ARCHITECTURE.md`.
+- The plan is not ready while a program is not opened up, a component is not connected, a
+  request has no responsible part, a tool of the stack is missing in it, or a path uses a
+  link that does not exist.
+- Before launch, the code folders named in it must exist.
+
+### Compatibility
+- Only new records (`"format": "2.3"`) need this. In older records it is checked when it is there.
+
 ## 2.2.0 (2027-01-01)
 
 ### Added

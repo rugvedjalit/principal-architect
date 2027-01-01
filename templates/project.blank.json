@@ -1,5 +1,5 @@
 {
-  "format": "2.2",
+  "format": "2.3",
   "project": {
     "name": "",
     "one_line": "",
@@ -29,6 +29,11 @@
   "to_arrange": null,
   "rules": null,
   "flows": [],
+  "architecture": {
+    "parts": [],
+    "links": [],
+    "paths": []
+  },
   "pages": [],
   "gates": {"scope": {}, "plan": {}, "launch": {}},
   "changes": [],

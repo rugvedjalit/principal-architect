@@ -21,6 +21,7 @@ import re
 from pathlib import Path
 from typing import Any
 
+import architecture
 import project as tracker
 import prove
 
@@ -291,6 +292,11 @@ def plan_pack_md(data: dict[str, Any]) -> str:
     out += ["", "## 5. How it works", ""]
     for name, flow in zip(flow_names(data), tracker.items(data, "flows")):
         out += [f"![{tracker.text(flow.get('title'))}](./{name})", ""]
+    big = [p for p in architecture.section(data, "parts") if not tracker.text(p.get("in"))]
+    if big:
+        out += ["The parts of the system. What is inside each one, and every step: [00-ARCHITECTURE.md](./00-ARCHITECTURE.md).", ""]
+        out += table(["Part", "What it does", "Built with", "Inside"], [[p.get("name"), p.get("does"), p.get("tech"), ", ".join(tracker.text(c.get("name")) for c in architecture.section(data, "parts") if tracker.text(c.get("in")) == tracker.text(p.get("id")))] for p in big])
+        out.append("")
     if tracker.items(data, "pages"):
         out += ["## 6. Screens", "", "Open [00-preview.html](./00-preview.html) in a browser to click through them.", ""]
         out += table(["Screen", "Who", "What it is for", "Covers"], [[p.get("name"), p.get("user"), p.get("purpose"), ", ".join(tracker.text(r.get("id")) for r in tracker.in_scope(data) if p.get("id") in (r.get("pages") or []))] for p in tracker.items(data, "pages")])
@@ -466,6 +472,8 @@ def preview_html(data: dict[str, Any]) -> str:
 
 def outputs(root: Path, data: dict[str, Any]) -> dict[str, str]:
     files = {"00-PLAN-PACK.md": plan_pack_md(data), "00-REQUIREMENTS.md": requirements_md(root, data), "00-preview.html": preview_html(data)}
+    if architecture.section(data, "parts"):
+        files["00-ARCHITECTURE.md"] = architecture.document(data)
     for name, flow in zip(flow_names(data), tracker.items(data, "flows")):
         files[name] = flow_svg(flow) + "\n"
     return files

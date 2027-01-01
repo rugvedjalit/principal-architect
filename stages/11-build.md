@@ -25,7 +25,8 @@ not a stop: go on with the next slice unless they asked to look first.
 - Build the screens to match the approved preview, using
   [../references/simple-screens.md](../references/simple-screens.md). Look at each
   one at phone and desktop width.
-- Update API, data and settings documents in the same change.
+- Update API, data and settings documents in the same change, and `architecture` in the
+  record: `code`, `interfaces`, `holds` and links must say what is really built.
 
 ## 11.3 If reality differs from the plan
 Do not quietly drop or swap a planned part. If it is not needed, or something else

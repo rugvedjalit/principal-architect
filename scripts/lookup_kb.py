@@ -130,6 +130,17 @@ def parse_kb_file(path: Path) -> list[dict[str, str]]:
     return rows
 
 
+def load_guide(fname: str, kb_dir: Path = KB_DIR) -> dict[str, dict[str, str]]:
+    """Where, when and why for each row of one table (kb/guide/<same name>)."""
+    path = kb_dir / "guide" / fname
+    guide: dict[str, dict[str, str]] = {}
+    for raw in path.read_text(encoding="utf-8").splitlines() if path.is_file() else ():
+        parts = [c.strip() for c in raw.strip().strip("|").split("|")]
+        if raw.startswith("| **") and len(parts) == 4:
+            guide[parts[0].replace("**", "")] = dict(zip(("where", "when", "why"), parts[1:]))
+    return guide
+
+
 def is_stale(checked_on: str | None, max_age_days: int = 180) -> bool:
     if not checked_on:
         return True
@@ -219,6 +230,7 @@ def query_kb(
     for fpath in files:
         if not fpath.is_file():
             continue
+        guide = load_guide(fpath.name, kb_dir)
         for r in parse_kb_file(fpath):
             haystack = " ".join([r["section"], r["name"], r["type"], r["main_use"], r["model"], r["license_and_gotcha"]]).lower()
             if q_terms and not all(has_word(t, haystack) for t in q_terms):
@@ -236,7 +248,7 @@ def query_kb(
                 or any(k in r["license_and_gotcha"].lower() for k in ("agpl", "sspl", "bsl", "busl", "gpl", "fsl", "rsal", "elastic", "sustainable", "proprietary", "eol", "commercial"))
             ):
                 continue
-            matches.append({**r, "facts": [describe_fact(f) for f in facts.get((r["file"], r["name"]), [])]})
+            matches.append({**r, **guide.get(r["name"], {}), "facts": [describe_fact(f) for f in facts.get((r["file"], r["name"]), [])]})
 
     if domain and q_terms and not matches:  # perhaps it stands under another subject
         return query_kb(None, query, tier, permissive_only, limit, kb_dir)
@@ -251,7 +263,7 @@ def query_kb(
     }
 
 
-def format_markdown(res: dict[str, Any]) -> str:
+def format_markdown(res: dict[str, Any], why: bool = False) -> str:
     lines = [f"### Local KB Results ({res['returned']} of {res['total_matches']} matches — 0 web-search tokens)"]
     if res["stale"]:
         lines.append(f"> **OLD: last checked {res['facts_fetched'] or 'never'}. Run `scripts/refresh_kb.py`, or check the official page before you decide.**")
@@ -265,6 +277,12 @@ def format_markdown(res: dict[str, Any]) -> str:
         lines.append(
             f"| **{r['name']}** | {r['type']} | {r['main_use']} | {r['model']} | {r['license_and_gotcha']} |"
         )
+    guided = [r for r in res["results"] if r.get("why")]
+    if guided and (why or len(res["results"]) <= 5):  # a wide search stays short
+        lines += ["", "Where, when and why:"]
+        lines += [f"- **{r['name']}**: where: {r['where']}. When: {r['when']}. Why: {r['why']}." for r in guided]
+    elif guided:
+        lines += ["", "_Where, when and why for each: search by name, or add `--why`._"]
     known = [(r["name"], r["facts"]) for r in res["results"] if r["facts"]]
     if known:
         lines += ["", f"Checked facts (fetched {res['facts_fetched']} from official sources):"]
@@ -279,6 +297,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--tier", type=str, choices=["oss", "paid", "free"], help="Filter by Open Source / Paid / Free")
     parser.add_argument("--permissive-only", action="store_true", help="Exclude AGPL/SSPL/BSL/GPL/Proprietary/EOL entries")
     parser.add_argument("--limit", type=int, default=15, help="Max rows to print (default: 15)")
+    parser.add_argument("--why", action="store_true", help="Also show where, when and why for every row (always shown for 5 rows or fewer)")
     parser.add_argument("--json", action="store_true", help="Output JSON")
     args = parser.parse_args(argv)
 
@@ -297,7 +316,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.json:
         print(json.dumps(res, indent=2))
     else:
-        print(format_markdown(res))
+        print(format_markdown(res, args.why))
     return 0
 
 

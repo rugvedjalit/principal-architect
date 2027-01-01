@@ -89,6 +89,26 @@ class TestLookupKB(unittest.TestCase):
         self.assertEqual(lookup_kb.query_kb(domain="ui")["results"][0]["name"], "React")
         self.assertEqual([r["name"] for r in lookup_kb.query_kb(domain="databases", query="jenkins")["results"]], ["Jenkins"])
 
+    def test_every_tool_says_where_when_and_why(self) -> None:
+        reasons = []
+        for path in sorted(lookup_kb.KB_DIR.glob("*.md")):
+            guide = lookup_kb.load_guide(path.name)
+            for row in lookup_kb.parse_kb_file(path):
+                with self.subTest(tool=row["name"]):
+                    told = guide[row["name"]]
+                    self.assertTrue(told["where"] and told["when"] and len(told["why"]) > 15)
+                    if row["main_use"].startswith("None"):
+                        self.assertNotRegex(told["where"], "^(Any|All|Every|New)")
+                    reasons.append((row["name"], told["why"]))
+        texts = [why for _, why in set(reasons)]
+        self.assertEqual(len(texts), len(set(texts)), "two tools must not share the same reason")
+
+    def test_the_reason_is_shown_for_few_results_and_stays_out_of_wide_ones(self) -> None:
+        one, wide = lookup_kb.query_kb(query="qdrant"), lookup_kb.query_kb(domain="databases")
+        self.assertIn("When: pgvector is proven too slow", lookup_kb.format_markdown(one))
+        self.assertNotIn("When: ", lookup_kb.format_markdown(wide))
+        self.assertIn("When: ", lookup_kb.format_markdown(wide, why=True))
+
     def test_short_words_stand_alone_and_stopped_projects_come_last(self) -> None:
         go = lookup_kb.query_kb(domain="frameworks", query="go", limit=60)["results"]
         self.assertEqual(go[0]["name"], "Go")

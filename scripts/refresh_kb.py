@@ -128,6 +128,10 @@ def coverage() -> list[str]:
     have = {(s["kb_file"], s["row"]) for s in sources}
     missing, rows = [], set()
     for path in sorted(KB.glob("*.md")):
+        guide = lookup_kb.load_guide(path.name, KB)
+        names = {row["name"] for row in lookup_kb.parse_kb_file(path)}
+        missing += [f"{path.name}: '{n}' has no row in guide/{path.name} (where, when, why)" for n in sorted(names - set(guide))]
+        missing += [f"guide/{path.name}: '{n}' is in no table" for n in sorted(set(guide) - names)]
         for row in lookup_kb.parse_kb_file(path):
             rows.add((path.name, row["name"]))
             if (path.name, row["name"]) not in have:
@@ -167,7 +171,7 @@ def broken_rule_links() -> list[str]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Refresh licence, version and support facts.")
-    parser.add_argument("--check", action="store_true", help="offline: every table row must have a source")
+    parser.add_argument("--check", action="store_true", help="offline: every table row must have a source and a guide row")
     args = parser.parse_args(argv)
     missing = coverage()
     for line in missing:
@@ -175,7 +179,7 @@ def main(argv: list[str] | None = None) -> int:
     for line in old_rules(datetime.date.today()):
         print(f"OLD      {line}")
     if args.check:
-        print("OK: every row has a source" if not missing else f"{len(missing)} problems")
+        print("OK: every row has a source and a guide row" if not missing else f"{len(missing)} problems")
         return 1 if missing else 0
 
     sources = json.loads((KB / "sources.json").read_text(encoding="utf-8"))

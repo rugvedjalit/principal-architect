@@ -127,6 +127,26 @@ def licence_conflicts(facts: list[dict[str, Any]]) -> list[str]:
     ]
 
 
+RULE_FILES = [*sorted((KB.parent / "industries").glob("*.md")), KB.parent / "references" / "common-rules.md"]
+
+
+def old_rules(today: datetime.date) -> list[str]:
+    """Laws change: each rules table carries the date somebody last checked it."""
+    found = []
+    for path in RULE_FILES:
+        date = re.search(r"[Cc]hecked:? (\d{4}-\d\d-\d\d)", path.read_text(encoding="utf-8"))
+        if lookup_kb.is_stale(date.group(1) if date else None):
+            found.append(f"{path.name}: rules last checked {date.group(1) if date else 'never'}. Read the official pages again")
+    return found
+
+
+def broken_rule_links() -> list[str]:
+    links = sorted({(u, p.name) for p in RULE_FILES for u in re.findall(r"\]\((https?://[^)\s]+)", p.read_text(encoding="utf-8"))})
+    with concurrent.futures.ThreadPoolExecutor(max_workers=16) as pool:
+        codes = list(pool.map(lambda link: fetch(link[0])[0], links))
+    return [f"{name}: does not open ({code or 'no answer'}): {url}" for (url, name), code in zip(links, codes) if code in (0, 404, 410)]
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Refresh licence, version and support facts.")
     parser.add_argument("--check", action="store_true", help="offline: every table row must have a source")
@@ -134,6 +154,8 @@ def main(argv: list[str] | None = None) -> int:
     missing = coverage()
     for line in missing:
         print(f"MISSING  {line}")
+    for line in old_rules(datetime.date.today()):
+        print(f"OLD      {line}")
     if args.check:
         print("OK: every row has a source" if not missing else f"{len(missing)} problems")
         return 1 if missing else 0
@@ -146,6 +168,8 @@ def main(argv: list[str] | None = None) -> int:
     for f in facts:
         for problem in f.get("problems", []):
             print(f"PROBLEM  {f['product']}: {problem}")
+    for line in broken_rule_links():
+        print(f"RULE     {line}")
     for line in licence_conflicts(facts):
         print(f"LICENCE  {line}")
     print(f"Saved facts for {len(facts)} products.")

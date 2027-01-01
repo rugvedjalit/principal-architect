@@ -59,6 +59,10 @@ DOMAIN_MAP = {
     "sms": "sms-whatsapp-push.md",
     "whatsapp": "sms-whatsapp-push.md",
     "push": "sms-whatsapp-push.md",
+    **dict.fromkeys(("files", "images", "pdf", "documents", "video", "ocr", "3d"), "files-images-documents.md"),
+    **dict.fromkeys(("maps", "gis", "location", "routes"), "maps-gis-location.md"),
+    **dict.fromkeys(("protocols", "iot", "edi", "fhir"), "industry-protocols.md"),
+    **dict.fromkeys(("readymade", "products", "erp"), "ready-made-products.md"),
 }
 
 
@@ -215,7 +219,7 @@ def format_markdown(res: dict[str, Any]) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Search local pre-researched tech KB (zero web-search tokens).")
-    parser.add_argument("--domain", type=str, help="databases, caching, comms, messaging, network, hosting, ownserver, frameworks, security, observability, ai")
+    parser.add_argument("--domain", type=str, help="databases, files, maps, caching, comms, protocols, messaging, network, hosting, ownserver, frameworks, security, observability, ai, readymade")
     parser.add_argument("--query", "-q", nargs="+", default=[], help="Space-separated keywords to match (e.g. 'vector', 'in-memory', 'postgres', 'cdn')")
     parser.add_argument("--tier", type=str, choices=["oss", "paid", "free"], help="Filter by Open Source / Paid / Free")
     parser.add_argument("--permissive-only", action="store_true", help="Exclude AGPL/SSPL/BSL/GPL/Proprietary/EOL entries")

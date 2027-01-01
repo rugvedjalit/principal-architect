@@ -11,7 +11,7 @@ description: >-
 license: Apache-2.0
 metadata:
   author: "Rugved Jalit"
-  version: "2.4.0"
+  version: "2.5.0"
   standard: "agentskills-v1"
 ---
 
@@ -120,7 +120,9 @@ data, backup, start and build sections are always needed.
    `python3 $S/lookup_kb.py --domain <domain> [-q words]`. Domains: databases,
    files (images, PDF, video, OCR), maps, caching, comms, protocols, messaging,
    network, hosting, ownserver, frameworks, security, observability, ai, readymade. Each result shows its official source, licence, latest
-   version, support end date and the date it was checked.
+   version, support end date and the date it was checked. Server frameworks of 20
+   languages: `--domain frameworks -q <language>`. Never start a new system on one
+   marked STOPPED, ENDING or QUIET; `check` refuses tools known to have no future.
 5. Name the **whole stack**, each part with its version and the date its security
    fixes end: UI framework, backend, database, and whatever else is really used
    (cache, files, login, web server, hosting, backup, tests). "React" without a

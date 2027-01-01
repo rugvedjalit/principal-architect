@@ -2,6 +2,21 @@
 
 Versions follow [Semantic Versioning](https://semver.org).
 
+## 2.5.0 (2027-01-02)
+
+### Added
+- `kb/server-frameworks.md`: 133 server frameworks by language (JavaScript, Python, PHP, Java,
+  Kotlin, Scala, Go, Rust, Ruby, C#, Swift, Dart, Elixir, C++ and others), each with its use,
+  its licence, its weak side, its official source and its newest release. Bun and Deno as runtimes.
+- Projects without a future are marked STOPPED, ENDING or QUIET, come last in every search, and
+  `check` refuses a plan that starts on one (Deno, Fresh, Oak, Aleph.js, Lumen, Laminas MVC, Tide,
+  Revel, Spark for Java, Rakkas, the free MinIO). An existing system can say `keep_because`.
+- Products without any change for 18 months are shown as quiet.
+
+### Fixed
+- Searching for a short word such as "go" or "ai" no longer finds "good" and "email".
+- Test versions (alpha, beta, rc) are no longer shown as the newest release (Node.js, Tauri, Neo4j and others).
+
 ## 2.4.0 (2027-01-02)
 
 ### Added

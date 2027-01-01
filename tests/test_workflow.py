@@ -789,6 +789,10 @@ class TestDeepDive(Project):
                 change(self.data["architecture"])
                 self.assertProblem(architecture.errors(self.data), problem)
         self.data = copy.deepcopy(good)
+        services(self.data["architecture"])
+        self.part("db")["tier"] = "async"  # a message broker may be shared
+        self.assertEqual([e for e in architecture.errors(self.data) if "same store" in e], [])
+        self.data = copy.deepcopy(good)
         for key in ("style", "places", "later"):  # a record from version 2.3 keeps its own rules
             self.data["architecture"].pop(key)
         self.data["format"] = "2.3"

@@ -112,8 +112,9 @@ def whole_errors(data: dict[str, Any]) -> list[str]:
         if len(services) < 2:
             found.append("architecture.style: microservices need at least 2 parts in tier 'app'")
         for p in tops:
+            # a message broker (tier async) is there to be shared; a store is not
             users = {root.get(text(k.get("from"))) for k in section(data, "links") if root.get(text(k.get("to"))) == text(p.get("id"))} & services
-            if text(p.get("kind")) == "data" and len(users) > 1 and not text(p.get("shared")):
+            if text(p.get("tier")) == "data" and len(users) > 1 and not text(p.get("shared")):
                 found.append(f"architecture part '{text(p.get('id'))}': {len(users)} services use the same store. Give each its own, or say in 'shared' why not")
     return found
 

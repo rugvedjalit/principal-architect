@@ -51,6 +51,8 @@ DOMAIN_MAP = {
     **dict.fromkeys(("frameworks", "backend", "api"), ("languages-frameworks.md", "server-frameworks.md")),
     "languages": "languages-frameworks.md",
     "frontend": "languages-frameworks.md",
+    "ui": "languages-frameworks.md",
+    "cms": "languages-frameworks.md",
     "mobile": "languages-frameworks.md",
     "admin": "languages-frameworks.md",
     "ownserver": "own-server-virtualization.md",
@@ -88,13 +90,13 @@ for _file, _domains in MORE.items():
 # A file can hold several subjects: rows of the asked subject come first.
 SUBJECT = {
     "auth": "Auth|Login", "payments": "Payment", "observability": "Observability|Watch", "monitoring": "Observability|Watch",
-    "flags": "Learn How", "webanalytics": "Learn How", "analytics": "Reports", "bi": "Reports", "cms": "Content", "automation": "Without Much Code",
+    "flags": "Learn How", "webanalytics": "Learn How", "analytics": "Reports", "bi": "Reports", "cms": "Content Systems|Admin", "automation": "Without Much Code",
     "ai": "AI|Machine", "llm": "AI", "aiapps": "AI", "agents": "AI", "ml": "Machine", "dataengineering": "Move and|Very Much Data",
     "email": "Email", "realtime": "Real-Time|Live", "queue": "Queue|Jobs|Brokers", "queues": "Queue|Jobs|Brokers", "streaming": "Streaming|Brokers", "workflows": "Workflow|Processes",
     "kubernetes": "Kubernetes", "cloud": "Cloud", "cicd": "CI/CD|Build Servers", "iac": "Infrastructure|Describe", "baas": "Ready Backends", "git": "Code Hosts",
     "components": "Components", "charts": "Charts", "css": "Styling", "bundler": "Build Tools", "loadtest": "Load Tests", "scanners": "Security Problems",
     "storage": "Storage", "mobile": "Mobile|Phone", "desktop": "Desktop", "games": "Games", "devices": "Small Devices", "blockchain": "Blockchain",
-    "vpn": "Private Net", "dns": "Names", "gateway": "Gateway", "frontend": "Web Screens|Screen Libraries", "admin": "Admin", "migrations": "Database Changes",
+    "vpn": "Private Net", "dns": "Names", "gateway": "Gateway", "frontend": "Web Screens|Screen Libraries", "ui": "Web Screens|Screen Libraries|Ready Screen", "admin": "Admin", "migrations": "Database Changes",
 }
 
 

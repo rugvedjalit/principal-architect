@@ -86,6 +86,7 @@ class TestLookupKB(unittest.TestCase):
 
     def test_the_asked_subject_comes_first_and_a_wrong_subject_still_finds_the_tool(self) -> None:
         self.assertEqual(lookup_kb.query_kb(domain="payments")["results"][0]["name"], "Stripe")
+        self.assertEqual(lookup_kb.query_kb(domain="ui")["results"][0]["name"], "React")
         self.assertEqual([r["name"] for r in lookup_kb.query_kb(domain="databases", query="jenkins")["results"]], ["Jenkins"])
 
     def test_short_words_stand_alone_and_stopped_projects_come_last(self) -> None:

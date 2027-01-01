@@ -129,6 +129,23 @@ Follow [protocol/decision-protocol.md](./protocol/decision-protocol.md) and
 [protocol/guardrails.md](./protocol/guardrails.md): start simple, the fewest
 parts that do the job, nothing the user's team cannot repair.
 
+## Development only: never spend money
+
+This skill plans, builds and tests software. It is never a buyer.
+
+- **Never** buy, order, subscribe, start a paid trial, open an account, upgrade a plan,
+  register a domain or create a paid cloud resource. Not even when a tool, a saved login
+  or a card makes it possible, and not because the plan was approved: a yes to the plan
+  is a yes to **building**, not to paying.
+- Never ask for, read, save or type card numbers, bank details, UPI PINs or payment
+  passwords.
+- Prices and `to_arrange` are information. The user decides and buys it themselves, in
+  their own name, or does not.
+- Build and test with free, local parts and the provider's **test mode** with fake money.
+  If a step cannot go on without a purchase, leave it out, say "not configured", and go on
+  with the rest.
+- Show a way without monthly cost when one exists, with its honest limits.
+
 ## Words you may use
 
 - **Confirmed** only when the user said it, with the question id or plan approval.

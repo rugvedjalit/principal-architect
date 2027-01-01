@@ -45,6 +45,8 @@ It does not promise that a system is perfect. It shows what was asked, what was 
 | [Company website](./industries/company-website.md) | Sites, portfolios, blogs | Cookies, accessibility, company details |
 | [Any other field](./industries/other.md) | A seven-step method | How to find the right rules |
 
+**It never spends your money.** The skill is for development only: it does not buy, subscribe, open accounts or ask for payment details. Prices are information, and you decide what to buy. There are no paid parts, adverts or referral links in it. The only script that uses the internet is `refresh_kb.py`, which reads public pages for maintainers and sends nothing about you or your project.
+
 This is guidance, not legal advice. Every rule shows its source and whether it was read on the official page.
 
 ---

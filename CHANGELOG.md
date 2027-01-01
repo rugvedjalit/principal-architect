@@ -20,6 +20,8 @@ Versions follow [Semantic Versioning](https://semver.org).
   be true are refused, so a plan is not bent to fit the budget.
 
 ### Changed
+- Development only: the agent may never buy, subscribe, open accounts or handle payment
+  details. A yes to the plan is a yes to building, not to paying.
 - Data is mapped **before** the plan is approved, because it can change server and cost.
 - The plan compares "use a ready-made product" with "build".
 - `refresh_kb.py` also opens the links of the rules and warns when they are old.

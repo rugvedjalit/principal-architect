@@ -298,6 +298,23 @@ class TestIndustries(unittest.TestCase):
                 self.assertTrue((path.parent / target).exists(), f"{path.name}: {target}")
 
 
+class TestDevelopmentOnly(unittest.TestCase):
+    def test_skill_says_it_never_spends_money(self) -> None:
+        self.assertIn("never spend money", (ROOT / "SKILL.md").read_text(encoding="utf-8"))
+
+    def test_only_the_refresh_script_uses_the_internet_and_only_reads(self) -> None:
+        for path in (ROOT / "scripts").glob("*.py"):
+            body = path.read_text(encoding="utf-8")
+            if path.name != "refresh_kb.py":
+                self.assertNotRegex(body, r"urllib|http\.client|import socket|import requests|smtplib", path.name)
+            else:
+                self.assertNotRegex(body, r"\bdata=|\"POST\"|\"PUT\"", path.name)
+
+    def test_no_referral_links(self) -> None:
+        for path in [ROOT / "README.md", ROOT / "kb" / "sources.json", *(ROOT / "kb").glob("*.md"), *(ROOT / "industries").glob("*.md"), *(ROOT / "references").glob("*.md")]:
+            self.assertNotRegex(path.read_text(encoding="utf-8"), r"[?&](ref|aff|affiliate|utm_\w+|referral\w*)=", path.name)
+
+
 class TestPlanPack(Project):
     def test_pack_answers_what_people_ask_for(self) -> None:
         files = render_pack.outputs(self.root, self.data)

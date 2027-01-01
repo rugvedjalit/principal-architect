@@ -196,6 +196,53 @@ class TestDataMap(Project):
         self.data["project"]["industry"] = "other"
         self.assertEqual(tracker.scope_ready(self.data), [])
 
+    def test_names_are_compared_by_words(self) -> None:
+        same, other = tracker._same_part, self.assertFalse
+        for a, b in (("PostgreSQL 18", "PostgreSQL text search"), ("PostgreSQL 18 with PostGIS", "PostgreSQL (PostGIS)"), ("Supabase", "Supabase Storage"), ("Cloudflare R2", "R2 bucket"), ("MariaDB", "MariaDB database on the server")):
+            self.assertTrue(same(a, b), (a, b))
+        for a, b in (("Go", "MongoDB"), ("Django", "a"), ("Database server", "My database"), ("Node.js 24", "Redis 24"), ("", "")):
+            other(same(a, b), (a, b))
+
+    def test_usual_places_for_files_are_accepted(self) -> None:
+        photo = {"what": "Covers", "kind": "image", "size": "2 GB", "keep": "always", "backup": "nightly"}
+        self.data["data_map"].append(photo)
+        self.data["technologies"][1]["name"] = "Supabase"
+        self.data["data_map"][0].update(home="Supabase", copies=[])
+        for home in ("Supabase Storage", "Server folder /srv/files", "सर्वर फ़ोल्डर /srv/files", "Git repository", "C:\\files"):
+            photo["home"] = home
+            self.assertEqual(self.problems(), [], home)
+        photo["home"] = "Supabase"
+        self.assertProblem(self.problems(), "files belong in file storage")
+
+    def test_files_beside_any_kind_of_database_data_are_questioned(self) -> None:
+        self.data["data_map"][0]["kind"] = "map"
+        self.data["data_map"][1]["home"] = "PostgreSQL"
+        self.assertProblem(self.problems(), "files belong in file storage")
+
+    def test_plain_texts_do_not_vanish(self) -> None:
+        for key in ("rules", "to_arrange", "data_map"):
+            good, self.data[key] = self.data[key], ["Buy a domain"]
+            self.assertProblem(self.problems(), f"{key}: every entry must be an object")
+            self.data[key] = good
+        for copies in ("Meilisearch", ["Meilisearch"]):
+            self.data["data_map"][0]["copies"] = copies
+            self.assertProblem(self.problems(), "copies: every entry must be an object")
+
+    def test_dropping_backup_or_rules_after_approval_closes_the_plan(self) -> None:
+        self.approve("scope", "plan")
+        approved = copy.deepcopy(self.data)
+        for change in (lambda d: d["data_map"][0].update(backup="none"), lambda d: d.update(rules=[]), lambda d: d["data_map"][0].update(copies=[])):
+            self.data = copy.deepcopy(approved)
+            change(self.data)
+            self.assertProblem(tracker.check_gate(self.root, self.data, "plan"), "changed after the user approved")
+
+    def test_industry_may_be_written_in_several_ways(self) -> None:
+        for value in ("industries/education.md", "Education, finance", ["real estate", "government-ngo"]):
+            self.data["project"]["industry"] = value
+            self.assertEqual(tracker.scope_ready(tracker.tidy(self.data)), [], value)
+        self.data["project"]["industry"] = ["education", "finance", "other"]
+        self.assertProblem(tracker.scope_ready(tracker.tidy(self.data)), "one or two")
+
     def test_projects_from_version_2_0_still_work(self) -> None:
         for key in ("format", "data_map", "rules"):
             del self.data[key]

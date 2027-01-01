@@ -9,11 +9,11 @@ Guidance only, not legal advice. Put the ones that apply in `rules` in `project.
 |---|---|---|---|
 | ✔ Personal data (DPDP Act 2023, Rules 2025): notice and consent | Plain notice of what and why, separate from other text; "withdraw" as easy as "agree"; show a privacy contact; correct and delete on request | Main duties **13 May 2027**: design for it now | [Rules](https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf) |
 | ✔ DPDP: children below 18 | Checked consent of a parent; no tracking or targeted adverts. Narrow exceptions for schools and health care | 13 May 2027 | same |
-| ✔ DPDP: security | Encryption or masking, access rights, access log, backup; keep logs 1 year; duty written into supplier contracts | 13 May 2027 | same |
+| ✔ DPDP: security | Encryption or masking, access rights, access log, backup; keep the data and logs of processing at least 1 year, then delete unless another law needs them ("delete my account" must not remove these early); duty written into supplier contracts | 13 May 2027 | same |
 | ✔ DPDP: data leak | Tell every affected person and the Board without delay; full report in 72 hours. Needs a list of who is affected and a ready message | 13 May 2027 | same |
 | ✔ CERT-In directions 2022 | Report listed incidents in **6 hours**; logs for 180 days (keep a copy in India); correct clock (NTP); a named contact | now | [Directions](https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf) |
 | ○ Company account books in software | History of every change that cannot be switched off; backup of the books on a server in India | now | [ICAI journal](https://cajournal.icai.org/article-details/audit-trail-requirements-responsibilities) |
-| ✔ Aadhaar | Ask only when the law allows it, always accept another paper, never show the number. Cover the first 8 digits and keep no copies (○) | now | [UIDAI](https://uidai.gov.in/en/ovse) |
+| ○ Aadhaar | Checking it offline needs registration with UIDAI for some methods. Good practice: accept another paper, never show the number, cover the first 8 digits, keep no copies | now | [UIDAI](https://uidai.gov.in/en/ovse) |
 | ○ Photos, sound or video made by AI, and sites where users upload | Ask the uploader, show a label, keep the mark in the file; remove on an official order within 3 hours | 20 Feb 2026 | [summary](https://www.scconline.com/blog/post/2026/02/12/it-rules-2026-ai-and-intermediary-compliance/) |
 | ○ Signing online | Aadhaar eSign or a signature certificate. Not for wills and powers of attorney | now | [law firm](https://www.amsshardul.com/insight/modernizing-e-signature-laws-in-india/) |
 

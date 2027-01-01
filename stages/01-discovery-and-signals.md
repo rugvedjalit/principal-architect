@@ -59,7 +59,7 @@ must end up answered, because each changes what is built:
 | `hosting` | **Do they already have a server, always-on computer or cloud account?** Its size? Is the internet there reliable? |
 | `budget` | Money once and per month; zero is fine |
 | `operations` | Who installs, runs and repairs it, and what they are comfortable with |
-| `data` | What private data, which country, how long it is kept |
+| `data` | What private details about people, which country, how long they are kept (not file formats) |
 
 Take the one or two most important questions from the industry file into the seven.
 Ask about money handling, integrations, languages or devices only if they matter here.

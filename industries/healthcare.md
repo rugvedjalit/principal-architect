@@ -14,7 +14,7 @@
 | Action | Protection |
 |---|---|
 | Two patients mixed up | Show name, age and a second detail on every screen; warn about similar names; merging needs a senior and can be undone |
-| Same time given twice | Unique rule in the database on doctor and time |
+| Same time given twice | Unique rule in the database on doctor and time, for active bookings only, so a cancelled time is free again |
 | A medical note changed silently | Notes are never edited; a correction is added with name and time |
 | Allergy not seen | Allergy shown on top of visit and prescription |
 | Internet or power fails | Paper form with the same fields, typed in later |

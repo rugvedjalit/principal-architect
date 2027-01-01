@@ -37,7 +37,7 @@ Petpooja or similar (restaurant billing), TastyIgniter or URY (open source), Qlo
 | ✔ India: GST on rooms up to ₹7,500 a night | 5% since 22 Sep 2025. Rate by price of the night, in a table with "valid from" | [PIB](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2163555) |
 | ○ India: GST on restaurants | Usually 5%; 18% in hotels with expensive rooms. One tax setting for each place | [note](https://www.taxmann.com/post/blog/cbic-issued-faqs-to-explain-criteria-procedures-and-gst-implications-for-restaurant-services-supplied-at-specified-premises/) |
 | ✔ India: foreign and OCI guests, also homestays (Rules 2025) | Electronic guest register, kept at least 1 year. **Form III** (before Form C) to the government portal within 24 hours of arrival and again of departure | [Rules, court copy](https://www.thc.nic.in/Central%20Governmental%20Rules/Immigration%20and%20Foreigners%20Rules,%202025..pdf) |
-| ✔ India: Aadhaar at check-in | Accept other papers too; to check Aadhaar by QR the hotel registers with UIDAI. Keep no copies and no full number (a ban on copies is announced, not confirmed ○) | [UIDAI](https://uidai.gov.in/en/ovse) |
+| ○ India: Aadhaar at check-in | Checking Aadhaar by QR may need registration with UIDAI. Good practice: accept other papers, keep no copies and no full number (a ban on copies is announced, not confirmed) | [UIDAI](https://uidai.gov.in/en/ovse) |
 | ✔ EU: short-term rental | Registration number in the listing, where the country asks for it (since 20 May 2026) | [Regulation](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R1028) |
 
 ## Common mistakes

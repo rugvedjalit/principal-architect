@@ -38,7 +38,7 @@ Astro or Hugo (rarely changes, almost free hosting), WordPress or Ghost (client 
 
 | Rule | What the software must do | Source |
 |---|---|---|
-| ✔ India: company with a website (Incorporation Rules, rule 26) | Home page shows name, registered office, CIN, phone, e-mail and a contact for complaints | [Rule, copy](https://ca2013.com/rule/2-26-incorporation-rules/) |
+| ○ India: company with a website (Incorporation Rules, rule 26) | Home page shows name, registered office, CIN, phone, e-mail and a contact for complaints | [Rule, copy](https://ca2013.com/rule/2-26-incorporation-rules/) |
 | ✔ EU: cookies | Nothing except necessary cookies before the visitor agrees. No trackers means no banner | [ePrivacy](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02002L0058-20091219) |
 | ✔ Accessibility, everywhere | Aim at WCAG 2.2 AA: keyboard, contrast, `alt`, labels, zoom | [W3C](https://www.w3.org/WAI/standards-guidelines/wcag/) |
 | ○ India: accessibility (RPwD Act, IS 17802) | Also for private firms; stricter rules are in draft | [summary](https://trilegal.com/digital-accessibility-india/) |

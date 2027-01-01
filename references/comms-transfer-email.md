@@ -44,7 +44,7 @@
    one product, never to the outside world. Every message has an `id`; the receiver saves
    the id in the same transaction as the result and skips it the second time.
 2. **Order is not free.** Most queues mix the order when there are several workers or
-   retries. First try to not need it: send the full new state with a `version`, and ignore
+   retries. First try to not need it: send the full new state with a `version` number, and ignore
    older ones. If order matters (steps of one order, one machine), use one key for each
    order: Kafka partition key, SQS FIFO group, or a lock for each order in a database queue.
    Never one line for everything: one bad message then stops everybody.

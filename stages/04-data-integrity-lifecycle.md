@@ -13,7 +13,7 @@ and [../references/hosting-oss-scorecard.md](../references/hosting-oss-scorecard
 >
 > **Small project (Tier 1):** write only "Data" and "Actions that must never go wrong" in `03-DESIGN.md`
 > ([design](../templates/small-design.md), [security and operations](../templates/small-security-and-operations.md)).
-> Needed: steps 4.3 to 4.5. Skip: multi-tenancy (unless several organisations share the system), ERD.
+> Needed: steps 4.1 and 4.3 to 4.5. Skip: multi-tenancy (unless several organisations share the system), ERD.
 > The "Exit Deliverable" files below are for Tier 2 and 3.
 
 ---

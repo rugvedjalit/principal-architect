@@ -36,7 +36,7 @@ Moodle or Frappe LMS (teaching), OpenEduCat, Gibbon or Frappe Education (office)
 | ✔ India: APAAR id | Optional field with the consent, or "refused"; never block an admission because of it | [APAAR](https://apaar.education.gov.in/about) |
 | ○ India: UDISE+ | Fields and export that match the government form | [UDISE+](https://udiseplus.gov.in) |
 | ✔ India: coaching centres (model guidelines 2024 and state laws) | Show tutors, courses, fees and refund policy. Many states have their own law: ask which. Age limit 16 and refund in 10 days come from news reports (○) | [PIB](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2298513&reg=48&lang=2) |
-| ✔ India: adverts of coaching centres | No false ranks or results; keep the student's written yes for name and photo | same PIB page |
+| ✔ India: adverts of coaching centres | No false ranks or results. Keep the student's written yes for name and photo (○) | same PIB page |
 | ✔ US: FERPA | Parent sees the record within 45 days; written consent before sharing; list of who received it; rights move to the student at 18 | [eCFR](https://www.ecfr.gov/current/title-34/subtitle-A/part-99) |
 
 ## Common mistakes

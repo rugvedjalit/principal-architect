@@ -90,7 +90,7 @@ attached to each object (owner, type, date measured).
 | Show a few hundred pins | Leaflet or MapLibre with GeoJSON |
 | Show 1,000 to 100,000+ objects | Vector tiles from PostGIS (Martin), or one PMTiles file; group pins that are close |
 | Show satellite or drone pictures | Cloud Optimized GeoTIFF in file storage and a tile server |
-| "Near me" | PostGIS index and `ST_DWithin`; do not calculate in the app |
+| "Near me" | `ST_DWithin` on a `geography` column with its own GiST index, so the distance is in **metres**. On plain 4326 `geometry` the same number means degrees and finds everything |
 | "Is it inside the zone?" | `ST_Covers` with the zone polygon |
 | Area and length | Calculate on `geography`, or in the local metre system (UTM) |
 | Draw and edit plots | OpenLayers or MapLibre with snapping; keep every old version with who and when |
@@ -145,7 +145,8 @@ Write this for every copy in `data_map`: `updated_by`, `max_age`, `rebuild`.
 1. **Write to the home first, in one transaction**, together with a row in an `outbox`
    table. A worker reads the outbox and updates the copies. Never write to two
    databases one after the other from the same request: one will fail some day.
-2. **Every message carries the version** (or `updated_at`) of the record. A copy
+2. **Every message carries a version number** of the record, raised by 1 in the same
+   transaction. Not the clock: two changes in one second, or two servers, get it wrong. A copy
    ignores anything older than what it has. Applying the same message twice changes nothing.
 3. **Say how old a copy may be**, in seconds or minutes, and measure it. Alarm when the
    oldest unsent outbox row is older than that.
@@ -156,12 +157,17 @@ Write this for every copy in `data_map`: `updated_by`, `max_age`, `rebuild`.
 6. **Compare at night:** count and a few samples in home and copy. Repair the differences.
 7. **Delete everywhere.** Deleting a person also removes files, sizes, search entries,
    vectors and cache, and it is written down how long backups still hold them.
+   **Except what a law makes you keep** (invoices, payments, medical records, logs):
+   lock it away from daily use and delete it when its time is over.
 
 **Files and database together.** Save the file first, then the row with status `ready`.
-A nightly job removes files without a row after 24 hours and reports rows without a file.
+Deleting is done in two steps: mark the row `deleted_at`, and remove row and file together
+only after the oldest backup you keep is newer than that (for example 35 days). A nightly
+job removes **uploads that never got a row** after 24 hours, never while a backup runs,
+and reports rows without a file.
 
-**Backup together.** Back up file storage **and** the database. Files never change after
-saving, and deleted files are really removed only after some days. So: database first, files
-second, and a restored database finds every file.
+**Backup together.** Back up file storage **and** the database: database first, files
+second. Files never change after saving and are removed late (see above), so a restored
+database finds every file.
 Test the restore with both. Copies need no backup if the rebuild takes less time than
 the allowed downtime.

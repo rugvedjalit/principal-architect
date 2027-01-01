@@ -39,7 +39,7 @@ REQUIRED_TOPICS = {
     "hosting": "where it will run, and whether a server or cloud account already exists",
     "budget": "how much can be spent to start and per month",
     "operations": "who will install it, look after it and fix it",
-    "data": "what private or sensitive data it holds and how long to keep it",
+    "data": "what private details about people it holds, which country, and how long to keep them",
 }
 
 # Kinds of data. Files are kept in file storage, and the database keeps only the
@@ -108,7 +108,8 @@ def tidy(data: dict[str, Any]) -> dict[str, Any]:
                 if field in entry:
                     entry[field] = words(entry[field])
     if "industry" in data["project"]:
-        data["project"]["industry"] = [w.lower().removesuffix(".md") for w in words(data["project"]["industry"])]
+        names = re.split(r"[,;]|\band\b", " , ".join(words(data["project"]["industry"])).lower())
+        data["project"]["industry"] = [re.sub(r"[\s_]+", "-", n.strip().split("/")[-1].removesuffix(".md")) for n in names if n.strip()]
     for q in items(data, "questions"):
         if "asked_times" in q:
             q["asked_times"] = number(q["asked_times"])
@@ -167,7 +168,9 @@ def fingerprint(data: dict[str, Any], gate: str) -> str:
             "to_arrange": sorted(text(a.get("what")) for a in items(data, "to_arrange")),
         }
         if items(data, "data_map"):
-            payload["data_map"] = sorted([text(d.get("what")), text(d.get("home"))] for d in items(data, "data_map"))
+            payload["data_map"] = sorted([*(text(d.get(k)) for k in ("what", "home", "keep", "backup")), sorted([text(c.get("where")), text(c.get("max_age"))] for c in items(d, "copies"))] for d in items(data, "data_map"))
+        if items(data, "rules"):
+            payload["rules"] = sorted([text(r.get("rule")), text(r.get("we_do"))] for r in items(data, "rules"))
     raw = json.dumps(payload, sort_keys=True, ensure_ascii=False)
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:16]
 
@@ -189,8 +192,18 @@ def _duplicate_ids(data: dict[str, Any]) -> list[str]:
     return errors
 
 
+def not_objects(data: dict[str, Any], *keys: str) -> list[str]:
+    """Plain texts in these lists would silently disappear from the plan."""
+    errors = []
+    for key in keys:
+        value = data.get(key)
+        if value and (not isinstance(value, list) or len(items(data, key)) != len(value)):
+            errors.append(f"{key}: every entry must be an object {{...}}, not a plain text (see: fields {key})")
+    return errors
+
+
 def scope_ready(data: dict[str, Any]) -> list[str]:
-    errors = _duplicate_ids(data)
+    errors = not_objects(data, "users", "questions", "requirements") + _duplicate_ids(data)
     project = data.get("project") or {}
     for field in ("name", "one_line"):
         if not text(project.get(field)):
@@ -199,7 +212,7 @@ def scope_ready(data: dict[str, Any]) -> list[str]:
         errors.append("project.mode must be 'plan-only' or 'plan-and-build' (ask the user which one they want)")
     if new_enough(data):
         known, chosen = industries(), words(project.get("industry"))
-        if not chosen or set(chosen) - set(known):
+        if not chosen or len(chosen) > 2 or set(chosen) - set(known):
             errors.append(f"project.industry: choose one or two of {', '.join(known)}, and read that file in industries/")
     if not any(text(u.get("name")) and text(u.get("does")) for u in items(data, "users")):
         errors.append("users: list who uses it and what each one does")
@@ -250,20 +263,30 @@ def scope_ready(data: dict[str, Any]) -> list[str]:
     return errors
 
 
+COMMON_WORDS = set("a an the and or on in of for to with your our own my server servers disk folder folders database databases db storage store object file files cloud managed hosted text search index cache app application system service local main primary".split())
+FILE_PLACE = re.compile(r"storage|bucket|folder|disk|blob|files|spaces|repository|\bs3\b|\br2\b|(^|\s)/\w|[a-z]:\\", re.IGNORECASE)
+OWN_FOLDER = re.compile(r"folder|repository|(^|\s)/\w|[a-z]:\\", re.IGNORECASE)
+
+
+def _name_words(name: str) -> set[str]:
+    found = {w.strip(".'\"`") for w in re.split(r"[\s/(),+:;|&]+", name.lower())}
+    return {w for w in found if w and not re.fullmatch(r"v?[\d.x]+", w)}
+
+
 def _same_part(a: str, b: str) -> bool:
-    """'PostgreSQL 18' and 'PostgreSQL' are the same part."""
-    a, b = a.lower(), b.lower()
-    return bool(a and b) and (a in b or b in a)
+    """'PostgreSQL 18' and 'PostgreSQL text search' are the same part; 'Go' and 'MongoDB' are not."""
+    first, second = _name_words(a), _name_words(b)
+    return bool((first & second) - COMMON_WORDS) or bool(first and first == second)
 
 
 def data_map_errors(data: dict[str, Any]) -> list[str]:
     """Every kind of data has one home, every copy can be rebuilt."""
     entries = items(data, "data_map")
     if not entries:
-        return ["data_map: list each kind of data, where it is kept and how it is backed up (see: fields data_map)"]
-    errors = []
+        return not_objects(data, "data_map") + ["data_map: list each kind of data, where it is kept and how it is backed up (see: fields data_map)"]
+    errors = not_objects(data, "data_map")
     parts = [text(t.get("name")) for t in tech_in_use(data)]
-    databases = [text(d.get("home")) for d in entries if d.get("kind") in ("records", "money")]
+    databases = [text(d.get("home")) for d in entries if d.get("kind") not in FILE_KINDS]
     seen: set[str] = set()
     for d in entries:
         what, home, kind = text(d.get("what")) or "?", text(d.get("home")), d.get("kind")
@@ -275,10 +298,11 @@ def data_map_errors(data: dict[str, Any]) -> list[str]:
                 errors.append(f"data '{what}': '{field}' is empty")
         if kind not in DATA_KINDS:
             errors.append(f"data '{what}': kind must be one of {', '.join(DATA_KINDS)}")
-        if home and "disk folder" not in home.lower() and not any(_same_part(home, name) for name in parts):
+        if home and not OWN_FOLDER.search(home) and not any(_same_part(home, name) for name in parts):
             errors.append(f"data '{what}': its home '{home}' is not in the technology list (for files on your own server write 'server disk folder ...')")
-        if kind in FILE_KINDS and any(_same_part(home, db) for db in databases) and not text(d.get("why_here")):
+        if kind in FILE_KINDS and not FILE_PLACE.search(home) and any(_same_part(home, db) for db in databases) and not text(d.get("why_here")):
             errors.append(f"data '{what}': files belong in file storage, not inside the database. Change 'home', or explain in 'why_here' (for example: 50 small logos)")
+        errors += [f"data '{what}': {e}" for e in not_objects(d, "copies")]
         for copy in items(d, "copies"):
             where = text(copy.get("where"))
             if not any(_same_part(where, name) for name in parts):
@@ -292,14 +316,14 @@ def data_map_errors(data: dict[str, Any]) -> list[str]:
 def rule_errors(data: dict[str, Any]) -> list[str]:
     if not isinstance(data.get("rules"), list):
         return ["rules: list the laws and official rules that touch this project and what we do about each (write [] only if there are none)"]
-    return [
+    return not_objects(data, "rules") + [
         f"rule '{text(r.get('rule')) or '?'}': '{field}' is empty"
         for r in items(data, "rules") for field in ("rule", "why", "we_do", "source") if not text(r.get(field))
     ]
 
 
 def plan_ready(data: dict[str, Any]) -> list[str]:
-    errors = scope_ready(data)
+    errors = scope_ready(data) + not_objects(data, "technologies", "decisions", "to_arrange", "flows", "pages")
     page_ids = {text(p.get("id")) for p in items(data, "pages")}
     has_ui = (data.get("project") or {}).get("has_ui", True)
 
@@ -359,7 +383,7 @@ def plan_ready(data: dict[str, Any]) -> list[str]:
             errors.append(f"flows: missing a '{kind}' flowchart ({meaning})")
     parts = [{n.get("kind") for n in items(f, "nodes")} for f in items(data, "flows") if f.get("kind") == "system"]
     if parts and not any({"system", "data"} <= found for found in parts):
-        errors.append("flows: no 'system' flowchart shows the software parts: devices, application (kind 'system'), database (kind 'data'), backup, and how they connect")
+        errors.append("flows: no 'system' flowchart shows the software parts: devices, application (kind 'system'), stored data or files (kind 'data'), backup, and how they connect")
 
     if has_ui:
         if not page_ids:
@@ -470,7 +494,7 @@ def check_gate(root: Path, data: dict[str, Any], gate: str, ready_only: bool = F
 
 FIELDS = {
     "project": "mode: plan-only | plan-and-build. tier: 1, 2 or 3. has_ui: true | false. industry: one or two file names from industries/, without .md",
-    "data_map": f"one line for each kind of data. home: the ONE place that is right when two places differ. kind: {', '.join(DATA_KINDS)}. copies: search index, cache, report database; each with updated_by, max_age, rebuild",
+    "data_map": f"one line for each kind of data. home: the ONE place that is right when two places differ; it must name a part from 'technologies', or be 'server disk folder /path' or 'Git repository'. Files never in the database, or say 'why_here'. kind: {', '.join(DATA_KINDS)}. copies: search index, cache, report database; 'where' also names a part from 'technologies'; each with updated_by, max_age, rebuild",
     "rules": "laws and official rules, from the industry file. source: official link or 'ask a lawyer'. [] only when there are none",
     "look": "accent: one colour like #2E6F57. feel: a few words",
     "users": "every type of person who uses it",

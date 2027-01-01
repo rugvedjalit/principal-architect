@@ -31,13 +31,13 @@ greytHR, Zoho Payroll, RazorpayX Payroll (India: rates kept up to date for you),
 | Rule | What the software must do | Source |
 |---|---|---|
 | ✔ India: four Labour Codes replaced 29 laws (21 Nov 2025; central rules 8 May 2026) | Do not use the old Wages, PF, ESI or Gratuity Act as the source. State rules differ and are still arriving: forms, hours and limits are settings for each state | [PIB](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2357709&reg=48&lang=2) |
-| ✔ India: meaning of "wages" | If allowances are more than 50% of the total, the extra is added back to wages before PF, ESI and gratuity | [Labour Ministry FAQ](https://www.labour.gov.in/static/uploads/2026/11/da640b1558a315e81e22ce5ac12f463f.pdf) |
+| ✔ India: meaning of "wages" | If the **excluded** parts (such as house rent allowance, overtime, bonus; not basic pay and dearness allowance) are more than 50% of the total, the extra is added back to wages before PF, ESI and gratuity | [Labour Ministry FAQ](https://www.labour.gov.in/static/uploads/2026/11/da640b1558a315e81e22ce5ac12f463f.pdf) |
 | ✔ India: payslip and registers (central form) | Payslip by pay day with all parts and deductions; registers may be electronic, kept 5 years | [Form V](https://www.labour.gov.in/static/uploads/2026/05/6eb0c35ba63b776487a025e5123b6b12.pdf) |
 | ✔ India: pay dates | Monthly pay by the 7th; full settlement within 2 working days after leaving; overtime at double rate; letter for every worker | same FAQ |
 | ✔ India: EPF and ESI limits | EPF limit ₹25,000 since 17 Sep 2026 (before ₹15,000); ESI ₹21,000. Save with "valid from" | [EPF](https://www.labour.gov.in/static/uploads/2026/09/2b0f1dbbd3769fc388416186ec145328.pdf), [ESI](https://www.labour.gov.in/static/uploads/2026/12/c04cb2d8b2c5c0cf867ffa37f23f7f43.pdf) |
 | ✔ India: income tax on salary (Income-tax Act 2025 from 1 Apr 2026) | New form numbers: 16 is now 130, 24Q is 138, 12BB is 124. Keep the old ones for 2025-26 | [Income-tax site](https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-06/Navigator%201.pdf) |
 | ○ India: professional tax | Table for each state; at most ₹2,500 a year | state tax office |
-| ✔ India: fingerprint and face | Consent is not needed for work purposes, but security and leak duties apply. Offer another way | [DPDP Rules](https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf) |
+| ✔ India: fingerprint and face | Consent is not needed for work purposes (DPDP Act, section 7), but security and leak duties apply. Good practice, not law: offer another way | DPDP Act on meity.gov.in |
 | ○ EU: pay transparency; AI in hiring is high-risk | Pay range in job adverts, no question about old salary; a person decides, not the AI | [Directive](https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX%3A32023L0970) |
 
 ## Common mistakes

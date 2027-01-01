@@ -39,7 +39,7 @@
 |---|---|---|---|---|
 | **SFTP** | Secure file exchange | Banks, insurers, big retailers: one file every night | Open Standard (Free) | Use keys, not passwords. Write to a temporary name, then rename; keep a list of files already read |
 | **SFTPGo** | SFTP and web file server | Give each partner a folder, files land in object storage | Open Source + Paid | **⚠️ AGPLv3** |
-| **EDI (EDIFACT, X12) / AS2** | Orders and invoices between big companies | Large retailers and car makers demand it | Open Standard (Free) | Costly to map by hand: for one partner, ask for CSV or an API first. ⚠️ OpenAS2 is GPLv3 |
+| **EDI (EDIFACT, X12) / AS2** | Orders and invoices between big companies | Large retailers and car makers demand it | Open Standard (X12 paid) | EDIFACT and AS2 are free; the X12 documents need a paid licence. Costly to map by hand: for one partner, ask for CSV or an API first. ⚠️ OpenAS2 is GPLv3 |
 | **Peppol / UBL** | Electronic invoices | Invoices to governments and companies in the EU, UK, Singapore, Australia and more | Open Standard (Free) | Needs an approved access point. India uses its own GST e-invoice format |
 
 ## 6. Describe Messages

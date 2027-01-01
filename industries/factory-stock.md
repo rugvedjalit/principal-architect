@@ -35,10 +35,10 @@ ERPNext or Odoo (complete), Zoho Inventory (small), InvenTree (parts), ThingsBoa
 | ○ India: e-way bill number | **14 digits from 1 Jan 2027** (before 12): save as text | [note](https://www.taxscan.in/gst/new-e-way-bill-numbering-format-from-2027-all-you-need-to-know) |
 | ○ India: GST e-invoice above ₹5 crore turnover | Number and QR from the portal; from 1 Jan 2027 also own invoices for reverse charge and imported services | [note](https://taxguru.in/goods-and-service-tax/invoice-reverse-charge-invoices-import-services-1-january-2027.html) |
 | ✔ India: medicines | QR or barcode with batch and expiry for the 300 listed brands; vaccines, narcotics and cancer medicines from 1 Jul 2027 | [PIB](https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/dec/doc_10759_20261215_10162901.pdf) |
-| ✔ India: packed food | Batch, made-on and use-by for each batch; oldest expiry goes out first | [FSSAI](https://www.fssai.gov.in/docs/food-law/regulations/Comp_Labelling_Display_Version_IX_04_12_2026.pdf) |
+| ✔ India: packed food | Batch, made-on and use-by for each batch. Good practice: the earliest expiry goes out first | [FSSAI](https://www.fssai.gov.in/docs/food-law/regulations/Comp_Labelling_Display_Version_IX_04_12_2026.pdf) |
 | ○ India: products that need the BIS mark | Licence number for each product, warn when it ends | [BIS](https://www.bis.gov.in/scheme-i-mark-scheme/) |
 | ○ India: trackers in buses and some trucks (AIS-140) | Approved device that reports to the government; your app is extra | state transport office |
-| ✔ EU: batteries (passport and QR from 18 Feb 2027); wood, coffee, cocoa, rubber, palm, soya, cattle (from 30 Dec 2026, small firms 30 Jun 2027) | Record for each battery; place of the farm and check number for each lot | [Batteries](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1542), [Forests](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32025R2650) |
+| ✔ EU: batteries of electric vehicles, scooters and industry above 2 kWh (passport from 18 Feb 2027; QR on all batteries); wood, coffee, cocoa, rubber, palm, soya, cattle (from 30 Dec 2026, small firms 30 Jun 2027) | Record for each battery; place of the farm and check number for each lot | [Batteries](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1542), [Forests](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32025R2650) |
 
 ## Common mistakes
 - Everything at once. Start with one store or one line, 4 weeks, then the next.

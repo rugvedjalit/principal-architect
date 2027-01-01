@@ -71,7 +71,7 @@ Follow [../references/simple-screens.md](../references/simple-screens.md). Set
 `look` in the record (`accent` colour and a one-line `feel`). The preview has a
 phone / desktop switch; every screen must work in both unless the user said otherwise.
 
-Include login, first-time setup and the error or "internet is down" state. Each
+Include login and first-time setup (only if people sign in) and the error or "internet is down" state. Each
 screen must serve a requirement marked `in`; if it serves none, remove it.
 
 ## 3.7 List what the user must arrange, and the rules
@@ -83,8 +83,9 @@ staff names, a lawyer's check. Write `[]` only when there is really nothing.
 
 In `rules`: every law or official rule from the industry file that really applies,
 each with `rule`, `why`, `we_do` (the field, screen, log or setting that follows it)
-and `source`. Check on the official page that it is still right. What must be built
-for it becomes a requirement. You give guidance, not legal advice: say so.
+and `source`. Check on the official page that it is still right. Most of them are
+already requirements from step 1. If one needs something new, the list the user
+approved changes: show the addition and ask for the scope again. You give guidance, not legal advice: say so.
 
 ## 3.8 Make and check the pack
 ```bash

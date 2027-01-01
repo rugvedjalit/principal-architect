@@ -34,6 +34,7 @@ import lookup_kb
 
 KB = Path(__file__).resolve().parent.parent / "kb"
 AGENT = "Mozilla/5.0 (compatible; kb-refresh/1.0)"
+TRIAL = re.compile(r"alpha|beta|canary|preview|nightly|[-.]?rc[-.\d]|[-.]pre\b", re.IGNORECASE)
 COPYLEFT = re.compile(r"AGPL|SSPL|BUSL|BSL|GPL|Elastic|RSAL|FSL|Sustainable", re.IGNORECASE)
 
 
@@ -71,8 +72,23 @@ def support(slug: str, today: datetime.date) -> list[dict[str, Any]]:
     return kept
 
 
+def newest_release(repo: str, tag: str | bool | None, token: str | None) -> dict[str, Any] | None:
+    """The newest finished release. 'release_tag' in sources.json is a pattern for repositories that
+    release many packages, or false where GitHub releases do not show the real version."""
+    if tag is False:
+        return None
+    base = f"https://api.github.com/repos/{repo}/releases"
+    fits = lambda r: not r.get("prerelease") and not TRIAL.search(text := str(r.get("tag_name"))) and (not tag or re.search(str(tag), text))
+    latest = get_json(f"{base}/latest", token)
+    if latest and fits(latest):
+        return latest
+    return next((r for r in get_json(f"{base}?per_page=100", token) or [] if fits(r)), None) if latest else None
+
+
 def refresh_one(source: dict[str, Any], token: str | None, today: datetime.date) -> dict[str, Any]:
     fact = {k: source.get(k) for k in ("row", "product", "kb_file", "site", "repo", "pricing_url", "price_text", "price_checked_on")}
+    if source.get("stopped"):
+        fact["stopped"] = source["stopped"]
     fact["eol_slug"] = source.get("eol")
     problems = []
     if source.get("repo"):
@@ -82,10 +98,12 @@ def refresh_one(source: dict[str, Any], token: str | None, today: datetime.date)
             fact["licence"] = (repo.get("license") or {}).get("spdx_id")
             fact["archived"] = bool(repo.get("archived"))
             fact["last_commit"] = (repo.get("pushed_at") or "")[:10]
-            release = get_json(f"https://api.github.com/repos/{fact['repo']}/releases/latest", token)
-            if release and not release.get("prerelease"):
+            release = newest_release(fact["repo"], source.get("release_tag"), token)
+            if source.get("licence"):  # read by a person, where GitHub shows only a part of the truth
+                fact["licence"] = source["licence"]
+            if release:
                 fact["latest_release"], fact["released_on"] = release.get("tag_name"), (release.get("published_at") or "")[:10]
-            if fact["archived"]:
+            if fact["archived"] and not source.get("stopped"):
                 problems.append("repository is archived: the project has stopped or moved")
         else:
             problems.append(f"repository {source['repo']} not reachable")

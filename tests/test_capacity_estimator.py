@@ -67,6 +67,31 @@ class TestLookupKB(unittest.TestCase):
         self.assertIn("2 (until 2028-04-30)", line)
         self.assertNotIn("2026-04-30", line)
 
+    def test_every_known_framework_is_found_as_people_write_it(self) -> None:
+        for name in ("Hono", "ElysiaJS", "Koa.js", "Hapi.js", "AdonisJS", "µWebSockets.js", "Ts.ED", "Encore.ts", "tRPC", "BlackSheep", "Gin", "Go-zero", "Actix Web", "Axum", "Litestar", "Aiohttp", "Symfony", "Vert.x", "Quarkus", "Sinatra", "Hummingbird", "Phoenix", "Dart Frog", "Serverpod", "Drogon", "Oat++"):
+            self.assertTrue(lookup_kb.query_kb(domain="frameworks", query=name)["results"], name)
+
+    def test_short_words_stand_alone_and_stopped_projects_come_last(self) -> None:
+        go = lookup_kb.query_kb(domain="frameworks", query="go", limit=60)["results"]
+        self.assertEqual(go[0]["name"], "Go")
+        self.assertNotIn("Django", [r["name"] for r in go])
+        self.assertEqual({r["name"] for r in go[-2:]}, {"Gorilla mux", "Revel"})
+        self.assertTrue(any("DO NOT START WITH IT" in f for f in go[-1]["facts"] + go[-2]["facts"]))
+
+    def test_trial_versions_are_not_the_newest_release(self) -> None:
+        import refresh_kb
+        answers = {"latest": {"tag_name": "v2.0.0-beta.1"}, "page": [{"tag_name": "v2.0.0-rc.1"}, {"tag_name": "v1.9.0", "prerelease": True}, {"tag_name": "v1.8.2"}]}
+        before = refresh_kb.get_json
+        refresh_kb.get_json = lambda url, token=None: answers["latest" if url.endswith("/latest") else "page"]
+        try:
+            self.assertEqual(refresh_kb.newest_release("a/b", None, None)["tag_name"], "v1.8.2")
+            self.assertIsNone(refresh_kb.newest_release("a/b", False, None))
+        finally:
+            refresh_kb.get_json = before
+
+    def test_a_long_quiet_project_is_shown_as_quiet(self) -> None:
+        self.assertIn("QUIET: no change since 2020-01-01", lookup_kb.describe_fact({"product": "X", "last_commit": "2020-01-01"}))
+
     def test_caching_domain_returns_valkey_and_caffeine(self) -> None:
         res = lookup_kb.query_kb(domain="caching", limit=50)
         names = [r["name"] for r in res["results"]]

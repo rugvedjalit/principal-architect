@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import datetime
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -47,7 +48,7 @@ DOMAIN_MAP = {
     "observability": "security-auth-payments-obs-ai.md",
     "ai": "security-auth-payments-obs-ai.md",
     "llm": "security-auth-payments-obs-ai.md",
-    "frameworks": "languages-frameworks.md",
+    **dict.fromkeys(("frameworks", "backend", "api"), ("languages-frameworks.md", "server-frameworks.md")),
     "languages": "languages-frameworks.md",
     "frontend": "languages-frameworks.md",
     "mobile": "languages-frameworks.md",
@@ -132,8 +133,12 @@ def describe_fact(fact: dict[str, Any], today: datetime.date | None = None) -> s
         bits.append(f"newest {fact['latest_release']} ({fact.get('released_on')})")
     if fact.get("licence") and fact["licence"] != "NOASSERTION":
         bits.append(fact["licence"])
-    if fact.get("archived"):
+    if fact.get("stopped"):
+        bits.append(f"DO NOT START WITH IT: {fact['stopped']}")
+    elif fact.get("archived"):
         bits.append("PROJECT ARCHIVED")
+    elif fact.get("last_commit") and is_stale(fact["last_commit"], 540):
+        bits.append(f"QUIET: no change since {fact['last_commit']}")
     if fact.get("price_text"):
         old = is_stale(fact.get("price_checked_on"), 90)
         bits.append(f"price {fact['price_text']} (read {fact.get('price_checked_on')}{', OLD: check the page again' if old else ''})")
@@ -141,6 +146,19 @@ def describe_fact(fact: dict[str, Any], today: datetime.date | None = None) -> s
         bits.append(f"price: see {fact['pricing_url']}")
     link = fact.get("site") or ""
     return f"{fact['product']}: " + "; ".join(bits + ([link] if link else []))
+
+
+def has_word(term: str, text: str) -> bool:
+    """Very short words such as "go" or "ai" must stand alone, or they are found inside "good" and "email"."""
+    if len(term) <= 2:
+        return re.search(rf"(?<![a-z0-9]){re.escape(term)}(?![a-z0-9])", text) is not None
+    term = term.replace("\u00b5", "u").replace("\u03bc", "u")  # the sign in "µWebSockets.js"
+    return term in text or (len(term) > 4 and re.sub(r"(\.[jt]s|js)$", "", term) in text)  # "Koa.js" and "ElysiaJS" are in the table as Koa and Elysia
+
+
+def is_over(row: dict[str, Any]) -> bool:
+    """Our table says that this project has stopped, is ending or has been quiet for long."""
+    return re.search(r"\b(STOPPED|ENDING|QUIET)\b", row["license_and_gotcha"]) is not None
 
 
 def query_kb(
@@ -155,7 +173,7 @@ def query_kb(
         fname = DOMAIN_MAP.get(domain.lower())
         if not fname:
             raise ValueError(f"Unknown domain '{domain}'. Available: {', '.join(sorted(set(DOMAIN_MAP.keys())))}")
-        files = [kb_dir / fname]
+        files = [kb_dir / f for f in ([fname] if isinstance(fname, str) else fname)]
     else:
         files = sorted(kb_dir.glob("*.md"))
 
@@ -170,7 +188,7 @@ def query_kb(
             continue
         for r in parse_kb_file(fpath):
             haystack = " ".join([r["section"], r["name"], r["type"], r["main_use"], r["model"], r["license_and_gotcha"]]).lower()
-            if q_terms and not all(t in haystack for t in q_terms):
+            if q_terms and not all(has_word(t, haystack) for t in q_terms):
                 continue
             model_low = r["model"].lower()
             if tier_low == "oss" and "open source" not in model_low:
@@ -187,6 +205,7 @@ def query_kb(
                 continue
             matches.append({**r, "facts": [describe_fact(f) for f in facts.get((r["file"], r["name"]), [])]})
 
+    matches.sort(key=is_over)  # what nobody should start with comes last
     return {
         "facts_fetched": facts_date,
         "total_matches": len(matches),

@@ -355,6 +355,16 @@ def rule_errors(data: dict[str, Any]) -> list[str]:
     ]
 
 
+def stopped(name: str) -> str | None:
+    """Why this tool has no future, if our checked table says so."""
+    try:
+        products = json.loads((SKILL_DIR / "kb" / "sources.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    plain = re.sub(r"[\s\d.]+$", "", name).lower()
+    return next((text(p["stopped"]) for p in products if p.get("stopped") and text(p.get("product")).lower() == plain), None)
+
+
 def support_ended(name: str, version: str) -> str | None:
     """The date security fixes stopped for this version, if our checked table knows it."""
     try:
@@ -381,6 +391,9 @@ def stack_errors(data: dict[str, Any]) -> list[str]:
         used.add(layer)
         if layer not in LAYERS:
             errors.append(f"technology '{name}': 'layer' must be one of {', '.join(LAYERS)}")
+        over = stopped(name)
+        if over and not text(t.get("keep_because")):
+            errors.append(f"technology '{name}' has no future: {over}. Choose another one. Only if the user's existing system already runs on it: write 'keep_because' with the reason and the plan to move away")
         if version.lower() == "service":
             continue
         if not re.search(r"\d", version):

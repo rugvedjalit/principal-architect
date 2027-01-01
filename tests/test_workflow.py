@@ -285,6 +285,14 @@ class TestDataMap(Project):
                 del t[key]
         self.assertEqual(self.problems(), [])
 
+    def test_plan_does_not_start_on_a_tool_without_a_future(self) -> None:
+        tech = self.data["technologies"][1]
+        tech.update(name="Oak", version="17.0.0", supported_until="")
+        found = [p for p in self.problems() if "Oak" in p]
+        self.assertTrue(found)
+        tech["keep_because"] = "The shop runs on it today; it moves to Hono before June 2027"
+        self.assertLess(len([p for p in self.problems() if "Oak" in p]), len(found))
+
     def test_plan_names_the_whole_stack_with_versions(self) -> None:
         tech = self.data["technologies"]
         for key, value, problem in (("layer", "", "'layer' must be"), ("version", "latest", "'version' needs the number"), ("supported_until", "", "'supported_until' is empty"), ("version", "12.4", "no security fixes since 2024-11-21")):

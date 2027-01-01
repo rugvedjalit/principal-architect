@@ -1,5 +1,9 @@
 # Principal Architect (`principal-architect`)
 
+> **You bring the idea. It brings the architect.**
+>
+> Anyone with an idea, even without technical knowledge, should be able to build the best complete system for their need, at the lowest sensible cost, guided step by step.
+
 **Developed by [Rugved Jalit](https://github.com/rugvedjalit)** · Licensed under **Apache-2.0** (see [`LICENSE`](./LICENSE) and [`NOTICE`](./NOTICE))
 
 An agent skill that takes anyone, including people who have never built software, from an idea to a system that is **planned, approved, built and proven**. It works with any agent that supports skills: Claude Code, OpenCode, Antigravity / Gemini, Codex, Cursor, Copilot, Windsurf, Cline.
@@ -21,7 +25,27 @@ The agent must stop and wait for you after steps 1, 2 and 4. Your words, answers
 - Coding agents tend to build too much, too early, and then call it finished.
 - This skill finds the hidden needs, offers open-source, managed and paid options from a local knowledge base, and only accepts "tested" when a test was really run.
 
+- It knows the usual users, rules, ready-made products and mistakes of 10 fields, and has a method for every other one.
+
 It does not promise that a system is perfect. It shows what was asked, what was tested and what was not.
+
+## Fields it knows
+
+| Field | Covers | Rules it reminds you of (India first) |
+|---|---|---|
+| [Healthcare](./industries/healthcare.md) | Clinics, hospitals, labs, camps | DPDP, EHR standards, telemedicine, ABDM, HIPAA |
+| [Education](./industries/education.md) | Schools, coaching, online courses | Children's data, APAAR, coaching rules, FERPA |
+| [Online shop](./industries/online-shop.md) | Shops, marketplaces, delivery | E-commerce rules, GST invoice, product details |
+| [Restaurant and hotel](./industries/restaurant-hotel.md) | Billing, kitchen, rooms, bookings | FSSAI, GST, guest register |
+| [Real estate and maps](./industries/real-estate.md) | Listings, plots, rent, construction | RERA, map and border rules |
+| [Finance](./industries/finance.md) | Lending, payments, insurance, accounts | RBI, SEBI, IRDAI, PCI DSS |
+| [HR and payroll](./industries/hr-payroll.md) | Attendance, leave, salary | Labour Codes, EPF, ESI, Income-tax Act 2025 |
+| [Factory and stock](./industries/factory-stock.md) | Warehouse, machines, transport | E-invoice, e-way bill, traceability |
+| [Government and NGO](./industries/government-ngo.md) | Applications, complaints, donations | GIGW, accessibility, FCRA |
+| [Company website](./industries/company-website.md) | Sites, portfolios, blogs | Cookies, accessibility, company details |
+| [Any other field](./industries/other.md) | A seven-step method | How to find the right rules |
+
+This is guidance, not legal advice. Every rule shows its source and whether it was read on the official page.
 
 ---
 
@@ -61,6 +85,11 @@ The skill keeps **all pure types & models** internally and surfaces only what ma
 | **Languages, Frameworks, Web & Mobile** | Languages and runtimes, server frameworks, web UI, installable web apps, cross-platform and native mobile, desktop, ready-made admin and low-code | 1. **Django / Node.js / Spring Boot** *(Server)* · 2. **React / Vue / htmx** *(Web)* · 3. **Flutter / React Native / PWA** *(Mobile)* | [`kb/languages-frameworks.md`](./kb/languages-frameworks.md) |
 | **Your Own Server** | Virtual machines, server systems, containers, backup, outside access without a fixed address, local https, monitoring, power | 1. **Proxmox VE / KVM** *(Virtual machines)* · 2. **restic / pgBackRest** *(Backup)* · 3. **Cloudflare Tunnel / Tailscale** *(Access)* | [`kb/own-server-virtualization.md`](./kb/own-server-virtualization.md) |
 | **SMS, WhatsApp & Push** | SMS and OTP, WhatsApp, app and web push, and ways without a provider | 1. **MSG91 / Twilio** *(SMS)* · 2. **WhatsApp Cloud API** *(Chat)* · 3. **Firebase / ntfy** *(Push)* | [`kb/sms-whatsapp-push.md`](./kb/sms-whatsapp-push.md) |
+| **Files: Images, PDF, Office, Video, 3D** | Photo sizes and hidden data, making and reading PDF, scans to text (OCR), Excel, signing, video, safe uploads, medical images (DICOM), building models | 1. **sharp / Gotenberg / Tesseract** *(OSS)* · 2. **imgproxy / DocuSeal** *(Own server or paid)* · 3. **Cloudflare Images / Mux / Google Document AI** *(Paid)* | [`kb/files-images-documents.md`](./kb/files-images-documents.md) |
+| **Maps, GIS & Location** | Points, lines, plots and zones, satellite and drone pictures, map tiles, coordinate systems, routes, address search, vehicle tracking, field surveys | 1. **PostGIS / MapLibre / QGIS** *(OSS)* · 2. **OpenStreetMap / PMTiles** *(Open data)* · 3. **Google Maps / Mappls / ArcGIS** *(Paid)* | [`kb/maps-gis-location.md`](./kb/maps-gis-location.md) |
+| **Industry Protocols** | Health (FHIR, DICOM), banks (ISO 20022), machines (Modbus, OPC UA), sensors (LoRaWAN), charging (OCPP), company files (SFTP, EDI, Peppol), message formats | 1. **HAPI FHIR / Orthanc** *(Health)* · 2. **Node-RED / Eclipse Milo** *(Machines)* · 3. **ChirpStack / SFTPGo** *(Sensors, files)* | [`kb/industry-protocols.md`](./kb/industry-protocols.md) |
+| **Ready-Made Products** | ERP, stock, accounts, CRM, shop, school, clinic, hotel, restaurant, payroll, website, help desk | 1. **ERPNext / Odoo** *(Business)* · 2. **Moodle / OpenMRS / WooCommerce** *(School, health, shop)* · 3. **Shopify / Zoho / greytHR** *(Paid)* | [`kb/ready-made-products.md`](./kb/ready-made-products.md) |
+| **Different Data in One System** | One home for each kind of data, copies that can be rebuilt, outbox, allowed age, files and database backed up together; repeats, order, overload and versions of messages | 1. **PostgreSQL + file storage** *(Start)* · 2. **+ search or cache as a copy** *(When a number says so)* · 3. **+ time-series or reports database** *(Large)* | [`references/data-kinds.md`](./references/data-kinds.md) |
 | **AI / LLM & Modernization Modes** | Direct Inference, RAG *(Pre-Retrieval ACLs)*, Tool/Agent Loops, Batch AI, Self-Hosted GPU Serving · Brownfield *(Strangler Fig, Branch-by-Abstraction, Dual-Write Cutover)* | 1. **LiteLLM / Langfuse / Promptfoo** *(Proxy, Tracing, Evals)* · 2. **vLLM / Ollama / OpenRouter** *(Serving & Routing)* · 3. **OpenAI / Anthropic / Gemini** *(Frontier APIs)* | [`modes/ai-llm.md`](./modes/ai-llm.md) |
 
 ---
@@ -104,7 +133,7 @@ protocol/     approvals, plain language,   templates/   documents and the projec
               decisions, guardrails        references/  types of technology, signals, screen design
 kb/           option tables, sources.json  scripts/     the tools above
               and fetched facts.json       tests/       automatic tests and trial cases
-modes/        existing code, AI features
+modes/        existing code, AI features   industries/  users, rules and mistakes of 10 fields
 ```
 
 ---

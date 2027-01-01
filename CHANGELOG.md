@@ -2,6 +2,34 @@
 
 Versions follow [Semantic Versioning](https://semver.org).
 
+## 2.1.0 (2027-01-01)
+
+### Added
+- `industries/`: healthcare, education, online shop, restaurant and hotel, real estate
+  and maps, finance, HR and payroll, factory and stock, government and NGO, company
+  website, and a method for every other field. Each has users, questions, actions that
+  must never go wrong, rules with their source, ready-made products and mistakes.
+- `references/data-kinds.md`: how to keep images, PDF, Office files, video, maps and GIS,
+  sensor values, medical images, 3D, money and stock; one home for each kind of data;
+  how copies stay in step and are rebuilt; files and database backed up together.
+- Tables for files and images, maps and GIS, industry protocols, and ready-made
+  products: about 180 more products with official sources.
+- Rules for messages: repeats, order, overload, version changes, failed messages.
+- `data_map` and `rules` in the project record, shown in the plan pack and checked.
+
+### Changed
+- Data is mapped **before** the plan is approved, because it can change server and cost.
+- The plan compares "use a ready-made product" with "build".
+- `refresh_kb.py` also opens the links of the rules and warns when they are old.
+
+### Compatibility
+- Projects started with 2.0 keep working. Only new records (`"format": "2.1"`) need
+  `project.industry`, `data_map` and `rules`.
+
+### Known limits
+- Indian Reserve Bank pages could not be read automatically: finance rows marked ○ must
+  be checked on rbi.org.in. All rules are guidance, not legal advice.
+
 ## 2.0.0 (2027-01-01)
 
 Version 1 let agents build too much before the user agreed, and accepted "tested"

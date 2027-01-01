@@ -9,8 +9,11 @@ Thank you for helping keep this Principal-grade skill sharp, honest, and up to d
    `GITHUB_TOKEN=... python3 scripts/refresh_kb.py`, which fetches licences, versions
    and support dates into `kb/facts.json`. Never edit `facts.json` by hand.
 2. **Improve Signal Detection & Guardrails:** Add real-world production failure modes to `references/signals.md` or `protocol/prr-gate.md`.
-3. **Run trial cases:** follow `tests/golden_cases.md` with a real agent, and report what it did wrong. Every failure becomes a check or a test.
-4. **Enhance Zero-Dep CLIs:** Keep `scripts/*.py` strictly Python 3 standard-library only (zero `pip` dependencies).
+3. **Add or correct an industry file** in `industries/`: at most 75 lines, same headings, every
+   rule with its official link and ✔ (you read the official page) or ○ (you did not), and
+   a new date in "Checked".
+4. **Run trial cases:** follow `tests/golden_cases.md` with a real agent, and report what it did wrong. Every failure becomes a check or a test.
+5. **Enhance Zero-Dep CLIs:** Keep `scripts/*.py` strictly Python 3 standard-library only (zero `pip` dependencies).
 
 ## Design Rules for Pull Requests
 - **Stay Agent-Agnostic:** Never hardcode vendor-specific tool names or syntax in `SKILL.md`, `stages/`, or `protocol/`.

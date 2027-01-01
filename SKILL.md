@@ -11,7 +11,7 @@ description: >-
 license: Apache-2.0
 metadata:
   author: "Rugved Jalit"
-  version: "2.6.0"
+  version: "2.7.0"
   standard: "agentskills-v1"
 ---
 
@@ -129,6 +129,9 @@ data, backup, start and build sections are always needed.
    (cache, files, login, web server, hosting, backup, tests). "React" without a
    version is not a choice. Prefer the long-support version over the newest.
 6. Compare open source, managed and paid. Pick one and say why the runner-up lost.
+   A search by name (or `--why`) prints **where, when and why** for each tool: if
+   its "when" is not true for this project, do not choose it. Put the reason in
+   the user's words, with this project's facts, not as a copy of the line.
 7. Search the web only for what is missing, marked old, or a price someone will
    pay. Never state a price, version or licence from memory as a fact.
 

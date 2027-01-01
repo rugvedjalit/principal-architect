@@ -2,6 +2,15 @@
 
 Versions follow [Semantic Versioning](https://semver.org).
 
+## 2.7.0 (2027-01-02)
+
+### Added
+- `kb/guide/`: where to use, when to use and why to use each of the 1,172 tools, and what it does
+  better or worse than the others. It says plainly when a tool is only for systems that already have it.
+- `lookup_kb.py` prints these lines when five or fewer tools are found, or with `--why`, so that wide
+  searches stay short. `--json` always has them.
+- `refresh_kb.py --check` fails when a tool has no such line.
+
 ## 2.6.0 (2027-01-02)
 
 ### Added

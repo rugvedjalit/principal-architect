@@ -69,7 +69,7 @@ git clone https://github.com/rugvedjalit/principal-architect.git ~/.agents/skill
 
 ## Tech Coverage: Types, Models & Examples
 
-The skill keeps **all pure types & models** internally and surfaces only what matches your project's genuine requirements—always comparing **Open-Source (Self-Hosted)**, **Managed Open-Source**, and **Paid / Cloud SaaS** options directly from its local [`kb/`](./kb/) (fewer web searches):
+The skill keeps **all pure types & models** internally and surfaces only what matches your project's genuine requirements—always comparing **Open-Source (Self-Hosted)**, **Managed Open-Source**, and **Paid / Cloud SaaS** options directly from its local [`kb/`](./kb/) (fewer web searches). Each of the 1,172 rows also says **where** to use the tool, **when**, and **why**, with what it does better or worse than the others: [`kb/guide/`](./kb/guide/).
 
 | Tech Category | Types & Models Covered | 3 Examples *(OSS · Managed · Paid)* | Deep Catalog |
 |---|---|---|---|
@@ -121,6 +121,7 @@ python3 scripts/project.py status <project>            # where are we, what is n
 python3 scripts/project.py render <project>            # plan pack, flowcharts, clickable preview
 python3 scripts/project.py fields plan                 # how to fill the project record, with examples
 python3 scripts/lookup_kb.py --domain frameworks -q python   # options, licence, supported versions, source link
+python3 scripts/lookup_kb.py -q valkey                 # one tool: also where, when and why to use it
 python3 scripts/capacity_estimator.py --mau 25000      # online service: load, server size, cost range
 python3 scripts/capacity_estimator.py --visitors 5000 --days 2 --hours 8 --station "Desk:4:10"   # event: can the desks serve everyone?
 python3 scripts/prove.py <project>                     # runs the tests and records what really happened

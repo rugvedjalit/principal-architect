@@ -26,7 +26,8 @@ are **traceable, right-sized, cost-aware, and auditable**.
      marks the facts or a price `OLD`, or the user requests live pricing.
 5. **Declare Contextual #1 Best Pick:** Never claim a universal "best." Output
    *"Best pick for this project's budget, ops skill, and scale"* + runner-up +
-   explicit reason runner-up was rejected.
+   explicit reason runner-up was rejected. Search both by name: the *where, when
+   and why* lines say when a tool fits and what it does worse than the others.
 6. **Record it:** add the decision to `decisions` in `docs/project.json` (the
    user-facing choice) and a row in the Decision Ledger (`04-adr-and-ledger.md`,
    or the decisions section of `03-DESIGN.md` for Tier 1).

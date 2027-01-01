@@ -18,7 +18,7 @@ One row for each tool in [`../maps-gis-location.md`](../maps-gis-location.md), w
 | **Martin / pg_tileserv** | Between PostGIS and map page | Too many shapes for one download | Sends only what is visible; GeoServer for government standards |
 | **PMTiles (Protomaps)** | Base map in any app | You want no map bill | One file in storage, no server and no price per view; Google has better places |
 | **GeoServer / MapServer** | Government and survey offices | Partners ask for WMS or WFS | Knows all official standards; heavier than Martin |
-| **TiTiler** | Satellite and drone pictures | Pictures are large GeoTIFF files | Shows them without cutting first |
+| **TiTiler** | Satellite and drone pictures | Pictures are large GeoTIFF files | Cuts map pictures live from one large file, so nothing must be prepared or stored twice; GeoServer does more but is heavier |
 
 ## 3. Show Maps on Screen
 

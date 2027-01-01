@@ -26,7 +26,7 @@ One row for each tool in [`../web-ui-tools.md`](../web-ui-tools.md), which has t
 | **jQuery** | Existing sites, WordPress | A plugin needs it | Small help for old pages; browsers can do it today |
 | **Create React App** | Only old React projects | At the next larger change | Not better any more: ended by the React team; Vite is quicker and alive |
 | **Docusaurus** | Product documentation | Versions and search for documents | Versions ready, VitePress has none built in |
-| **VitePress** | Small documentation | Fast pages, Vue knowledge | Lighter and quicker than Docusaurus |
+| **VitePress** | Small documentation | Fast pages, Vue knowledge | Lighter and quicker than Docusaurus; but old versions of the documents and large menus need own work |
 | **Eleventy (Build Awesome)** | Simple static sites | You want plain HTML and full control | No framework sent to the visitor; Astro has more parts |
 | **Jekyll** | GitHub Pages sites | Existing Jekyll site | GitHub builds it for you; slow when large |
 
@@ -43,13 +43,13 @@ One row for each tool in [`../web-ui-tools.md`](../web-ui-tools.md), which has t
 | **React Aria** | Strict accessibility, many languages | Law or customers demand it | Best tested with screen readers; most work to style |
 | **Headless UI** | Tailwind pages | A few menus and dialogs | Small and simple; Radix has more parts |
 | **HeroUI** | Customer apps in React | Good looks at once | Beautiful defaults; fewer data parts than MUI |
-| **daisyUI** | Any page with Tailwind | No React, or server-made pages | Only CSS classes, works anywhere |
+| **daisyUI** | Any page with Tailwind | No React, or server-made pages | Gives Tailwind ready buttons and forms with class names only, so it works with any framework; menus that need script are your work |
 | **Flowbite** | Server-made pages with Tailwind | You also need menus and dialogs to work | Brings small scripts, daisyUI does not |
-| **Bootstrap** | Staff pages, server-made pages | Nobody is a designer | Everyone knows it; looks plain |
+| **Bootstrap** | Staff pages, server-made pages | Nobody is a designer | Nearly every web developer knows it and it looks tidy without a designer; many sites look the same, Tailwind is freer |
 | **Bulma** | Simple pages | Only CSS wanted | Easy class names; no menus or dialogs in script |
 | **Fluent UI** | Apps in Teams and Microsoft 365 | It should look like Microsoft | Same parts as Office; strange elsewhere |
-| **Carbon** | Large company tools | Many products need one look | Very complete rules; IBM look |
-| **Vuetify** | Vue business apps | Complete set for Vue | Largest Vue set; Google look |
+| **Carbon** | Large company tools | Many products need one look | Very complete rules for large products, tested for accessibility; looks like IBM and is hard to change |
+| **Vuetify** | Vue business apps | Complete set for Vue | Largest set of ready parts for Vue; it looks like Google, Element Plus is stronger for data tables |
 | **Quasar** | Vue app for web, phone and desktop | One small team, all platforms | One code for all; its own way of building |
 | **PrimeVue / PrimeReact / PrimeNG** | Data-heavy business apps | You accept the licence key | Very many parts for three frameworks; free rivals: Ant Design, Element Plus, Angular Material |
 | **Element Plus** | Vue staff systems | Tables and forms in Vue | Strong data parts for free; help partly in Chinese |
@@ -98,15 +98,15 @@ One row for each tool in [`../web-ui-tools.md`](../web-ui-tools.md), which has t
 | **Recharts** | React dashboards | Normal business charts | Feels like React; slow with very much data |
 | **ApexCharts** | Business dashboards | Your company fits the free limits | Nice out of the box; licence, so ECharts is safer |
 | **D3** | Special pictures of data | No ready chart fits | Can draw anything; weeks of learning |
-| **Plotly.js** | Science | Zoom, 3D, same charts as in Python | Scientific charts ready; heavy |
-| **Highcharts** | Company reports | Paid support and accessible charts | Very polished; costs money |
+| **Plotly.js** | Science | Zoom, 3D, same charts as in Python | Has scientific and 3D charts that Chart.js lacks and matches Plotly in Python; a large download |
+| **Highcharts** | Company reports | Paid support and accessible charts | Very polished, good for screen readers and with support; costs money, ECharts is free |
 | **React Flow** | Workflow builders, maps of systems | Users connect boxes | Moving and connecting solved; drawing it yourself takes months |
 | **Mermaid** | Documentation | Diagrams should live as text in git | Anyone can change it; you cannot place boxes exactly |
 | **FullCalendar** | Bookings, staff plans | Day, week and month views | Drag and drop ready; rooms view is paid |
 | **Tiptap** | Text editor in your app | Users write formatted text | Easy to extend; Lexical needs more own work |
-| **Lexical** | Large custom editors | Speed and full control | Very fast core; few ready parts |
+| **Lexical** | Large custom editors | Speed and full control | Fast even with very long texts and fully under your control; few ready parts, Tiptap is quicker to start |
 | **CKEditor** | Contracts, publishing | Track changes and Word export | More office functions than Tiptap; paid for closed products |
-| **Monaco Editor** | Code or SQL in the browser | Desktop users | Feels like VS Code; too heavy for phones |
+| **Monaco Editor** | Code or SQL in the browser | Desktop users | The same editor as in VS Code with suggestions and errors; too heavy for phones, use CodeMirror there |
 | **CodeMirror** | Code in the browser | Phones, or small size | Much lighter than Monaco; you choose the parts |
 | **Motion (Framer Motion)** | Moving parts in apps | Screens change smoothly | Easy in React; CSS is enough for simple fades |
 | **GSAP** | Marketing pages | Long exact movements | Strongest time control; not needed in staff apps |
@@ -117,13 +117,13 @@ One row for each tool in [`../web-ui-tools.md`](../web-ui-tools.md), which has t
 
 | Name | Where to use | When to use | Why, and what is better or worse than the others |
 |---|---|---|---|
-| **Vite** | Every web screen project | New project | Starts at once, webpack takes long; used by most frameworks |
+| **Vite** | Every web screen project | New project | Starts at once where webpack makes you wait, and most frameworks use it; there is little reason to choose another |
 | **webpack** | Existing builds | Only when it already runs | Can do everything; slow and hard to set |
 | **Rspack** | Large webpack projects | The build takes minutes | Keeps most webpack settings and is much faster |
 | **esbuild** | Libraries, server code | Quick build without plugins | Very fast and simple; Vite for whole apps |
 | **Rolldown** | Inside Vite | You build tools | One fast engine for Vite; rarely used directly |
-| **Parcel** | Small sites | No settings wanted | Just works; Vite has more help |
+| **Parcel** | Small sites | No settings wanted | Works without a settings file; Vite has more add-ons, guides and users |
 | **pnpm** | Node projects | Several projects or little disk space | Saves space and finds hidden mistakes; npm needs no install |
 | **Yarn** | Existing Yarn projects | Only when it already runs | Strict modes for big projects; pnpm is easier |
 | **Turborepo** | Several apps in one repository | Builds repeat the same work | Small and quick to add; Nx can do more |
-| **Nx** | Many apps in one repository | Large teams | Knows what a change touches and makes code; more to learn |
+| **Nx** | Many apps in one repository | Large teams | Builds and tests only what a change touches, and can create code; more to learn than Turborepo |

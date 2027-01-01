@@ -96,7 +96,7 @@ class TestLookupKB(unittest.TestCase):
             for row in lookup_kb.parse_kb_file(path):
                 with self.subTest(tool=row["name"]):
                     told = guide[row["name"]]
-                    self.assertTrue(told["where"] and told["when"] and len(told["why"]) > 15)
+                    self.assertTrue(told["where"] and told["when"] and len(told["why"]) > 35)
                     if row["main_use"].startswith("None"):
                         self.assertNotRegex(told["where"], "^(Any|All|Every|New)")
                     reasons.append((row["name"], told["why"]))

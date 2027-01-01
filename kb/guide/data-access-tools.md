@@ -24,7 +24,7 @@ One row for each tool in [`../data-access-tools.md`](../data-access-tools.md), w
 | **Alembic** | Apps with SQLAlchemy | Every change of tables | Writes the change for you; check it before running |
 | **SQLModel** | FastAPI apps | Small to middle apps | One class instead of two; for hard cases use SQLAlchemy directly |
 | **Tortoise ORM** | Async Python apps | You like Django's way but not Django | Easy async; SQLAlchemy has more help |
-| **Peewee** | Scripts, small tools | Few tables | Tiny and clear; SQLAlchemy for larger apps |
+| **Peewee** | Scripts, small tools | Few tables | Learned in an hour and very light; SQLAlchemy is better for many tables and hard queries |
 
 ## 3. Java, Kotlin and .NET
 
@@ -33,7 +33,7 @@ One row for each tool in [`../data-access-tools.md`](../data-access-tools.md), w
 | **Hibernate ORM** | Java business apps | Spring Boot or Quarkus | The Java standard; jOOQ when SQL matters more |
 | **jOOQ** | Java with much SQL | Reports and hard queries | SQL is checked by the compiler; more writing for simple saves |
 | **MyBatis** | Java with hand-written SQL | Database experts write the SQL | Full control; much more writing than Hibernate |
-| **Exposed** | Kotlin services | Ktor apps | Natural Kotlin; Hibernate has more functions |
+| **Exposed** | Kotlin services | Ktor apps | Queries are written in Kotlin and checked by the compiler; Hibernate has more functions and help |
 | **Entity Framework Core** | .NET apps | Nearly every .NET app | Migrations and queries in C#; Dapper for the few very fast ones |
 | **Dapper** | .NET apps | Reports and hot queries | Almost as fast as plain SQL; no change tracking |
 
@@ -42,9 +42,9 @@ One row for each tool in [`../data-access-tools.md`](../data-access-tools.md), w
 | Name | Where to use | When to use | Why, and what is better or worse than the others |
 |---|---|---|---|
 | **sqlc** | Go apps | The team likes SQL | Mistakes show before running, GORM's show after |
-| **GORM** | Go apps | Quick start, simple tables | Least code; hides what it does |
-| **Ent** | Large Go apps | Many links between tables | Typed from a schema; much made code |
-| **Bun ORM** | Go apps | Light ORM with SQL feeling | Closer to SQL than GORM; fewer users |
+| **GORM** | Go apps | Quick start, simple tables | Needs the least code of all Go tools; hides the SQL, so slow queries are harder to see than with sqlc |
+| **Ent** | Large Go apps | Many links between tables | The compiler checks all links between tables, GORM finds mistakes only when running; creates a lot of code |
+| **Bun ORM** | Go apps | Light ORM with SQL feeling | Closer to real SQL than GORM and light; fewer users |
 | **SQLx** | Rust apps | You write SQL yourself | Checks SQL against the real database while building |
 | **Diesel** | Rust apps | Strict types matter most | Finds most mistakes early; hard messages |
 | **SeaORM** | Rust web apps | You want ORM comfort | Async and friendly; less exact than Diesel |
@@ -60,10 +60,10 @@ One row for each tool in [`../data-access-tools.md`](../data-access-tools.md), w
 | **Flyway** | Java and mixed teams | Plain numbered SQL files | Very simple idea; Liquibase has more forms |
 | **Liquibase** | Companies with several databases | Strict records and roll-back | Same change for many databases; licence changed, so read it |
 | **Atlas** | Any language | You want dangerous changes found before release | Compares wanted and real state, Flyway only runs files |
-| **dbmate** | Any language | Small project, plain SQL | One small program; no extras |
+| **dbmate** | Any language | Small project, plain SQL | One small program and plain SQL files, for any language; no undo of complex changes or checks as Atlas has |
 | **pgroll** | Large busy PostgreSQL | No standstill allowed | Old and new version work at the same time; only PostgreSQL |
 | **Hasura** | Apps that need many data calls | Team wants GraphQL now | API in minutes with live data; business rules need extra code |
 | **PostgREST** | Internal tools, Supabase base | Tables are the API | No server code; rights only in the database |
 | **DBeaver** | Developer computer | Many kinds of databases | One program for all; pgAdmin knows PostgreSQL deeper |
 | **pgAdmin** | Care of PostgreSQL | You run PostgreSQL yourself | Made for it, free; slower to use than DBeaver |
-| **Adminer** | Small servers, emergencies | A quick look without installing | One file; remove it afterwards |
+| **Adminer** | Small servers, emergencies | A quick look without installing | One PHP file shows the whole database; that is also the danger, so remove it after use |

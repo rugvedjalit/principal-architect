@@ -7,7 +7,7 @@ One row for each tool in [`../own-server-virtualization.md`](../own-server-virtu
 | Name | Where to use | When to use | Why, and what is better or worse than the others |
 |---|---|---|---|
 | **Proxmox VE** | Own server in office or data centre | Several systems on one machine | Screen, backup and cluster are free; VMware now costs much more |
-| **KVM / libvirt** | Linux servers | One or two virtual machines, no screen needed | Already in Linux; Proxmox is easier |
+| **KVM / libvirt** | Linux servers | One or two virtual machines, no screen needed | Already part of Linux and very fast; Proxmox uses it too and adds a screen, backup and clusters |
 | **VMware ESXi / vSphere** | Companies that already have it | Trained staff and contract exist | Very mature; prices went up, so compare Proxmox |
 | **Microsoft Hyper-V** | Windows Server rooms | You already pay for Windows Server | No extra licence; Proxmox for mixed systems |
 | **XCP-ng** | Companies leaving VMware | Many hosts with central care | Close to the VMware way of working; Proxmox has the larger community |
@@ -39,7 +39,7 @@ One row for each tool in [`../own-server-virtualization.md`](../own-server-virtu
 | **BorgBackup** | Linux servers with a second server | The second place has SSH | Saves much space; restic knows more cloud storage |
 | **pgBackRest** | PostgreSQL with important data | Losing a day of data is not acceptable | Goes back to an exact minute, a nightly dump cannot |
 | **WAL-G** | PostgreSQL in the cloud | Copies go to S3 storage | Simple with cloud storage; pgBackRest checks more |
-| **Veeam** | Companies with mixed systems | One tool for VMware, Windows and Proxmox | Easy restore of single files; paid |
+| **Veeam** | Companies with mixed systems | One tool for VMware, Windows and Proxmox | Brings back a single file or mail from a whole machine copy with ease; paid, Proxmox Backup Server is free |
 
 ## 5. Reach It From Outside
 
@@ -56,7 +56,7 @@ One row for each tool in [`../own-server-virtualization.md`](../own-server-virtu
 |---|---|---|---|
 | **Caddy (DNS challenge or internal CA)** | Apps inside a building | Phone cameras or installable apps need https | Real certificate without opening the server to the internet |
 | **step-ca** | Larger internal networks | Many internal services need certificates | Gives and renews them by itself; Caddy is enough for one app |
-| **mkcert** | Developer computer | Testing with https | One command; never for real users |
+| **mkcert** | Developer computer | Testing with https | One command gives your own computer a trusted certificate, no browser warning; never for real users, they need Let's Encrypt |
 
 ## 7. Watch It
 

@@ -44,7 +44,7 @@ One row for each tool in [`../security-auth-payments-obs-ai.md`](../security-aut
 |---|---|---|---|
 | **LiteLLM** | Between app and AI models | Several AI makers, or spending limits per customer | Change the model without changing code; one more service |
 | **OpenRouter** | Between app and AI models | You try many models | One account for all; your texts pass one more company |
-| **Langfuse** | AI apps | You must see what the AI answered and cost | Free on your own server; better than reading logs |
+| **Langfuse** | AI apps | You must see what the AI answered and cost | Shows each AI answer with its cost and time, free on your own server; plain logs do not show this connected |
 | **Promptfoo / Arize Phoenix** | Tests of AI apps | Before each change of prompt or model | Finds worse answers before users do; Promptfoo is simplest |
 | **vLLM / SGLang / Ollama** | Own AI models (Ollama: laptop) | Data may not leave the house, or very high volume | No price per text; needs graphics cards and care |
 | **OpenAI / Anthropic / Google Gemini** | AI functions in apps | Quality matters and volume is normal | Strongest models, nothing to run; your data goes to them |

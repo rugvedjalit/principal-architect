@@ -9,7 +9,7 @@ One row for each tool in [`../ready-made-products.md`](../ready-made-products.md
 | **ERPNext (Frappe)** | Small and middle companies | Stock, accounts and staff in one system | All parts free, Odoo asks money for some; needs set-up help |
 | **Odoo** | Small and middle companies | Many apps and a website in one | More apps and partners than ERPNext; the best parts are paid |
 | **TallyPrime / Zoho Books / Zoho Inventory** | Shops and companies in India | The accountant already uses it | Tax rules are kept up to date; do not build accounts yourself |
-| **InvenTree** | Workshops and electronics | Only parts and stock matter | Simpler than a full ERP |
+| **InvenTree** | Workshops and electronics | Only parts and stock matter | Made for parts, suppliers and assembly lists, so it is ready sooner than a full ERP such as ERPNext; it has no accounts |
 | **Twenty / SuiteCRM / HubSpot** | Sales teams | Leads are in Excel today | HubSpot starts fastest, Twenty is modern, SuiteCRM has most functions |
 
 ## 2. Online Shop
@@ -57,8 +57,8 @@ One row for each tool in [`../ready-made-products.md`](../ready-made-products.md
 |---|---|---|---|
 | **WordPress / Ghost** | Company sites (WordPress), writers (Ghost) | The client writes alone | WordPress can do more, Ghost is faster and calmer |
 | **Astro / Hugo** | Sites that rarely change | A developer makes the changes | Nothing to attack and nearly free hosting; no editor for the client |
-| **CiviCRM** | NGOs and clubs | Donors, members, events | Made for NGOs, a sales CRM is not |
-| **DIGIT (eGov) / Decidim** | Cities | Citizen services (DIGIT), taking part (Decidim) | Built with governments; far too large for small offices |
+| **CiviCRM** | NGOs and clubs | Donors, members, events | Knows donors, members and events from the start; a sales CRM such as HubSpot must be bent for that |
+| **DIGIT (eGov) / Decidim** | Cities | Citizen services (DIGIT), taking part (Decidim) | Built together with governments and used by real cities, so the difficult parts are solved; far too large for small offices |
 | **osTicket / Zammad / Chatwoot** | Support teams | Questions get lost in mail | osTicket is simplest, Zammad is strong in mail, Chatwoot in chat |
 
 ## 8. Factory and Buildings

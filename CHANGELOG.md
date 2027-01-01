@@ -2,6 +2,19 @@
 
 Versions follow [Semantic Versioning](https://semver.org).
 
+## 2.2.0 (2027-01-01)
+
+### Added
+- The plan names the whole tech stack. Each technology has a `layer` (UI framework,
+  backend, database, cache, files, login, web server, outside services, hosting, backup,
+  tools), a `version` and `supported_until`. The plan pack shows them.
+- The plan is not ready without a UI framework, a backend and a database, or a reason in
+  `stack_notes`; nor with a version that no longer gets security fixes.
+- Another main version after the yes needs a new yes. Small updates do not.
+
+### Compatibility
+- Only new records (`"format": "2.2"`) need this. Projects started with 2.0 or 2.1 keep working.
+
 ## 2.1.0 (2027-01-01)
 
 ### Added

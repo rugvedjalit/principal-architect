@@ -73,11 +73,11 @@ class Project(unittest.TestCase):
         self.reload()
 
     def documents(self) -> None:
-        (self.root / "docs" / "03-DESIGN.md").write_text(filled("small-design.md") + "\nDjango, PostgreSQL, Caddy. 4 GB memory.\n", encoding="utf-8")
+        (self.root / "docs" / "03-DESIGN.md").write_text(filled("small-design.md") + "\nDjango, Django templates, PostgreSQL, Caddy. 4 GB memory.\n", encoding="utf-8")
         (self.root / "docs" / "07-BUILD-PLAN.md").write_text(filled("07-build-plan.md") + "\nSlice 1 covers R1, R2 and R3.\n", encoding="utf-8")
         (self.root / "docs" / "08-SECURITY-AND-OPERATIONS.md").write_text(filled("small-security-and-operations.md"), encoding="utf-8")
         (self.root / "docs" / "11-HANDOFF-PACK.md").write_text(filled("11-handoff-pack.md"), encoding="utf-8")
-        (self.root / "AGENTS.md").write_text(filled("AGENTS-contract.md") + "\nDjango, PostgreSQL, Caddy\n", encoding="utf-8")
+        (self.root / "AGENTS.md").write_text(filled("AGENTS-contract.md") + "\nDjango, Django templates, PostgreSQL, Caddy\n", encoding="utf-8")
 
     def code(self) -> None:
         (self.root / "requirements.txt").write_text("Django==5.2\n", encoding="utf-8")
@@ -266,6 +266,36 @@ class TestDataMap(Project):
         del self.data["project"]["industry"]
         self.assertEqual(self.problems(), [])
 
+    def test_projects_from_version_2_1_still_work(self) -> None:
+        self.data["format"] = "2.1"
+        for t in self.data["technologies"]:
+            for key in ("layer", "version", "supported_until"):
+                del t[key]
+        self.assertEqual(self.problems(), [])
+
+    def test_plan_names_the_whole_stack_with_versions(self) -> None:
+        tech = self.data["technologies"]
+        for key, value, problem in (("layer", "", "'layer' must be"), ("version", "latest", "'version' needs the number"), ("supported_until", "", "'supported_until' is empty"), ("version", "12.4", "no security fixes since 2024-11-21")):
+            before, tech[1][key] = tech[1][key], value
+            self.assertProblem(self.problems(), problem)
+            tech[1][key] = before
+        tech[1].update(version="service", supported_until="")
+        self.assertEqual(self.problems(), [])
+        screens = tech.pop()
+        self.assertProblem(self.problems(), "nothing is chosen for 'screens' (UI framework)")
+        self.data["stack_notes"] = {"screens": "a ready-made product brings its own"}
+        self.assertEqual(self.problems(), [])
+        tech.append(screens)
+        pack = render_pack.plan_pack_md(self.data)
+        self.assertLess(pack.index("| UI framework | Django templates"), pack.index("| Backend | Django | 5.2.20 | 2028-04-30"))
+
+    def test_another_main_version_needs_a_new_yes(self) -> None:
+        self.approve("scope", "plan")
+        self.data["technologies"][1]["version"] = "18.9"
+        self.assertEqual(tracker.check_gate(self.root, self.data, "plan"), [])
+        self.data["technologies"][1]["version"] = "19.0"
+        self.assertProblem(tracker.check_gate(self.root, self.data, "plan"), "changed after the user approved")
+
     def test_moving_data_after_approval_closes_the_plan(self) -> None:
         self.approve("scope", "plan")
         self.data["data_map"][0]["home"] = "Django"
@@ -450,10 +480,10 @@ class TestHandoff(Project):
         body = path.read_text(encoding="utf-8")
         heading = re.findall(r"(?m)^## (.+)$", body)[-1]
         without = body[: body.rindex("## " + heading)]
-        path.write_text(without + "\nDjango, PostgreSQL, Caddy. 4 GB memory.\n", encoding="utf-8")
+        path.write_text(without + "\nDjango, Django templates, PostgreSQL, Caddy. 4 GB memory.\n", encoding="utf-8")
         self.assertProblem(self.launch()["errors"], "is missing")
         name = re.sub(r"^\d+[.)]?\s*|\(.*?\)", "", heading)
-        path.write_text(without + f"\nDjango, PostgreSQL, Caddy. 4 GB memory.\n\nNot needed here: {name} (small project)\n", encoding="utf-8")
+        path.write_text(without + f"\nDjango, Django templates, PostgreSQL, Caddy. 4 GB memory.\n\nNot needed here: {name} (small project)\n", encoding="utf-8")
         self.assertEqual(self.launch()["errors"], [])
 
     def test_approved_pack_no_longer_asks_for_a_yes(self) -> None:
@@ -540,7 +570,7 @@ class TestCannotCheat(Project):
         self.write()
         path = self.root / "docs" / "03-DESIGN.md"
         parts = "\n".join(f"## {n}. \u092d\u093e\u0917 {n}\n\u092f\u0939 \u092a\u0941\u0938\u094d\u0924\u0915\u093e\u0932\u092f \u0915\u093e \u0938\u0930\u0932 \u0935\u093f\u0935\u0930\u0923 \u0939\u0948 \u0914\u0930 \u0907\u0938\u092e\u0947\u0902 \u0938\u092c \u0932\u093f\u0916\u093e \u0939\u0948\u0964" for n in range(1, 7))
-        path.write_text(parts + "\nDjango, PostgreSQL, Caddy. 4 GiB\n", encoding="utf-8")
+        path.write_text(parts + "\nDjango, Django templates, PostgreSQL, Caddy. 4 GiB\n", encoding="utf-8")
         self.assertEqual([e for e in self.launch()["errors"] if "03-DESIGN" in e], [])
 
     def test_ordinary_code_words_are_not_unfinished_text(self) -> None:

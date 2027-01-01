@@ -1,5 +1,5 @@
 {
- "format": "2.1",
+ "format": "2.2",
  "project": {
   "name": "Village Library Desk",
   "one_line": "Members reserve books on their phone and the librarian lends and returns them at the desk.",
@@ -7,10 +7,12 @@
   "mode": "plan-and-build",
   "language": "English",
   "has_ui": true,
-  "industry": ["education"],
+  "industry": [
+   "education"
+  ],
   "tier": 1
  },
-"look": {
+ "look": {
   "accent": "#2E6F57",
   "feel": "calm and plain, like a library"
  },
@@ -199,6 +201,9 @@
  "technologies": [
   {
    "name": "Django",
+   "layer": "app",
+   "version": "5.2.20",
+   "supported_until": "2028-04-30",
    "job": "The application and the admin screens",
    "why": "Ready-made admin saves weeks",
    "kind": "Open source",
@@ -211,6 +216,9 @@
   },
   {
    "name": "PostgreSQL",
+   "layer": "database",
+   "version": "18.7",
+   "supported_until": "2030-11-14",
    "job": "Stores books, members and loans",
    "why": "Safe when many people reserve at once",
    "kind": "Open source",
@@ -223,6 +231,9 @@
   },
   {
    "name": "Caddy",
+   "layer": "web",
+   "version": "2.11.9",
+   "supported_until": "no date published",
    "job": "Gives the site a secure https address",
    "why": "Renews the certificate by itself",
    "kind": "Open source",
@@ -231,6 +242,21 @@
    "proof_in_code": {
     "file": "compose.yaml",
     "contains": "caddy:"
+   }
+  },
+  {
+   "name": "Django templates",
+   "layer": "screens",
+   "version": "5.2.20",
+   "supported_until": "2028-04-30",
+   "job": "The pages members and staff see",
+   "why": "No second program to build and repair",
+   "kind": "Open source",
+   "monthly_cost": "0",
+   "status": "in-use",
+   "proof_in_code": {
+    "file": "requirements.txt",
+    "contains": "Django"
    }
   }
  ],

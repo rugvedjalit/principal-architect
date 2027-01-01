@@ -41,7 +41,10 @@ its one home, size after 1 to 3 years, how long it is kept, how it is backed up.
 ## 3.4 Choose the technologies
 For each need: compare open source, managed and paid; pick one. Write in
 `technologies`: `name`, `job` (what it does **in this project**), `why`, `kind`,
-`monthly_cost`, `version` (still supported), `status: in-use`. Parts needed only
+`monthly_cost`, `layer` (its part of the stack), `version` (the number to install, looked
+up today), `supported_until`, `status: in-use`. The user must see the UI framework, the
+backend and the database by name and version, also when one product covers two of them:
+then write one line for each, for example `Django` (app) and `Django templates` (screens). Parts needed only
 after growth: `status: later` with `when`.
 
 Write only what will really be built. Everything `in-use` is later checked

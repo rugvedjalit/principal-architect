@@ -11,7 +11,7 @@ description: >-
 license: Apache-2.0
 metadata:
   author: "Rugved Jalit"
-  version: "2.1.0"
+  version: "2.2.0"
   standard: "agentskills-v1"
 ---
 
@@ -121,8 +121,12 @@ data, backup, start and build sections are always needed.
    files (images, PDF, video, OCR), maps, caching, comms, protocols, messaging,
    network, hosting, ownserver, frameworks, security, observability, ai, readymade. Each result shows its official source, licence, latest
    version, support end date and the date it was checked.
-5. Compare open source, managed and paid. Pick one and say why the runner-up lost.
-6. Search the web only for what is missing, marked old, or a price someone will
+5. Name the **whole stack**, each part with its version and the date its security
+   fixes end: UI framework, backend, database, and whatever else is really used
+   (cache, files, login, web server, hosting, backup, tests). "React" without a
+   version is not a choice. Prefer the long-support version over the newest.
+6. Compare open source, managed and paid. Pick one and say why the runner-up lost.
+7. Search the web only for what is missing, marked old, or a price someone will
    pay. Never state a price, version or licence from memory as a fact.
 
 Follow [protocol/decision-protocol.md](./protocol/decision-protocol.md) and

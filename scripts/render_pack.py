@@ -246,6 +246,15 @@ def flow_names(data: dict[str, Any]) -> list[str]:
     return [f"00-flow-{n}-{re.sub(r'[^A-Za-z0-9_-]+', '-', tracker.text(f.get('kind'))) or 'flow'}.svg" for n, f in enumerate(tracker.items(data, "flows"), 1)]
 
 
+STACK_HEAD = ["Part", "What", "Version", "Security fixes until", "Its job here", "Why this one", "Free or paid", "Cost per month"]
+
+
+def stack_rows(data: dict[str, Any]) -> list[list[Any]]:
+    order = list(tracker.LAYERS)
+    rows = sorted(tracker.tech_in_use(data), key=lambda t: order.index(t.get("layer")) if t.get("layer") in order else len(order))
+    return [[tracker.LAYERS.get(tracker.text(t.get("layer")), ""), *(t.get(k) for k in ("name", "version", "supported_until", "job", "why", "kind", "monthly_cost"))] for t in rows]
+
+
 def plan_pack_md(data: dict[str, Any]) -> str:
     project, server, cost = data.get("project") or {}, data.get("server") or {}, data.get("cost") or {}
     reqs = tracker.items(data, "requirements")
@@ -259,7 +268,7 @@ def plan_pack_md(data: dict[str, Any]) -> str:
             out += [f"- {tracker.text(r.get('id'))}: {tracker.text(r.get('text'))}" + (" *(our suggestion, you did not ask for this)*" if r.get("source") == "suggested" else "") for r in chosen]
             out.append("")
     out += ["## 3. Technology we will use", ""]
-    out += table(["What", "Its job here", "Why this one", "Free or paid", "Cost per month"], [[t.get("name"), t.get("job"), t.get("why"), t.get("kind"), t.get("monthly_cost")] for t in tracker.tech_in_use(data)])
+    out += table(STACK_HEAD, stack_rows(data))
     later = [tracker.text(t.get("name")) + (f" ({tracker.text(t.get('when'))})" if tracker.text(t.get("when")) else "") for t in tracker.items(data, "technologies") if t.get("status") == "later"]
     if later:
         out += ["", "Only if you grow: " + "; ".join(later)]
@@ -435,7 +444,7 @@ def preview_html(data: dict[str, Any]) -> str:
     flows = "".join(flow_svg(f).replace('id="arrow"', f'id="arrow{n}"').replace("url(#arrow)", f"url(#arrow{n})") for n, f in enumerate(tracker.items(data, "flows")))
     words = {"in": "First version", "later": "Later", "out": "Not included"}
     plan = "<h1>What you get</h1>" + _html_table(["ID", "Request", "When", "Whose idea"], [[r.get("id"), r.get("text"), words.get(tracker.text(r.get("scope"))), "You asked" if r.get("source") == "user" else "Our suggestion"] for r in tracker.items(data, "requirements")])
-    plan += "<h1>Technology</h1>" + _html_table(["What", "Its job here", "Why this one", "Free or paid", "Per month"], [[t.get(k) for k in ("name", "job", "why", "kind", "monthly_cost")] for t in tracker.tech_in_use(data)])
+    plan += "<h1>Technology</h1>" + _html_table(STACK_HEAD, stack_rows(data))
     if data_rows(data):
         plan += "<h1>Your information and where it is kept</h1>" + _html_table(DATA_HEAD, data_rows(data))
     plan += "<h1>Server and cost</h1>" + _html_table(["Item", "Value"], [["Where it runs", server.get("where")], ["Size", ", ".join(dict.fromkeys((size(server.get("vcpu"), "vCPU"), size(server.get("ram_gb"), "GB memory"), size(server.get("disk_gb"), "GB disk"))))], ["System", server.get("os")], ["Monthly", f"{money(data, 'monthly_low')} to {money(data, 'monthly_high')}"], ["One time", money(data, "one_time")]])

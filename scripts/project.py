@@ -69,9 +69,17 @@ def load(root: Path) -> dict[str, Any]:
     return tidy(data)
 
 
-def new_enough(data: dict[str, Any]) -> bool:
-    """Records started with version 2.0 have no 'format' and need no data map."""
-    return tuple(int(n) for n in re.findall(r"\d+", text(data.get("format")))[:2]) >= (2, 1)
+def new_enough(data: dict[str, Any], needed: tuple[int, int] = (2, 1)) -> bool:
+    """Older records keep their own rules: 2.0 has no 'format' and no data map, 2.1 has no stack layers."""
+    return tuple(int(n) for n in re.findall(r"\d+", text(data.get("format")))[:2]) >= needed
+
+
+# The parts of a tech stack, in the order a request travels through them.
+LAYERS = {
+    "screens": "UI framework", "app": "Backend", "database": "Database", "cache": "Cache and queue", "files": "Files and photos",
+    "login": "Login and security", "web": "Web server", "services": "Outside services", "hosting": "Server and hosting",
+    "operate": "Backup and monitoring", "tools": "Build and test tools",
+}
 
 
 def industries() -> list[str]:
@@ -167,6 +175,8 @@ def fingerprint(data: dict[str, Any], gate: str) -> str:
             "flows": [[text(n.get("label")) for n in items(f, "nodes")] for f in items(data, "flows")],
             "to_arrange": sorted(text(a.get("what")) for a in items(data, "to_arrange")),
         }
+        if new_enough(data, (2, 2)):  # a small update (18.7 to 18.8) is fine, another main version needs a new yes
+            payload["stack"] = sorted([text(t.get("name")), text(t.get("layer")), "".join(re.findall(r"\d+", text(t.get("version")))[:1])] for t in tech_in_use(data))
         if items(data, "data_map"):
             payload["data_map"] = sorted([*(text(d.get(k)) for k in ("what", "home", "keep", "backup")), sorted([text(c.get("where")), text(c.get("max_age"))] for c in items(d, "copies"))] for d in items(data, "data_map"))
         if items(data, "rules"):
@@ -345,6 +355,49 @@ def rule_errors(data: dict[str, Any]) -> list[str]:
     ]
 
 
+def support_ended(name: str, version: str) -> str | None:
+    """The date security fixes stopped for this version, if our checked table knows it."""
+    try:
+        products = json.loads((SKILL_DIR / "kb" / "facts.json").read_text(encoding="utf-8")).get("products", [])
+    except (OSError, ValueError):
+        return None
+    plain = re.sub(r"[\s\d.]+$", "", name).lower()
+    numbers = re.search(r"\d+(?:\.\d+)*", version)
+    cycles = next((p["cycles"] for p in products if text(p.get("product")).lower() == plain and p.get("cycles")), [])
+    parts = numbers.group().split(".") if numbers else []
+    for size in range(min(len(parts), 3), 0, -1):
+        for c in cycles:
+            if text(c.get("cycle")) == ".".join(parts[:size]):
+                end = c.get("eol")
+                return text(end) if isinstance(end, str) and end <= datetime.date.today().isoformat() else "an earlier date" if end is True else None
+    return None
+
+
+def stack_errors(data: dict[str, Any]) -> list[str]:
+    """The whole stack is named, with versions that still get security fixes."""
+    errors, used, notes = [], set(), data.get("stack_notes") if isinstance(data.get("stack_notes"), dict) else {}
+    for t in tech_in_use(data):
+        name, layer, version = text(t.get("name")) or "?", text(t.get("layer")), text(t.get("version"))
+        used.add(layer)
+        if layer not in LAYERS:
+            errors.append(f"technology '{name}': 'layer' must be one of {', '.join(LAYERS)}")
+        if version.lower() == "service":
+            continue
+        if not re.search(r"\d", version):
+            errors.append(f"technology '{name}': 'version' needs the number you will use, looked up and not from memory (write 'service' for something an outside company runs)")
+            continue
+        if not text(t.get("supported_until")):
+            errors.append(f"technology '{name}': 'supported_until' is empty (the date security fixes end, or 'no date published')")
+        ended = support_ended(name, version)
+        if ended:
+            errors.append(f"technology '{name}': version {version} gets no security fixes since {ended}; choose a supported one")
+    needed = (["screens"] if (data.get("project") or {}).get("has_ui", True) else []) + ["app", "database"]
+    for layer in needed:
+        if layer not in used and not text(notes.get(layer)):
+            errors.append(f"technologies: nothing is chosen for '{layer}' ({LAYERS[layer]}). Add it, or say in stack_notes.{layer} why this project needs none")
+    return errors
+
+
 def plan_ready(data: dict[str, Any]) -> list[str]:
     errors = scope_ready(data) + not_objects(data, "technologies", "decisions", "to_arrange", "flows", "pages")
     page_ids = {text(p.get("id")) for p in items(data, "pages")}
@@ -370,6 +423,8 @@ def plan_ready(data: dict[str, Any]) -> list[str]:
 
     if new_enough(data):
         errors += data_map_errors(data) + rule_errors(data) + price_errors(data)
+    if new_enough(data, (2, 2)):
+        errors += stack_errors(data)
 
     server = data.get("server") or {}
     for field in ("where", "vcpu", "ram_gb", "disk_gb", "os"):
@@ -524,7 +579,8 @@ FIELDS = {
     "questions": f"decides: one or two of {', '.join(REQUIRED_TOPICS)}. status: open | answered | assumed. answer: full words, never just 'b'",
     "requirements": "source: user (then quote their words) | suggested. scope: in | later | out. Before STOP 2 add feature and pages (or no_page_reason)",
     "decisions": "door: one-way (hard to undo) | two-way. confirmed_by: a question id or 'plan'",
-    "technologies": "status: in-use | later (then add 'when'). proof_in_code is filled in step 3; for something outside the code write not_in_code_because",
+    "technologies": f"the whole stack, one line for each part. layer: {', '.join(LAYERS)}. Always name the UI framework (screens), backend (app) and database. version: the number to install, looked up (lookup_kb.py or the official site), or 'service' for something an outside company runs. supported_until: when its security fixes end, or 'no date published'. status: in-use | later (then add 'when'). proof_in_code is filled in step 3; for something outside the code write not_in_code_because",
+    "stack_notes": "only when a part is not needed: {layer: why}, for example {\"database\": \"nothing is stored\"}",
     "server": "the machine for the live system. Write 'managed by provider' where there is none. Rented: price_from = a real machine of this size, its price, where you read it",
     "cost": "own server: rent is 0, but list what it still costs",
     "to_arrange": "what the user must buy, register or prepare. [] only when there is nothing",
@@ -536,7 +592,7 @@ FIELDS = {
 }
 FIELD_GROUPS = {
     "scope": ("project", "users", "questions", "requirements"),
-    "plan": ("look", "data_map", "technologies", "decisions", "server", "cost", "to_arrange", "rules", "flows", "pages"),
+    "plan": ("look", "data_map", "technologies", "stack_notes", "decisions", "server", "cost", "to_arrange", "rules", "flows", "pages"),
     "build": ("technologies", "changes", "proofs", "waivers"),
 }
 

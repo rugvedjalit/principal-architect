@@ -1,15 +1,16 @@
 # KB: Hosting, Compute, Containers, IaC & CI/CD
 
-*Verified: `2026-12-30` | Use locally via `scripts/lookup_kb.py --domain hosting` — no web search needed.*
+*Official links, licences, releases and support dates are machine-checked by `scripts/refresh_kb.py` (dates in `kb/facts.json`). "Main use" and advice are our judgement.* 
+*Use locally via `scripts/lookup_kb.py --domain hosting` — no web search needed.*
 
 ## 1. Self-Hosted PaaS, Orchestrators & VPS Providers
 | Name | Type | Main Use | Open Source / Paid | License & Gotcha |
 |---|---|---|---|---|
 | **Coolify** | Self-Hosted PaaS | Heroku/Vercel-like git-push deploys, SSL & DBs on your own VPS | Open Source + Cloud | **Apache-2.0** (#1 OSS PaaS for budget-conscious small teams) |
-| **Dokploy** | Self-Hosted PaaS | Lightweight Docker/Compose PaaS with Traefik & backups | Open Source + Cloud | **Apache-2.0** (clean, fast alternative to Coolify) |
+| **Dokploy** | Self-Hosted PaaS | Lightweight Docker/Compose PaaS with Traefik & backups | Open Source + Cloud | **Apache-2.0** core; paid parts have another licence (light alternative to Coolify) |
 | **Kamal** | Zero-Downtime Docker Deploy | Direct SSH container deploys to any Linux VPS (no control plane) | Open Source | **MIT** (great simplicity; single-file config) |
 | **Docker Compose** | Local + Single-Node Runtime | Day-0 local dev parity & simple single-VPS deployments | Open Source | **Apache-2.0** (mandatory for Day-0 local DX) |
-| **k3s / HashiCorp Nomad** | Lightweight Cluster Orchestrator | Multi-node self-hosted container scheduling without full K8s bloat | Open Source | **Apache-2.0** (k3s) / **⚠️ BSL** (Nomad) |
+| **k3s / HashiCorp Nomad** | Lightweight Cluster Orchestrator | Multi-node self-hosted container scheduling without full K8s bloat | Open Source (k3s) + Source-Available (Nomad) | **Apache-2.0** (k3s) / **⚠️ BSL** (Nomad) |
 | **Hetzner Cloud / Bare Metal** | Low-Cost Cloud VPS | Best price-to-performance CPU/RAM & huge included bandwidth | Paid (Very Low) | EU/US/SG regions; unbeatable value for OSS self-hosting |
 | **DigitalOcean / Vultr / Linode** | Developer Cloud VPS | Simple VPS, managed DBs & predictable monthly pricing | Paid (Low–Med) | Easy UI; predictable egress pricing vs hyperscalers |
 

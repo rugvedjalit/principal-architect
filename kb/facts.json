@@ -1,6 +1,6 @@
 {
  "made_by": "scripts/refresh_kb.py",
- "generated": "2027-01-01",
+ "generated": "2027-01-02",
  "products": [
   {
    "row": "PostgreSQL",
@@ -1626,7 +1626,7 @@
      "cycle": "2.4",
      "latest": "2.4.14",
      "lts": false,
-     "eol": "2013-03-31",
+     "eol": "2016-03-31",
      "supported": false
     },
     {
@@ -1875,7 +1875,7 @@
    "eol_slug": "apache-couchdb",
    "licence": "Apache-2.0",
    "archived": false,
-   "last_commit": "2026-12-31",
+   "last_commit": "2027-01-01",
    "cycles": [
     {
      "cycle": "3.5",
@@ -2302,7 +2302,7 @@
    "eol_slug": "meilisearch",
    "licence": "NOASSERTION",
    "archived": false,
-   "last_commit": "2026-12-29",
+   "last_commit": "2027-01-01",
    "latest_release": "v1.60.2",
    "released_on": "2026-12-17",
    "cycles": [
@@ -2968,7 +2968,7 @@
    "eol_slug": null,
    "licence": "Apache-2.0",
    "archived": false,
-   "last_commit": "2026-12-31",
+   "last_commit": "2027-01-01",
    "latest_release": "v3.0.8",
    "released_on": "2026-12-16"
   },
@@ -3012,7 +3012,7 @@
    "licence": "Apache-2.0",
    "archived": false,
    "last_commit": "2027-01-01",
-   "latest_release": "v26.3.90.4-lts",
+   "latest_release": "v26.8.83.3-lts",
    "released_on": "2027-01-01",
    "cycles": [
     {
@@ -3031,7 +3031,7 @@
     },
     {
      "cycle": "26.10",
-     "latest": "26.10.44.6",
+     "latest": "26.10.45.5",
      "lts": false,
      "eol": false,
      "supported": true
@@ -3339,8 +3339,8 @@
    "licence": "GPL-3.0",
    "archived": false,
    "last_commit": "2026-12-10",
-   "latest_release": "3.2.0-alpha08",
-   "released_on": "2017-04-11",
+   "latest_release": "3.1.0",
+   "released_on": "2016-12-13",
    "cycles": [
     {
      "cycle": "2026.11",
@@ -3890,9 +3890,7 @@
    "eol_slug": null,
    "licence": "Apache-2.0",
    "archived": false,
-   "last_commit": "2026-11-23",
-   "latest_release": "PG18/v1.8.0-rc0",
-   "released_on": "2026-07-09"
+   "last_commit": "2026-11-23"
   },
   {
    "row": "KurrentDB (EventStoreDB) / immudb",
@@ -4028,15 +4026,13 @@
    "pricing_url": null,
    "price_text": null,
    "price_checked_on": null,
+   "stopped": "the free edition is archived; use SeaweedFS, Garage or Cloudflare R2",
    "eol_slug": null,
    "licence": "AGPL-3.0",
    "archived": true,
    "last_commit": "2026-04-24",
    "latest_release": "RELEASE.2025-10-15T17-29-55Z",
-   "released_on": "2025-10-16",
-   "problems": [
-    "repository is archived: the project has stopped or moved"
-   ]
+   "released_on": "2025-10-16"
   },
   {
    "row": "Valkey",
@@ -6507,7 +6503,7 @@
    "eol_slug": null,
    "licence": "BSD-3-Clause",
    "archived": false,
-   "last_commit": "2026-12-28",
+   "last_commit": "2027-01-01",
    "latest_release": "v1.106.7",
    "released_on": "2026-12-16"
   },
@@ -6613,7 +6609,7 @@
    "eol_slug": "istio",
    "licence": "Apache-2.0",
    "archived": false,
-   "last_commit": "2026-12-31",
+   "last_commit": "2027-01-01",
    "latest_release": "1.32.2",
    "released_on": "2026-12-17",
    "cycles": [
@@ -6878,8 +6874,8 @@
    "licence": "MIT",
    "archived": false,
    "last_commit": "2027-01-01",
-   "latest_release": "vrs1.5.10",
-   "released_on": "2027-01-01"
+   "latest_release": "v6.9.13",
+   "released_on": "2026-12-31"
   },
   {
    "row": "Celery / Dramatiq / Sidekiq",
@@ -7547,7 +7543,7 @@
    "eol_slug": null,
    "licence": "MIT",
    "archived": false,
-   "last_commit": "2026-12-31",
+   "last_commit": "2027-01-01",
    "latest_release": "v1.33.0",
    "released_on": "2026-12-17"
   },
@@ -7651,10 +7647,7 @@
    "archived": false,
    "last_commit": "2026-12-18",
    "latest_release": "socket.io@4.8.4",
-   "released_on": "2026-09-25",
-   "problems": [
-    "site does not open (no answer): https://socket.io"
-   ]
+   "released_on": "2026-09-25"
   },
   {
    "row": "Socket.IO / Soketi",
@@ -10689,7 +10682,7 @@
    "eol_slug": null,
    "licence": "Apache-2.0",
    "archived": false,
-   "last_commit": "2026-12-31",
+   "last_commit": "2027-01-01",
    "latest_release": "v1.58.0",
    "released_on": "2026-12-14"
   },
@@ -10779,7 +10772,7 @@
    "eol_slug": null,
    "licence": "NOASSERTION",
    "archived": false,
-   "last_commit": "2026-12-31",
+   "last_commit": "2027-01-01",
    "latest_release": "v0.167.32",
    "released_on": "2026-12-28"
   },
@@ -10909,7 +10902,7 @@
    "eol_slug": "grafana",
    "licence": "AGPL-3.0",
    "archived": false,
-   "last_commit": "2026-12-31",
+   "last_commit": "2027-01-01",
    "latest_release": "v13.4.1",
    "released_on": "2026-12-22",
    "cycles": [
@@ -11783,7 +11776,7 @@
    "eol_slug": null,
    "licence": "NOASSERTION",
    "archived": false,
-   "last_commit": "2026-12-31",
+   "last_commit": "2027-01-01",
    "latest_release": "@arizeai/phoenix-cli@1.29.0",
    "released_on": "2026-12-30"
   },
@@ -11903,8 +11896,8 @@
    "licence": "NOASSERTION",
    "archived": false,
    "last_commit": "2027-01-01",
-   "latest_release": "v27.0.0-alpha.0.6.0",
-   "released_on": "2026-12-30",
+   "latest_release": "v26.15.1",
+   "released_on": "2026-12-17",
    "cycles": [
     {
      "cycle": "26",
@@ -13035,11 +13028,18 @@
    "released_on": "2026-12-24",
    "cycles": [
     {
-     "cycle": "1.100",
-     "latest": "1.100.1",
+     "cycle": "1.101",
+     "latest": "1.101.0",
      "lts": false,
      "eol": false,
      "supported": true
+    },
+    {
+     "cycle": "1.100",
+     "latest": "1.100.1",
+     "lts": false,
+     "eol": "2026-12-24",
+     "supported": false
     },
     {
      "cycle": "1.99",
@@ -13552,7 +13552,7 @@
    "eol_slug": "django",
    "licence": "BSD-3-Clause",
    "archived": false,
-   "last_commit": "2026-12-31",
+   "last_commit": "2027-01-01",
    "cycles": [
     {
      "cycle": "6.1",
@@ -13812,7 +13812,7 @@
    "eol_slug": null,
    "licence": "MIT",
    "archived": false,
-   "last_commit": "2026-12-28",
+   "last_commit": "2027-01-01",
    "latest_release": "v5.12.10",
    "released_on": "2026-12-18"
   },
@@ -14208,7 +14208,7 @@
    "eol_slug": "dotnet",
    "licence": "MIT",
    "archived": false,
-   "last_commit": "2026-12-31",
+   "last_commit": "2027-01-01",
    "latest_release": "v10.0.16",
    "released_on": "2026-12-08",
    "cycles": [
@@ -14457,7 +14457,7 @@
    "cycles": [
     {
      "cycle": "3.5",
-     "latest": "3.5.48",
+     "latest": "3.5.49",
      "lts": false,
      "eol": false,
      "supported": true
@@ -14967,9 +14967,7 @@
    "eol_slug": null,
    "licence": "BSD-3-Clause",
    "archived": false,
-   "last_commit": "2026-12-31",
-   "latest_release": "3.19.0-0.1.pre",
-   "released_on": "2024-01-11"
+   "last_commit": "2026-12-31"
   },
   {
    "row": "React Native (Expo)",
@@ -15353,8 +15351,8 @@
    "licence": "Apache-2.0",
    "archived": false,
    "last_commit": "2027-01-01",
-   "latest_release": "tauri-driver-v3.0.0-alpha.2",
-   "released_on": "2026-12-13"
+   "latest_release": "tauri-v2.13.1",
+   "released_on": "2026-12-12"
   },
   {
    "row": "Electron",
@@ -15368,7 +15366,7 @@
    "eol_slug": "electron",
    "licence": "MIT",
    "archived": false,
-   "last_commit": "2026-12-31",
+   "last_commit": "2027-01-01",
    "latest_release": "v45.8.3",
    "released_on": "2026-12-30",
    "cycles": [
@@ -15767,6 +15765,9 @@
      "eol": "2022-02-16",
      "supported": false
     }
+   ],
+   "problems": [
+    "pricing_url does not open (404): https://strapi.io/pricing-self-hosted"
    ]
   },
   {
@@ -18176,7 +18177,7 @@
    "eol_slug": null,
    "licence": "BSD-2-Clause",
    "archived": false,
-   "last_commit": "2026-12-31",
+   "last_commit": "2027-01-01",
    "latest_release": "v0.20.0",
    "released_on": "2026-11-19"
   },
@@ -18208,7 +18209,7 @@
    "eol_slug": null,
    "licence": "NOASSERTION",
    "archived": false,
-   "last_commit": "2026-12-31",
+   "last_commit": "2027-01-01",
    "latest_release": "release/2.60.2",
    "released_on": "2026-12-21"
   },
@@ -18381,7 +18382,7 @@
    "eol_slug": null,
    "licence": "BSD-3-Clause",
    "archived": false,
-   "last_commit": "2026-12-28",
+   "last_commit": "2027-01-01",
    "latest_release": "v1.106.7",
    "released_on": "2026-12-16"
   },
@@ -18518,7 +18519,7 @@
    "eol_slug": "zabbix",
    "licence": "AGPL-3.0",
    "archived": false,
-   "last_commit": "2026-12-30",
+   "last_commit": "2027-01-01",
    "cycles": [
     {
      "cycle": "8.0",
@@ -18861,7 +18862,7 @@
    "eol_slug": null,
    "licence": "Apache-2.0",
    "archived": false,
-   "last_commit": "2026-12-31",
+   "last_commit": "2027-01-01",
    "latest_release": "v0.35.6",
    "released_on": "2026-11-28"
   },
@@ -18974,7 +18975,7 @@
    "eol_slug": null,
    "licence": "BSD-3-Clause",
    "archived": false,
-   "last_commit": "2026-12-31",
+   "last_commit": "2027-01-01",
    "latest_release": "v70.0",
    "released_on": "2026-09-08"
   },
@@ -19084,7 +19085,7 @@
    "eol_slug": null,
    "licence": "AGPL-3.0",
    "archived": false,
-   "last_commit": "2026-12-31",
+   "last_commit": "2027-01-01",
    "latest_release": "2.3",
    "released_on": "2026-12-18"
   },
@@ -19144,8 +19145,8 @@
    "licence": "Apache-2.0",
    "archived": false,
    "last_commit": "2027-01-01",
-   "latest_release": "5.5.6",
-   "released_on": "2026-12-19"
+   "latest_release": "5.5.7",
+   "released_on": "2027-01-01"
   },
   {
    "row": "Tesseract / OCRmyPDF",
@@ -19343,7 +19344,7 @@
    "eol_slug": null,
    "licence": "AGPL-3.0",
    "archived": false,
-   "last_commit": "2026-12-24",
+   "last_commit": "2027-01-01",
    "latest_release": "v2.23.1",
    "released_on": "2026-12-14"
   },
@@ -19502,7 +19503,7 @@
    "eol_slug": null,
    "licence": "MIT",
    "archived": false,
-   "last_commit": "2026-12-31",
+   "last_commit": "2027-01-01",
    "latest_release": "uppy@6.0.10",
    "released_on": "2026-12-24"
   },
@@ -19742,7 +19743,7 @@
    "eol_slug": null,
    "licence": "Apache-2.0",
    "archived": false,
-   "last_commit": "2026-12-29",
+   "last_commit": "2027-01-01",
    "latest_release": "martin-v2.1.0",
    "released_on": "2026-12-07"
   },
@@ -19852,7 +19853,7 @@
    "eol_slug": null,
    "licence": "BSD-2-Clause",
    "archived": false,
-   "last_commit": "2026-12-29",
+   "last_commit": "2027-01-01",
    "latest_release": "v1.9.4",
    "released_on": "2023-05-18"
   },
@@ -20138,7 +20139,7 @@
    "eol_slug": null,
    "licence": "Apache-2.0",
    "archived": false,
-   "last_commit": "2026-12-31",
+   "last_commit": "2027-01-01",
    "latest_release": "v6.18.1",
    "released_on": "2026-12-03"
   },
@@ -20388,7 +20389,7 @@
    "eol_slug": null,
    "licence": "AGPL-3.0",
    "archived": false,
-   "last_commit": "2026-12-31"
+   "last_commit": "2027-01-01"
   },
   {
    "row": "Modbus",
@@ -20424,7 +20425,7 @@
    "eol_slug": null,
    "licence": "EPL-2.0",
    "archived": false,
-   "last_commit": "2026-12-31",
+   "last_commit": "2027-01-01",
    "latest_release": "v1.2.1",
    "released_on": "2026-12-30"
   },
@@ -20456,7 +20457,7 @@
    "eol_slug": null,
    "licence": "LGPL-3.0",
    "archived": false,
-   "last_commit": "2026-12-31",
+   "last_commit": "2027-01-01",
    "latest_release": "v3.0.1",
    "released_on": "2026-12-23"
   },
@@ -21105,7 +21106,7 @@
    "eol_slug": null,
    "licence": "GPL-3.0",
    "archived": false,
-   "last_commit": "2026-12-31",
+   "last_commit": "2027-01-01",
    "latest_release": "v16.14.0",
    "released_on": "2026-12-31"
   },
@@ -21181,8 +21182,8 @@
    "licence": "AGPL-3.0",
    "archived": false,
    "last_commit": "2026-12-31",
-   "latest_release": "v3.0.0-beta.2",
-   "released_on": "2026-10-19"
+   "latest_release": "v0.2.2",
+   "released_on": "2026-07-13"
   },
   {
    "row": "Petpooja",
@@ -21458,6 +21459,3528 @@
    "last_commit": "2027-01-01",
    "latest_release": "v1.5.3",
    "released_on": "2026-12-21"
+  },
+  {
+   "row": "Bun",
+   "product": "Bun",
+   "kb_file": "languages-frameworks.md",
+   "site": "https://bun.com",
+   "repo": "oven-sh/bun",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": "bun",
+   "licence": "NOASSERTION",
+   "archived": false,
+   "last_commit": "2027-01-01",
+   "latest_release": "bun-v1.5.0",
+   "released_on": "2026-12-18",
+   "cycles": [
+    {
+     "cycle": "1",
+     "latest": "1.5.0",
+     "lts": false,
+     "eol": false,
+     "supported": true
+    }
+   ]
+  },
+  {
+   "row": "Deno",
+   "product": "Deno",
+   "kb_file": "languages-frameworks.md",
+   "site": "https://deno.com",
+   "repo": "denoland/deno",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "stopped": "its makers end development one year after 2026-10-09",
+   "eol_slug": "deno",
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2026-12-30",
+   "latest_release": "v2.9.10",
+   "released_on": "2026-12-22",
+   "cycles": [
+    {
+     "cycle": "2.9",
+     "latest": "2.9.10",
+     "lts": false,
+     "eol": false,
+     "supported": true
+    },
+    {
+     "cycle": "2.8",
+     "latest": "2.8.3",
+     "lts": false,
+     "eol": "2026-06-25",
+     "supported": false
+    },
+    {
+     "cycle": "2.7",
+     "latest": "2.7.14",
+     "lts": false,
+     "eol": "2026-05-22",
+     "supported": false
+    },
+    {
+     "cycle": "2.6",
+     "latest": "2.6.10",
+     "lts": false,
+     "eol": "2026-02-25",
+     "supported": false
+    },
+    {
+     "cycle": "2.5",
+     "latest": "2.5.7",
+     "lts": true,
+     "eol": "2026-04-30",
+     "supported": false
+    },
+    {
+     "cycle": "2.4",
+     "latest": "2.4.5",
+     "lts": false,
+     "eol": "2025-09-10",
+     "supported": false
+    },
+    {
+     "cycle": "2.3",
+     "latest": "2.3.7",
+     "lts": false,
+     "eol": "2025-07-01",
+     "supported": false
+    },
+    {
+     "cycle": "2.2",
+     "latest": "2.2.15",
+     "lts": true,
+     "eol": "2025-10-31",
+     "supported": false
+    },
+    {
+     "cycle": "2.1",
+     "latest": "2.1.14",
+     "lts": true,
+     "eol": "2025-04-30",
+     "supported": false
+    },
+    {
+     "cycle": "2.0",
+     "latest": "2.0.6",
+     "lts": false,
+     "eol": "2024-11-21",
+     "supported": false
+    },
+    {
+     "cycle": "1",
+     "latest": "1.46.3",
+     "lts": false,
+     "eol": "2024-10-09",
+     "supported": false
+    }
+   ]
+  },
+  {
+   "row": "Hono",
+   "product": "Hono",
+   "kb_file": "server-frameworks.md",
+   "site": "https://hono.dev",
+   "repo": "honojs/hono",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2027-01-01",
+   "latest_release": "v5.0.8",
+   "released_on": "2027-01-01"
+  },
+  {
+   "row": "Elysia",
+   "product": "Elysia",
+   "kb_file": "server-frameworks.md",
+   "site": "https://elysiajs.com",
+   "repo": "elysiajs/elysia",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2027-01-01",
+   "latest_release": "1.4.34",
+   "released_on": "2026-12-19"
+  },
+  {
+   "row": "Koa",
+   "product": "Koa",
+   "kb_file": "server-frameworks.md",
+   "site": "https://koajs.com",
+   "repo": "koajs/koa",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2027-01-01",
+   "latest_release": "v3.3.1",
+   "released_on": "2026-12-17"
+  },
+  {
+   "row": "hapi",
+   "product": "hapi",
+   "kb_file": "server-frameworks.md",
+   "site": "https://hapi.dev",
+   "repo": "hapijs/hapi",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "NOASSERTION",
+   "archived": false,
+   "last_commit": "2026-12-21"
+  },
+  {
+   "row": "AdonisJS",
+   "product": "AdonisJS",
+   "kb_file": "server-frameworks.md",
+   "site": "https://adonisjs.com",
+   "repo": "adonisjs/core",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2026-12-30",
+   "latest_release": "v7.7.3",
+   "released_on": "2026-12-30"
+  },
+  {
+   "row": "Restify",
+   "product": "Restify",
+   "kb_file": "server-frameworks.md",
+   "site": "http://restify.com",
+   "repo": "restify/node-restify",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2026-10-23",
+   "latest_release": "v12.1.0",
+   "released_on": "2026-10-22"
+  },
+  {
+   "row": "Polka",
+   "product": "Polka",
+   "kb_file": "server-frameworks.md",
+   "site": "https://github.com/lukeed/polka",
+   "repo": "lukeed/polka",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2025-04-09",
+   "latest_release": "v0.5.0",
+   "released_on": "2018-09-18"
+  },
+  {
+   "row": "Nitro",
+   "product": "Nitro",
+   "kb_file": "server-frameworks.md",
+   "site": "https://nitro.build",
+   "repo": "nitrojs/nitro",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "NOASSERTION",
+   "archived": false,
+   "last_commit": "2026-12-30",
+   "latest_release": "v3.0.26123000",
+   "released_on": "2026-12-30"
+  },
+  {
+   "row": "H3",
+   "product": "H3",
+   "kb_file": "server-frameworks.md",
+   "site": "https://h3.dev",
+   "repo": "h3js/h3",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2026-12-18",
+   "latest_release": "v2.1.2",
+   "released_on": "2026-12-18"
+  },
+  {
+   "row": "Sails.js",
+   "product": "Sails.js",
+   "kb_file": "server-frameworks.md",
+   "site": "https://sailsjs.com",
+   "repo": "balderdashy/sails",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2026-05-27",
+   "latest_release": "v1.5.11",
+   "released_on": "2024-05-24"
+  },
+  {
+   "row": "FeathersJS",
+   "product": "FeathersJS",
+   "kb_file": "server-frameworks.md",
+   "site": "https://feathersjs.com",
+   "repo": "feathersjs/feathers",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2027-01-01",
+   "latest_release": "v5.1.0",
+   "released_on": "2026-12-30"
+  },
+  {
+   "row": "LoopBack",
+   "product": "LoopBack",
+   "kb_file": "server-frameworks.md",
+   "site": "https://loopback.io",
+   "repo": "loopbackio/loopback-next",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "NOASSERTION",
+   "archived": false,
+   "last_commit": "2027-01-01"
+  },
+  {
+   "row": "Moleculer",
+   "product": "Moleculer",
+   "kb_file": "server-frameworks.md",
+   "site": "https://moleculer.services",
+   "repo": "moleculerjs/moleculer",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2026-12-08",
+   "latest_release": "v0.15.2",
+   "released_on": "2026-08-29"
+  },
+  {
+   "row": "Ts.ED",
+   "product": "Ts.ED",
+   "kb_file": "server-frameworks.md",
+   "site": "https://tsed.dev",
+   "repo": "tsedio/tsed",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2027-01-01",
+   "latest_release": "v8.54.2",
+   "released_on": "2027-01-01"
+  },
+  {
+   "row": "Midway",
+   "product": "Midway",
+   "kb_file": "server-frameworks.md",
+   "site": "https://www.midwayjs.org",
+   "repo": "midwayjs/midway",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2027-01-01",
+   "latest_release": "v4.3.0",
+   "released_on": "2026-12-29"
+  },
+  {
+   "row": "Egg.js",
+   "product": "Egg.js",
+   "kb_file": "server-frameworks.md",
+   "site": "https://eggjs.org",
+   "repo": "eggjs/egg",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2027-01-01",
+   "latest_release": "v4.3.1",
+   "released_on": "2026-12-29"
+  },
+  {
+   "row": "Total.js",
+   "product": "Total.js",
+   "kb_file": "server-frameworks.md",
+   "site": "https://www.totaljs.com",
+   "repo": "totaljs/framework5",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "NOASSERTION",
+   "archived": false,
+   "last_commit": "2026-12-24"
+  },
+  {
+   "row": "RedwoodJS (GraphQL)",
+   "product": "RedwoodJS (GraphQL)",
+   "kb_file": "server-frameworks.md",
+   "site": "https://docs.redwoodjs.com",
+   "repo": "redwoodjs/graphql",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2027-01-01",
+   "latest_release": "v8.9.0",
+   "released_on": "2025-10-21"
+  },
+  {
+   "row": "RedwoodSDK",
+   "product": "RedwoodSDK",
+   "kb_file": "server-frameworks.md",
+   "site": "https://rwsdk.com",
+   "repo": "redwoodjs/sdk",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2026-12-20",
+   "latest_release": "v1.7.8",
+   "released_on": "2026-12-20"
+  },
+  {
+   "row": "Encore",
+   "product": "Encore",
+   "kb_file": "server-frameworks.md",
+   "site": "https://encore.dev",
+   "repo": "encoredev/encore",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MPL-2.0",
+   "archived": false,
+   "last_commit": "2026-12-31",
+   "latest_release": "v2.0.6",
+   "released_on": "2026-12-09"
+  },
+  {
+   "row": "Fresh",
+   "product": "Fresh",
+   "kb_file": "server-frameworks.md",
+   "site": "https://usefresh.dev",
+   "repo": "freshframework/fresh",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "stopped": "built for Deno, whose development is ending",
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2026-10-17",
+   "latest_release": "2.3.3",
+   "released_on": "2026-04-28"
+  },
+  {
+   "row": "Oak",
+   "product": "Oak",
+   "kb_file": "server-frameworks.md",
+   "site": "https://oakserver.org",
+   "repo": "oakserver/oak",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "stopped": "no fixes any more, not even for security",
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": true,
+   "last_commit": "2026-11-02"
+  },
+  {
+   "row": "Aleph.js",
+   "product": "Aleph.js",
+   "kb_file": "server-frameworks.md",
+   "site": "https://github.com/alephjs/aleph.js",
+   "repo": "alephjs/aleph.js",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "stopped": "no longer maintained",
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": true,
+   "last_commit": "2025-07-06",
+   "latest_release": "v0.2.28",
+   "released_on": "2021-01-11"
+  },
+  {
+   "row": "uWebSockets.js",
+   "product": "uWebSockets.js",
+   "kb_file": "server-frameworks.md",
+   "site": "https://github.com/uNetworking/uWebSockets.js",
+   "repo": "uNetworking/uWebSockets.js",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "Apache-2.0",
+   "archived": false,
+   "last_commit": "2026-11-24",
+   "latest_release": "v20.72.0",
+   "released_on": "2026-11-24"
+  },
+  {
+   "row": "HyperExpress",
+   "product": "HyperExpress",
+   "kb_file": "server-frameworks.md",
+   "site": "https://github.com/kartikk221/hyper-express",
+   "repo": "kartikk221/hyper-express",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2026-07-27",
+   "latest_release": "7.0.2",
+   "released_on": "2026-07-27"
+  },
+  {
+   "row": "tinyhttp",
+   "product": "tinyhttp",
+   "kb_file": "server-frameworks.md",
+   "site": "https://tinyhttp.v1rtl.site",
+   "repo": "tinyhttp/tinyhttp",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2026-12-25",
+   "latest_release": "@tinyhttp/app@3.0.22",
+   "released_on": "2026-12-14"
+  },
+  {
+   "row": "tRPC",
+   "product": "tRPC",
+   "kb_file": "server-frameworks.md",
+   "site": "https://trpc.io",
+   "repo": "trpc/trpc",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2027-01-01",
+   "latest_release": "v11.37.2",
+   "released_on": "2026-12-18"
+  },
+  {
+   "row": "oRPC",
+   "product": "oRPC",
+   "kb_file": "server-frameworks.md",
+   "site": "https://orpc.dev",
+   "repo": "middleapi/orpc",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2026-12-31",
+   "latest_release": "v2.0.1",
+   "released_on": "2026-12-31"
+  },
+  {
+   "row": "Apollo Server",
+   "product": "Apollo Server",
+   "kb_file": "server-frameworks.md",
+   "site": "https://www.apollographql.com/docs/apollo-server",
+   "repo": "apollographql/apollo-server",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2027-01-01",
+   "latest_release": "@apollo/server@6.0.1",
+   "released_on": "2026-12-17"
+  },
+  {
+   "row": "GraphQL Yoga",
+   "product": "GraphQL Yoga",
+   "kb_file": "server-frameworks.md",
+   "site": "https://the-guild.dev/graphql/yoga-server",
+   "repo": "graphql-hive/graphql-yoga",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2027-01-01",
+   "latest_release": "graphql-yoga@6.2.1",
+   "released_on": "2026-12-23"
+  },
+  {
+   "row": "Meteor",
+   "product": "Meteor",
+   "kb_file": "server-frameworks.md",
+   "site": "https://www.meteor.com",
+   "repo": "meteor/meteor",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "NOASSERTION",
+   "archived": false,
+   "last_commit": "2026-12-30",
+   "latest_release": "release/METEOR@3.6.4",
+   "released_on": "2026-12-18"
+  },
+  {
+   "row": "Rakkas",
+   "product": "Rakkas",
+   "kb_file": "server-frameworks.md",
+   "site": "https://rakkasjs.org",
+   "repo": "rakkasjs/rakkasjs",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "stopped": "no release since 2022",
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2026-12-30",
+   "latest_release": "v0.6.3",
+   "released_on": "2022-11-02"
+  },
+  {
+   "row": "Flask",
+   "product": "Flask",
+   "kb_file": "server-frameworks.md",
+   "site": "https://flask.palletsprojects.com",
+   "repo": "pallets/flask",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "BSD-3-Clause",
+   "archived": false,
+   "last_commit": "2026-10-30",
+   "latest_release": "3.1.3",
+   "released_on": "2026-02-19"
+  },
+  {
+   "row": "Django REST Framework",
+   "product": "Django REST Framework",
+   "kb_file": "server-frameworks.md",
+   "site": "https://www.django-rest-framework.org",
+   "repo": "encode/django-rest-framework",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "NOASSERTION",
+   "archived": false,
+   "last_commit": "2026-12-30",
+   "latest_release": "3.18.3",
+   "released_on": "2026-10-06"
+  },
+  {
+   "row": "Django Ninja",
+   "product": "Django Ninja",
+   "kb_file": "server-frameworks.md",
+   "site": "https://django-ninja.dev",
+   "repo": "vitalik/django-ninja",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2026-12-18",
+   "latest_release": "v1.8.0",
+   "released_on": "2026-11-08"
+  },
+  {
+   "row": "Litestar",
+   "product": "Litestar",
+   "kb_file": "server-frameworks.md",
+   "site": "https://litestar.dev",
+   "repo": "litestar-org/litestar",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2027-01-01",
+   "latest_release": "v2.25.0",
+   "released_on": "2026-10-18"
+  },
+  {
+   "row": "Starlette",
+   "product": "Starlette",
+   "kb_file": "server-frameworks.md",
+   "site": "https://starlette.dev",
+   "repo": "Kludex/starlette",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "BSD-3-Clause",
+   "archived": false,
+   "last_commit": "2027-01-01",
+   "latest_release": "1.11.2",
+   "released_on": "2026-12-19"
+  },
+  {
+   "row": "Sanic",
+   "product": "Sanic",
+   "kb_file": "server-frameworks.md",
+   "site": "https://sanic.dev",
+   "repo": "sanic-org/sanic",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2027-01-01",
+   "latest_release": "v25.12.1",
+   "released_on": "2026-05-31"
+  },
+  {
+   "row": "Falcon",
+   "product": "Falcon",
+   "kb_file": "server-frameworks.md",
+   "site": "https://falcon.readthedocs.io",
+   "repo": "falconry/falcon",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "Apache-2.0",
+   "archived": false,
+   "last_commit": "2026-12-29",
+   "latest_release": "4.4.0",
+   "released_on": "2026-09-30"
+  },
+  {
+   "row": "BlackSheep",
+   "product": "BlackSheep",
+   "kb_file": "server-frameworks.md",
+   "site": "https://www.neoteroi.dev/blacksheep/",
+   "repo": "Neoteroi/BlackSheep",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2026-12-31",
+   "latest_release": "v2.7.1",
+   "released_on": "2026-12-31"
+  },
+  {
+   "row": "Quart",
+   "product": "Quart",
+   "kb_file": "server-frameworks.md",
+   "site": "https://quart.palletsprojects.com",
+   "repo": "pallets/quart",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2026-12-23",
+   "latest_release": "0.23.1",
+   "released_on": "2026-09-12"
+  },
+  {
+   "row": "aiohttp",
+   "product": "aiohttp",
+   "kb_file": "server-frameworks.md",
+   "site": "https://docs.aiohttp.org",
+   "repo": "aio-libs/aiohttp",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "Apache-2.0",
+   "archived": false,
+   "last_commit": "2026-12-31",
+   "latest_release": "v3.14.5",
+   "released_on": "2026-10-11"
+  },
+  {
+   "row": "Tornado",
+   "product": "Tornado",
+   "kb_file": "server-frameworks.md",
+   "site": "https://www.tornadoweb.org",
+   "repo": "tornadoweb/tornado",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "Apache-2.0",
+   "archived": false,
+   "last_commit": "2027-01-01"
+  },
+  {
+   "row": "Pyramid",
+   "product": "Pyramid",
+   "kb_file": "server-frameworks.md",
+   "site": "https://trypyramid.com",
+   "repo": "Pylons/pyramid",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "NOASSERTION",
+   "archived": false,
+   "last_commit": "2026-12-14"
+  },
+  {
+   "row": "Bottle",
+   "product": "Bottle",
+   "kb_file": "server-frameworks.md",
+   "site": "https://bottlepy.org",
+   "repo": "bottlepy/bottle",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2026-12-29",
+   "latest_release": "0.13.5",
+   "released_on": "2026-11-28"
+  },
+  {
+   "row": "Robyn",
+   "product": "Robyn",
+   "kb_file": "server-frameworks.md",
+   "site": "https://robyn.tech",
+   "repo": "sparckles/Robyn",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "BSD-2-Clause",
+   "archived": false,
+   "last_commit": "2026-12-21",
+   "latest_release": "v0.88.0",
+   "released_on": "2026-06-25"
+  },
+  {
+   "row": "Frappe Framework",
+   "product": "Frappe Framework",
+   "kb_file": "server-frameworks.md",
+   "site": "https://frappe.io/framework",
+   "repo": "frappe/frappe",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2027-01-01",
+   "latest_release": "v15.133.1",
+   "released_on": "2026-12-30"
+  },
+  {
+   "row": "Symfony",
+   "product": "Symfony",
+   "kb_file": "server-frameworks.md",
+   "site": "https://symfony.com",
+   "repo": "symfony/symfony",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": "symfony",
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2027-01-01",
+   "latest_release": "v8.2.3",
+   "released_on": "2026-12-30",
+   "cycles": [
+    {
+     "cycle": "8.2",
+     "latest": "8.2.3",
+     "lts": false,
+     "eol": "2027-07-31",
+     "supported": true
+    },
+    {
+     "cycle": "8.1",
+     "latest": "8.1.16",
+     "lts": false,
+     "eol": "2027-01-31",
+     "supported": true
+    },
+    {
+     "cycle": "8.0",
+     "latest": "8.0.16",
+     "lts": false,
+     "eol": "2026-07-31",
+     "supported": false
+    },
+    {
+     "cycle": "7.4",
+     "latest": "7.4.28",
+     "lts": true,
+     "eol": "2029-11-30",
+     "supported": true
+    },
+    {
+     "cycle": "7.3",
+     "latest": "7.3.11",
+     "lts": false,
+     "eol": "2026-01-31",
+     "supported": false
+    },
+    {
+     "cycle": "7.2",
+     "latest": "7.2.9",
+     "lts": false,
+     "eol": "2025-07-31",
+     "supported": false
+    },
+    {
+     "cycle": "7.1",
+     "latest": "7.1.11",
+     "lts": false,
+     "eol": "2025-01-31",
+     "supported": false
+    },
+    {
+     "cycle": "7.0",
+     "latest": "7.0.10",
+     "lts": false,
+     "eol": "2024-07-31",
+     "supported": false
+    },
+    {
+     "cycle": "6.4",
+     "latest": "6.4.53",
+     "lts": true,
+     "eol": "2027-11-30",
+     "supported": true
+    },
+    {
+     "cycle": "6.3",
+     "latest": "6.3.12",
+     "lts": false,
+     "eol": "2024-01-31",
+     "supported": false
+    },
+    {
+     "cycle": "6.2",
+     "latest": "6.2.14",
+     "lts": false,
+     "eol": "2023-07-31",
+     "supported": false
+    },
+    {
+     "cycle": "6.1",
+     "latest": "6.1.12",
+     "lts": false,
+     "eol": "2023-01-31",
+     "supported": false
+    },
+    {
+     "cycle": "6.0",
+     "latest": "6.0.20",
+     "lts": false,
+     "eol": "2023-01-31",
+     "supported": false
+    },
+    {
+     "cycle": "5.4",
+     "latest": "5.4.59",
+     "lts": true,
+     "eol": "2029-02-28",
+     "supported": true
+    },
+    {
+     "cycle": "5.3",
+     "latest": "5.3.16",
+     "lts": false,
+     "eol": "2022-01-01",
+     "supported": false
+    },
+    {
+     "cycle": "5.2",
+     "latest": "5.2.14",
+     "lts": false,
+     "eol": "2021-07-21",
+     "supported": false
+    },
+    {
+     "cycle": "5.1",
+     "latest": "5.1.11",
+     "lts": false,
+     "eol": "2021-01-21",
+     "supported": false
+    },
+    {
+     "cycle": "5.0",
+     "latest": "5.0.11",
+     "lts": false,
+     "eol": "2020-07-21",
+     "supported": false
+    },
+    {
+     "cycle": "4.4",
+     "latest": "4.4.51",
+     "lts": true,
+     "eol": "2023-11-21",
+     "supported": false
+    },
+    {
+     "cycle": "4.3",
+     "latest": "4.3.11",
+     "lts": false,
+     "eol": "2020-07-01",
+     "supported": false
+    },
+    {
+     "cycle": "4.2",
+     "latest": "4.2.12",
+     "lts": false,
+     "eol": "2020-01-01",
+     "supported": false
+    },
+    {
+     "cycle": "4.1",
+     "latest": "4.1.13",
+     "lts": false,
+     "eol": "2019-07-01",
+     "supported": false
+    },
+    {
+     "cycle": "4.0",
+     "latest": "4.0.15",
+     "lts": false,
+     "eol": "2019-01-01",
+     "supported": false
+    },
+    {
+     "cycle": "3.4",
+     "latest": "3.4.49",
+     "lts": true,
+     "eol": "2021-11-01",
+     "supported": false
+    },
+    {
+     "cycle": "3.3",
+     "latest": "3.3.18",
+     "lts": false,
+     "eol": "2018-07-01",
+     "supported": false
+    },
+    {
+     "cycle": "3.2",
+     "latest": "3.2.14",
+     "lts": false,
+     "eol": "2018-01-01",
+     "supported": false
+    },
+    {
+     "cycle": "3.1",
+     "latest": "3.1.10",
+     "lts": false,
+     "eol": "2017-07-01",
+     "supported": false
+    },
+    {
+     "cycle": "3.0",
+     "latest": "3.0.9",
+     "lts": false,
+     "eol": "2017-01-01",
+     "supported": false
+    },
+    {
+     "cycle": "2.8",
+     "latest": "2.8.52",
+     "lts": true,
+     "eol": "2019-11-01",
+     "supported": false
+    },
+    {
+     "cycle": "2.7",
+     "latest": "2.7.52",
+     "lts": true,
+     "eol": "2019-05-01",
+     "supported": false
+    },
+    {
+     "cycle": "2.3",
+     "latest": "2.3.42",
+     "lts": true,
+     "eol": "2017-05-01",
+     "supported": false
+    }
+   ]
+  },
+  {
+   "row": "Slim",
+   "product": "Slim",
+   "kb_file": "server-frameworks.md",
+   "site": "https://www.slimframework.com",
+   "repo": "slimphp/Slim",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2026-12-30",
+   "latest_release": "4.16.3",
+   "released_on": "2026-12-21"
+  },
+  {
+   "row": "CodeIgniter",
+   "product": "CodeIgniter",
+   "kb_file": "server-frameworks.md",
+   "site": "https://codeigniter.com",
+   "repo": "codeigniter4/CodeIgniter4",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2027-01-01",
+   "latest_release": "v4.7.7",
+   "released_on": "2026-12-06"
+  },
+  {
+   "row": "CakePHP",
+   "product": "CakePHP",
+   "kb_file": "server-frameworks.md",
+   "site": "https://cakephp.org",
+   "repo": "cakephp/cakephp",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": "cakephp",
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2027-01-01",
+   "latest_release": "5.4.6",
+   "released_on": "2026-12-20",
+   "cycles": [
+    {
+     "cycle": "5.4",
+     "latest": "5.4.6",
+     "lts": false,
+     "eol": false,
+     "supported": true
+    },
+    {
+     "cycle": "5.3",
+     "latest": "5.3.10",
+     "lts": false,
+     "eol": false,
+     "supported": true
+    },
+    {
+     "cycle": "5.2",
+     "latest": "5.2.18",
+     "lts": false,
+     "eol": false,
+     "supported": true
+    },
+    {
+     "cycle": "4.6",
+     "latest": "4.6.8",
+     "lts": false,
+     "eol": false,
+     "supported": true
+    },
+    {
+     "cycle": "5.1",
+     "latest": "5.1.10",
+     "lts": false,
+     "eol": "2026-07-19",
+     "supported": false
+    },
+    {
+     "cycle": "4.5",
+     "latest": "4.5.12",
+     "lts": false,
+     "eol": "2026-09-09",
+     "supported": false
+    },
+    {
+     "cycle": "5.0",
+     "latest": "5.0.11",
+     "lts": false,
+     "eol": "2026-01-09",
+     "supported": false
+    },
+    {
+     "cycle": "4.4",
+     "latest": "4.4.18",
+     "lts": false,
+     "eol": "2026-09-09",
+     "supported": false
+    },
+    {
+     "cycle": "4.3",
+     "latest": "4.3.11",
+     "lts": false,
+     "eol": "2026-09-09",
+     "supported": false
+    },
+    {
+     "cycle": "3.10",
+     "latest": "3.10.5",
+     "lts": false,
+     "eol": "2022-12-15",
+     "supported": false
+    },
+    {
+     "cycle": "4.2",
+     "latest": "4.2.12",
+     "lts": false,
+     "eol": "2023-10-14",
+     "supported": false
+    },
+    {
+     "cycle": "4.1",
+     "latest": "4.1.7",
+     "lts": false,
+     "eol": true,
+     "supported": false
+    },
+    {
+     "cycle": "3.9",
+     "latest": "3.9.10",
+     "lts": false,
+     "eol": true,
+     "supported": false
+    },
+    {
+     "cycle": "4.0",
+     "latest": "4.0.10",
+     "lts": false,
+     "eol": true,
+     "supported": false
+    },
+    {
+     "cycle": "3.8",
+     "latest": "3.8.13",
+     "lts": false,
+     "eol": true,
+     "supported": false
+    },
+    {
+     "cycle": "3.7",
+     "latest": "3.7.9",
+     "lts": false,
+     "eol": true,
+     "supported": false
+    },
+    {
+     "cycle": "3.6",
+     "latest": "3.6.15",
+     "lts": false,
+     "eol": true,
+     "supported": false
+    },
+    {
+     "cycle": "3.5",
+     "latest": "3.5.18",
+     "lts": false,
+     "eol": true,
+     "supported": false
+    },
+    {
+     "cycle": "2.10",
+     "latest": "2.10.24",
+     "lts": false,
+     "eol": "2021-06-15",
+     "supported": false
+    },
+    {
+     "cycle": "3.4",
+     "latest": "3.4.14",
+     "lts": false,
+     "eol": true,
+     "supported": false
+    },
+    {
+     "cycle": "2.9",
+     "latest": "2.9.9",
+     "lts": false,
+     "eol": true,
+     "supported": false
+    },
+    {
+     "cycle": "3.3",
+     "latest": "3.3.16",
+     "lts": false,
+     "eol": true,
+     "supported": false
+    },
+    {
+     "cycle": "2.8",
+     "latest": "2.8.9",
+     "lts": false,
+     "eol": true,
+     "supported": false
+    },
+    {
+     "cycle": "3.2",
+     "latest": "3.2.14",
+     "lts": false,
+     "eol": true,
+     "supported": false
+    },
+    {
+     "cycle": "3.1",
+     "latest": "3.1.14",
+     "lts": false,
+     "eol": "2017-02-13",
+     "supported": false
+    },
+    {
+     "cycle": "2.7",
+     "latest": "2.7.11",
+     "lts": false,
+     "eol": true,
+     "supported": false
+    },
+    {
+     "cycle": "3.0",
+     "latest": "3.0.19",
+     "lts": false,
+     "eol": true,
+     "supported": false
+    },
+    {
+     "cycle": "2.6",
+     "latest": "2.6.13",
+     "lts": false,
+     "eol": true,
+     "supported": false
+    },
+    {
+     "cycle": "2.5",
+     "latest": "2.5.9",
+     "lts": false,
+     "eol": true,
+     "supported": false
+    },
+    {
+     "cycle": "2.4",
+     "latest": "2.4.10",
+     "lts": false,
+     "eol": true,
+     "supported": false
+    },
+    {
+     "cycle": "2.3",
+     "latest": "2.3.10",
+     "lts": false,
+     "eol": true,
+     "supported": false
+    },
+    {
+     "cycle": "2.2",
+     "latest": "2.2.9",
+     "lts": false,
+     "eol": true,
+     "supported": false
+    },
+    {
+     "cycle": "2.1",
+     "latest": "2.1.5",
+     "lts": false,
+     "eol": true,
+     "supported": false
+    },
+    {
+     "cycle": "2.0",
+     "latest": "2.0.6",
+     "lts": false,
+     "eol": true,
+     "supported": false
+    },
+    {
+     "cycle": "1.3",
+     "latest": "1.3.21",
+     "lts": false,
+     "eol": "2015-11-01",
+     "supported": false
+    }
+   ]
+  },
+  {
+   "row": "Yii 2",
+   "product": "Yii 2",
+   "kb_file": "server-frameworks.md",
+   "site": "https://www.yiiframework.com",
+   "repo": "yiisoft/yii2",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "BSD-3-Clause",
+   "archived": false,
+   "last_commit": "2026-12-31",
+   "latest_release": "2.0.56",
+   "released_on": "2026-12-18"
+  },
+  {
+   "row": "API Platform",
+   "product": "API Platform",
+   "kb_file": "server-frameworks.md",
+   "site": "https://api-platform.com",
+   "repo": "api-platform/core",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2027-01-01",
+   "latest_release": "v5.1.1",
+   "released_on": "2026-12-28"
+  },
+  {
+   "row": "Phalcon",
+   "product": "Phalcon",
+   "kb_file": "server-frameworks.md",
+   "site": "https://phalcon.io",
+   "repo": "phalcon/cphalcon",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "BSD-3-Clause",
+   "archived": false,
+   "last_commit": "2027-01-01",
+   "latest_release": "v5.25.0",
+   "released_on": "2026-12-25"
+  },
+  {
+   "row": "Spiral",
+   "product": "Spiral",
+   "kb_file": "server-frameworks.md",
+   "site": "https://spiral.dev",
+   "repo": "spiral/framework",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2027-01-01",
+   "latest_release": "3.19.0",
+   "released_on": "2026-11-30"
+  },
+  {
+   "row": "Hyperf",
+   "product": "Hyperf",
+   "kb_file": "server-frameworks.md",
+   "site": "https://hyperf.io",
+   "repo": "hyperf/hyperf",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2026-12-23",
+   "latest_release": "v3.2.8",
+   "released_on": "2026-12-10"
+  },
+  {
+   "row": "Lumen",
+   "product": "Lumen",
+   "kb_file": "server-frameworks.md",
+   "site": "https://lumen.laravel.com",
+   "repo": "laravel/lumen-framework",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "stopped": "archived; use Laravel",
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": true,
+   "last_commit": "2026-10-14",
+   "latest_release": "v11.2.0",
+   "released_on": "2024-12-10"
+  },
+  {
+   "row": "Laminas MVC",
+   "product": "Laminas MVC",
+   "kb_file": "server-frameworks.md",
+   "site": "https://docs.laminas.dev/laminas-mvc/",
+   "repo": "laminas/laminas-mvc",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "stopped": "security fixes only, then it ends; its makers say move to Mezzio",
+   "eol_slug": null,
+   "licence": "BSD-3-Clause",
+   "archived": false,
+   "last_commit": "2026-11-21",
+   "latest_release": "3.8.0",
+   "released_on": "2024-11-21"
+  },
+  {
+   "row": "Quarkus",
+   "product": "Quarkus",
+   "kb_file": "server-frameworks.md",
+   "site": "https://quarkus.io",
+   "repo": "quarkusio/quarkus",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": "quarkus-framework",
+   "licence": "Apache-2.0",
+   "archived": false,
+   "last_commit": "2026-12-29",
+   "latest_release": "4.0.2.1",
+   "released_on": "2026-12-16",
+   "cycles": [
+    {
+     "cycle": "4.0",
+     "latest": "4.0.2.1",
+     "lts": false,
+     "eol": "2027-01-01",
+     "supported": false
+    },
+    {
+     "cycle": "3.40",
+     "latest": "3.40.2.1",
+     "lts": true,
+     "eol": "2027-09-30",
+     "supported": true
+    },
+    {
+     "cycle": "3.39",
+     "latest": "3.39.5",
+     "lts": false,
+     "eol": "2026-09-30",
+     "supported": false
+    },
+    {
+     "cycle": "3.38",
+     "latest": "3.38.3",
+     "lts": false,
+     "eol": "2026-08-27",
+     "supported": false
+    },
+    {
+     "cycle": "3.37",
+     "latest": "3.37.4",
+     "lts": false,
+     "eol": "2026-07-29",
+     "supported": false
+    },
+    {
+     "cycle": "3.36",
+     "latest": "3.36.3",
+     "lts": false,
+     "eol": "2026-06-24",
+     "supported": false
+    },
+    {
+     "cycle": "3.35",
+     "latest": "3.35.4",
+     "lts": false,
+     "eol": "2026-05-27",
+     "supported": false
+    },
+    {
+     "cycle": "3.34",
+     "latest": "3.34.7",
+     "lts": false,
+     "eol": "2026-05-01",
+     "supported": false
+    },
+    {
+     "cycle": "3.33",
+     "latest": "3.33.5.1",
+     "lts": true,
+     "eol": "2027-03-25",
+     "supported": true
+    },
+    {
+     "cycle": "3.32",
+     "latest": "3.32.4",
+     "lts": false,
+     "eol": "2026-03-25",
+     "supported": false
+    },
+    {
+     "cycle": "3.31",
+     "latest": "3.31.4",
+     "lts": false,
+     "eol": "2026-02-26",
+     "supported": false
+    },
+    {
+     "cycle": "3.30",
+     "latest": "3.30.8",
+     "lts": false,
+     "eol": "2026-01-28",
+     "supported": false
+    },
+    {
+     "cycle": "3.29",
+     "latest": "3.29.4",
+     "lts": false,
+     "eol": "2025-11-26",
+     "supported": false
+    },
+    {
+     "cycle": "3.28",
+     "latest": "3.28.5",
+     "lts": false,
+     "eol": "2025-10-29",
+     "supported": false
+    },
+    {
+     "cycle": "3.27",
+     "latest": "3.27.6.1",
+     "lts": true,
+     "eol": "2026-09-24",
+     "supported": false
+    },
+    {
+     "cycle": "3.26",
+     "latest": "3.26.4",
+     "lts": false,
+     "eol": "2025-09-24",
+     "supported": false
+    },
+    {
+     "cycle": "3.25",
+     "latest": "3.25.4",
+     "lts": false,
+     "eol": "2025-08-28",
+     "supported": false
+    },
+    {
+     "cycle": "3.24",
+     "latest": "3.24.5",
+     "lts": false,
+     "eol": "2025-07-30",
+     "supported": false
+    },
+    {
+     "cycle": "3.23",
+     "latest": "3.23.4",
+     "lts": false,
+     "eol": "2025-06-25",
+     "supported": false
+    },
+    {
+     "cycle": "3.22",
+     "latest": "3.22.3",
+     "lts": false,
+     "eol": "2025-05-28",
+     "supported": false
+    },
+    {
+     "cycle": "3.21",
+     "latest": "3.21.4",
+     "lts": false,
+     "eol": "2025-04-30",
+     "supported": false
+    },
+    {
+     "cycle": "3.20",
+     "latest": "3.20.6.2",
+     "lts": true,
+     "eol": "2026-03-28",
+     "supported": false
+    },
+    {
+     "cycle": "3.19",
+     "latest": "3.19.4",
+     "lts": false,
+     "eol": "2025-03-28",
+     "supported": false
+    },
+    {
+     "cycle": "3.18",
+     "latest": "3.18.4",
+     "lts": false,
+     "eol": "2025-02-26",
+     "supported": false
+    },
+    {
+     "cycle": "3.17",
+     "latest": "3.17.8",
+     "lts": false,
+     "eol": "2025-01-29",
+     "supported": false
+    },
+    {
+     "cycle": "3.16",
+     "latest": "3.16.4",
+     "lts": false,
+     "eol": "2024-11-27",
+     "supported": false
+    },
+    {
+     "cycle": "3.15",
+     "latest": "3.15.7",
+     "lts": true,
+     "eol": "2025-09-25",
+     "supported": false
+    },
+    {
+     "cycle": "3.14",
+     "latest": "3.14.4",
+     "lts": false,
+     "eol": "2024-09-25",
+     "supported": false
+    },
+    {
+     "cycle": "3.13",
+     "latest": "3.13.3",
+     "lts": false,
+     "eol": "2024-08-28",
+     "supported": false
+    },
+    {
+     "cycle": "3.12",
+     "latest": "3.12.3",
+     "lts": false,
+     "eol": "2024-07-31",
+     "supported": false
+    },
+    {
+     "cycle": "3.11",
+     "latest": "3.11.3",
+     "lts": false,
+     "eol": "2024-06-26",
+     "supported": false
+    },
+    {
+     "cycle": "3.10",
+     "latest": "3.10.2",
+     "lts": false,
+     "eol": "2024-05-29",
+     "supported": false
+    },
+    {
+     "cycle": "3.9",
+     "latest": "3.9.5",
+     "lts": false,
+     "eol": "2024-04-30",
+     "supported": false
+    },
+    {
+     "cycle": "3.8",
+     "latest": "3.8.6.1",
+     "lts": true,
+     "eol": "2025-02-28",
+     "supported": false
+    },
+    {
+     "cycle": "3.7",
+     "latest": "3.7.4",
+     "lts": false,
+     "eol": "2024-02-28",
+     "supported": false
+    },
+    {
+     "cycle": "3.6",
+     "latest": "3.6.9",
+     "lts": false,
+     "eol": "2024-01-31",
+     "supported": false
+    },
+    {
+     "cycle": "3.5",
+     "latest": "3.5.3",
+     "lts": false,
+     "eol": "2023-11-29",
+     "supported": false
+    },
+    {
+     "cycle": "3.4",
+     "latest": "3.4.3",
+     "lts": false,
+     "eol": "2023-10-25",
+     "supported": false
+    },
+    {
+     "cycle": "3.3",
+     "latest": "3.3.3",
+     "lts": false,
+     "eol": "2023-09-20",
+     "supported": false
+    },
+    {
+     "cycle": "3.2",
+     "latest": "3.2.12",
+     "lts": true,
+     "eol": "2024-07-05",
+     "supported": false
+    },
+    {
+     "cycle": "3.1",
+     "latest": "3.1.3",
+     "lts": false,
+     "eol": "2023-07-05",
+     "supported": false
+    },
+    {
+     "cycle": "3.0",
+     "latest": "3.0.4",
+     "lts": false,
+     "eol": "2023-05-31",
+     "supported": false
+    },
+    {
+     "cycle": "2.16",
+     "latest": "2.16.12",
+     "lts": false,
+     "eol": "2023-10-31",
+     "supported": false
+    },
+    {
+     "cycle": "2.15",
+     "latest": "2.15.3",
+     "lts": false,
+     "eol": "2023-01-25",
+     "supported": false
+    },
+    {
+     "cycle": "2.14",
+     "latest": "2.14.3",
+     "lts": false,
+     "eol": "2022-12-14",
+     "supported": false
+    },
+    {
+     "cycle": "2.13",
+     "latest": "2.13.9",
+     "lts": false,
+     "eol": "2022-11-07",
+     "supported": false
+    },
+    {
+     "cycle": "2.12",
+     "latest": "2.12.3",
+     "lts": false,
+     "eol": "2022-09-21",
+     "supported": false
+    },
+    {
+     "cycle": "2.11",
+     "latest": "2.11.3",
+     "lts": false,
+     "eol": "2022-08-24",
+     "supported": false
+    },
+    {
+     "cycle": "2.10",
+     "latest": "2.10.4",
+     "lts": false,
+     "eol": "2022-07-26",
+     "supported": false
+    },
+    {
+     "cycle": "2.9",
+     "latest": "2.9.2",
+     "lts": false,
+     "eol": "2022-06-15",
+     "supported": false
+    },
+    {
+     "cycle": "2.8",
+     "latest": "2.8.3",
+     "lts": false,
+     "eol": "2022-05-06",
+     "supported": false
+    },
+    {
+     "cycle": "2.7",
+     "latest": "2.7.7",
+     "lts": false,
+     "eol": "2022-05-30",
+     "supported": false
+    },
+    {
+     "cycle": "2.6",
+     "latest": "2.6.3",
+     "lts": false,
+     "eol": "2022-01-26",
+     "supported": false
+    },
+    {
+     "cycle": "2.5",
+     "latest": "2.5.4",
+     "lts": false,
+     "eol": "2021-12-17",
+     "supported": false
+    },
+    {
+     "cycle": "2.4",
+     "latest": "2.4.2",
+     "lts": false,
+     "eol": "2021-11-17",
+     "supported": false
+    },
+    {
+     "cycle": "2.3",
+     "latest": "2.3.1",
+     "lts": false,
+     "eol": "2021-10-20",
+     "supported": false
+    },
+    {
+     "cycle": "2.2",
+     "latest": "2.2.5",
+     "lts": false,
+     "eol": "2021-12-21",
+     "supported": false
+    },
+    {
+     "cycle": "2.1",
+     "latest": "2.1.4",
+     "lts": false,
+     "eol": "2021-08-26",
+     "supported": false
+    },
+    {
+     "cycle": "2.0",
+     "latest": "2.0.3",
+     "lts": false,
+     "eol": "2021-07-22",
+     "supported": false
+    },
+    {
+     "cycle": "1",
+     "latest": "1.13.7",
+     "lts": false,
+     "eol": "2021-06-23",
+     "supported": false
+    },
+    {
+     "cycle": "0",
+     "latest": "0.28.1",
+     "lts": false,
+     "eol": "2019-11-25",
+     "supported": false
+    }
+   ]
+  },
+  {
+   "row": "Micronaut",
+   "product": "Micronaut",
+   "kb_file": "server-frameworks.md",
+   "site": "https://micronaut.io",
+   "repo": "micronaut-projects/micronaut-core",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": "micronaut",
+   "licence": "Apache-2.0",
+   "archived": false,
+   "last_commit": "2027-01-01",
+   "latest_release": "v5.3.4",
+   "released_on": "2027-01-01",
+   "cycles": [
+    {
+     "cycle": "5",
+     "latest": "5.3.3",
+     "lts": false,
+     "eol": false,
+     "supported": true
+    },
+    {
+     "cycle": "4",
+     "latest": "4.10.38",
+     "lts": false,
+     "eol": false,
+     "supported": true
+    },
+    {
+     "cycle": "3",
+     "latest": "3.11.0",
+     "lts": false,
+     "eol": false,
+     "supported": true
+    },
+    {
+     "cycle": "2",
+     "latest": "2.5.13",
+     "lts": false,
+     "eol": "2023-03-01",
+     "supported": false
+    },
+    {
+     "cycle": "1",
+     "latest": "1.3.7",
+     "lts": false,
+     "eol": "2021-12-31",
+     "supported": false
+    }
+   ]
+  },
+  {
+   "row": "Ktor",
+   "product": "Ktor",
+   "kb_file": "server-frameworks.md",
+   "site": "https://ktor.io",
+   "repo": "ktorio/ktor",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "Apache-2.0",
+   "archived": false,
+   "last_commit": "2026-12-29",
+   "latest_release": "3.6.3",
+   "released_on": "2026-12-17"
+  },
+  {
+   "row": "Javalin",
+   "product": "Javalin",
+   "kb_file": "server-frameworks.md",
+   "site": "https://javalin.io",
+   "repo": "javalin/javalin",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "Apache-2.0",
+   "archived": false,
+   "last_commit": "2027-01-01",
+   "latest_release": "javalin-parent-7.3.0",
+   "released_on": "2026-11-23"
+  },
+  {
+   "row": "Vert.x",
+   "product": "Vert.x",
+   "kb_file": "server-frameworks.md",
+   "site": "https://vertx.io",
+   "repo": "eclipse-vertx/vert.x",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "NOASSERTION",
+   "archived": false,
+   "last_commit": "2027-01-01"
+  },
+  {
+   "row": "Helidon",
+   "product": "Helidon",
+   "kb_file": "server-frameworks.md",
+   "site": "https://helidon.io",
+   "repo": "helidon-io/helidon",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "Apache-2.0",
+   "archived": false,
+   "last_commit": "2026-12-22",
+   "latest_release": "27.0.3",
+   "released_on": "2026-12-16"
+  },
+  {
+   "row": "Dropwizard",
+   "product": "Dropwizard",
+   "kb_file": "server-frameworks.md",
+   "site": "https://www.dropwizard.io",
+   "repo": "dropwizard/dropwizard",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": "dropwizard",
+   "licence": "Apache-2.0",
+   "archived": false,
+   "last_commit": "2026-12-30",
+   "latest_release": "v5.0.3",
+   "released_on": "2026-12-23",
+   "cycles": [
+    {
+     "cycle": "5.0",
+     "latest": "5.0.3",
+     "lts": false,
+     "eol": false,
+     "supported": true
+    },
+    {
+     "cycle": "4.0",
+     "latest": "4.0.17",
+     "lts": false,
+     "eol": "2026-01-31",
+     "supported": false
+    },
+    {
+     "cycle": "3.0",
+     "latest": "3.0.17",
+     "lts": false,
+     "eol": "2026-01-31",
+     "supported": false
+    },
+    {
+     "cycle": "2.1",
+     "latest": "2.1.12",
+     "lts": false,
+     "eol": "2024-01-31",
+     "supported": false
+    },
+    {
+     "cycle": "2.0",
+     "latest": "2.0.35",
+     "lts": false,
+     "eol": "2023-01-31",
+     "supported": false
+    },
+    {
+     "cycle": "1.3",
+     "latest": "1.3.29",
+     "lts": false,
+     "eol": "2020-12-31",
+     "supported": false
+    },
+    {
+     "cycle": "1.2",
+     "latest": "1.2.9",
+     "lts": false,
+     "eol": true,
+     "supported": false
+    },
+    {
+     "cycle": "1.1",
+     "latest": "1.1.8",
+     "lts": false,
+     "eol": true,
+     "supported": false
+    },
+    {
+     "cycle": "1.0",
+     "latest": "1.0.9",
+     "lts": false,
+     "eol": true,
+     "supported": false
+    }
+   ]
+  },
+  {
+   "row": "Jooby",
+   "product": "Jooby",
+   "kb_file": "server-frameworks.md",
+   "site": "https://jooby.io",
+   "repo": "jooby-project/jooby",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "Apache-2.0",
+   "archived": false,
+   "last_commit": "2027-01-01",
+   "latest_release": "v4.7.0",
+   "released_on": "2026-12-21"
+  },
+  {
+   "row": "http4k",
+   "product": "http4k",
+   "kb_file": "server-frameworks.md",
+   "site": "https://www.http4k.org",
+   "repo": "http4k/http4k",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "NOASSERTION",
+   "archived": false,
+   "last_commit": "2027-01-01",
+   "latest_release": "6.61.0.0",
+   "released_on": "2026-09-29"
+  },
+  {
+   "row": "Play Framework",
+   "product": "Play Framework",
+   "kb_file": "server-frameworks.md",
+   "site": "https://www.playframework.com",
+   "repo": "playframework/playframework",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "Apache-2.0",
+   "archived": false,
+   "last_commit": "2026-12-28",
+   "latest_release": "3.0.12",
+   "released_on": "2026-09-30"
+  },
+  {
+   "row": "Grails",
+   "product": "Grails",
+   "kb_file": "server-frameworks.md",
+   "site": "https://grails.apache.org",
+   "repo": "apache/grails-core",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": "grails",
+   "licence": "Apache-2.0",
+   "archived": false,
+   "last_commit": "2027-01-01",
+   "latest_release": "v8.1.1",
+   "released_on": "2026-12-17",
+   "cycles": [
+    {
+     "cycle": "8.1",
+     "latest": "8.1.1",
+     "lts": false,
+     "eol": false,
+     "supported": true
+    },
+    {
+     "cycle": "8.0",
+     "latest": "8.0.2",
+     "lts": false,
+     "eol": false,
+     "supported": true
+    },
+    {
+     "cycle": "7",
+     "latest": "7.2.5",
+     "lts": false,
+     "eol": false,
+     "supported": true
+    },
+    {
+     "cycle": "6",
+     "latest": "6.2.3",
+     "lts": false,
+     "eol": "2025-10-19",
+     "supported": false
+    },
+    {
+     "cycle": "5",
+     "latest": "5.3.6",
+     "lts": false,
+     "eol": "2025-01-09",
+     "supported": false
+    },
+    {
+     "cycle": "4",
+     "latest": "4.1.4",
+     "lts": false,
+     "eol": "2023-03-31",
+     "supported": false
+    },
+    {
+     "cycle": "3",
+     "latest": "3.3.18",
+     "lts": false,
+     "eol": "2021-09-30",
+     "supported": false
+    },
+    {
+     "cycle": "2",
+     "latest": "2.6.1",
+     "lts": false,
+     "eol": "2021-06-30",
+     "supported": false
+    },
+    {
+     "cycle": "1",
+     "latest": "1.3.9",
+     "lts": false,
+     "eol": "2012-05-01",
+     "supported": false
+    }
+   ]
+  },
+  {
+   "row": "Apache Pekko HTTP",
+   "product": "Apache Pekko HTTP",
+   "kb_file": "server-frameworks.md",
+   "site": "https://pekko.apache.org",
+   "repo": "apache/pekko-http",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "Apache-2.0",
+   "archived": false,
+   "last_commit": "2027-01-01"
+  },
+  {
+   "row": "http4s",
+   "product": "http4s",
+   "kb_file": "server-frameworks.md",
+   "site": "https://http4s.org",
+   "repo": "http4s/http4s",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "Apache-2.0",
+   "archived": false,
+   "last_commit": "2026-12-29",
+   "latest_release": "v0.23.39",
+   "released_on": "2026-11-18"
+  },
+  {
+   "row": "ZIO HTTP",
+   "product": "ZIO HTTP",
+   "kb_file": "server-frameworks.md",
+   "site": "https://ziohttp.com",
+   "repo": "zio/zio-http",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "Apache-2.0",
+   "archived": false,
+   "last_commit": "2027-01-01",
+   "latest_release": "v3.12.1",
+   "released_on": "2026-12-19"
+  },
+  {
+   "row": "Spark (Java)",
+   "product": "Spark (Java)",
+   "kb_file": "server-frameworks.md",
+   "site": "https://github.com/perwendel/spark",
+   "repo": "perwendel/spark",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "stopped": "no change since 2022",
+   "eol_slug": null,
+   "licence": "Apache-2.0",
+   "archived": false,
+   "last_commit": "2023-10-08"
+  },
+  {
+   "row": "Go standard library (net/http)",
+   "product": "Go standard library (net/http)",
+   "kb_file": "server-frameworks.md",
+   "site": "https://pkg.go.dev/net/http",
+   "repo": "golang/go",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": "go",
+   "licence": "BSD-3-Clause",
+   "archived": false,
+   "last_commit": "2026-12-31",
+   "cycles": [
+    {
+     "cycle": "1.27",
+     "latest": "1.27.5",
+     "lts": false,
+     "eol": false,
+     "supported": true
+    },
+    {
+     "cycle": "1.26",
+     "latest": "1.26.12",
+     "lts": false,
+     "eol": false,
+     "supported": true
+    },
+    {
+     "cycle": "1.25",
+     "latest": "1.25.14",
+     "lts": false,
+     "eol": "2026-08-19",
+     "supported": false
+    },
+    {
+     "cycle": "1.24",
+     "latest": "1.24.13",
+     "lts": false,
+     "eol": "2026-02-10",
+     "supported": false
+    },
+    {
+     "cycle": "1.23",
+     "latest": "1.23.12",
+     "lts": false,
+     "eol": "2025-08-12",
+     "supported": false
+    },
+    {
+     "cycle": "1.22",
+     "latest": "1.22.12",
+     "lts": false,
+     "eol": "2025-02-11",
+     "supported": false
+    },
+    {
+     "cycle": "1.21",
+     "latest": "1.21.13",
+     "lts": false,
+     "eol": "2024-08-13",
+     "supported": false
+    },
+    {
+     "cycle": "1.20",
+     "latest": "1.20.14",
+     "lts": false,
+     "eol": "2024-02-06",
+     "supported": false
+    },
+    {
+     "cycle": "1.19",
+     "latest": "1.19.13",
+     "lts": false,
+     "eol": "2023-09-06",
+     "supported": false
+    },
+    {
+     "cycle": "1.18",
+     "latest": "1.18.10",
+     "lts": false,
+     "eol": "2023-02-01",
+     "supported": false
+    },
+    {
+     "cycle": "1.17",
+     "latest": "1.17.13",
+     "lts": false,
+     "eol": "2022-08-02",
+     "supported": false
+    },
+    {
+     "cycle": "1.16",
+     "latest": "1.16.15",
+     "lts": false,
+     "eol": "2022-03-15",
+     "supported": false
+    },
+    {
+     "cycle": "1.15",
+     "latest": "1.15.15",
+     "lts": false,
+     "eol": "2021-08-16",
+     "supported": false
+    },
+    {
+     "cycle": "1.14",
+     "latest": "1.14.15",
+     "lts": false,
+     "eol": "2021-02-16",
+     "supported": false
+    },
+    {
+     "cycle": "1.13",
+     "latest": "1.13.15",
+     "lts": false,
+     "eol": "2020-08-11",
+     "supported": false
+    },
+    {
+     "cycle": "1.12",
+     "latest": "1.12.17",
+     "lts": false,
+     "eol": "2020-02-25",
+     "supported": false
+    },
+    {
+     "cycle": "1.11",
+     "latest": "1.11.13",
+     "lts": false,
+     "eol": "2019-09-03",
+     "supported": false
+    },
+    {
+     "cycle": "1.10",
+     "latest": "1.10.8",
+     "lts": false,
+     "eol": "2019-02-25",
+     "supported": false
+    },
+    {
+     "cycle": "1.9",
+     "latest": "1.9.7",
+     "lts": false,
+     "eol": "2018-08-24",
+     "supported": false
+    },
+    {
+     "cycle": "1.8",
+     "latest": "1.8.7",
+     "lts": false,
+     "eol": "2018-02-16",
+     "supported": false
+    },
+    {
+     "cycle": "1.7",
+     "latest": "1.7.6",
+     "lts": false,
+     "eol": "2017-08-24",
+     "supported": false
+    },
+    {
+     "cycle": "1.6",
+     "latest": "1.6.4",
+     "lts": false,
+     "eol": "2017-02-16",
+     "supported": false
+    },
+    {
+     "cycle": "1.5",
+     "latest": "1.5.4",
+     "lts": false,
+     "eol": "2016-08-15",
+     "supported": false
+    },
+    {
+     "cycle": "1.4",
+     "latest": "1.4.3",
+     "lts": false,
+     "eol": "2016-02-17",
+     "supported": false
+    },
+    {
+     "cycle": "1.3",
+     "latest": "1.3.3",
+     "lts": false,
+     "eol": "2015-08-19",
+     "supported": false
+    },
+    {
+     "cycle": "1.2",
+     "latest": "1.2.2",
+     "lts": false,
+     "eol": "2014-12-10",
+     "supported": false
+    }
+   ]
+  },
+  {
+   "row": "Gin",
+   "product": "Gin",
+   "kb_file": "server-frameworks.md",
+   "site": "https://gin-gonic.com",
+   "repo": "gin-gonic/gin",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2027-01-01",
+   "latest_release": "v1.13.0",
+   "released_on": "2026-12-26"
+  },
+  {
+   "row": "Echo",
+   "product": "Echo",
+   "kb_file": "server-frameworks.md",
+   "site": "https://echo.labstack.com",
+   "repo": "labstack/echo",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2026-12-20",
+   "latest_release": "v5.5.0",
+   "released_on": "2026-12-12"
+  },
+  {
+   "row": "Chi",
+   "product": "Chi",
+   "kb_file": "server-frameworks.md",
+   "site": "https://go-chi.io",
+   "repo": "go-chi/chi",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2026-12-07",
+   "latest_release": "v5.5.0",
+   "released_on": "2026-10-14"
+  },
+  {
+   "row": "Fiber",
+   "product": "Fiber",
+   "kb_file": "server-frameworks.md",
+   "site": "https://gofiber.io",
+   "repo": "gofiber/fiber",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2027-01-01",
+   "latest_release": "v3.8.0",
+   "released_on": "2026-12-14"
+  },
+  {
+   "row": "Huma",
+   "product": "Huma",
+   "kb_file": "server-frameworks.md",
+   "site": "https://huma.rocks",
+   "repo": "danielgtaylor/huma",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2026-12-22",
+   "latest_release": "v2.41.0",
+   "released_on": "2026-11-17"
+  },
+  {
+   "row": "Connect",
+   "product": "Connect",
+   "kb_file": "server-frameworks.md",
+   "site": "https://connectrpc.com",
+   "repo": "connectrpc/connect-go",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "Apache-2.0",
+   "archived": false,
+   "last_commit": "2026-12-28",
+   "latest_release": "v2.2.0",
+   "released_on": "2026-12-09"
+  },
+  {
+   "row": "go-zero",
+   "product": "go-zero",
+   "kb_file": "server-frameworks.md",
+   "site": "https://go-zero.dev",
+   "repo": "zeromicro/go-zero",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2027-01-01",
+   "latest_release": "v1.11.0",
+   "released_on": "2026-11-15"
+  },
+  {
+   "row": "Kratos",
+   "product": "Kratos",
+   "kb_file": "server-frameworks.md",
+   "site": "https://go-kratos.dev",
+   "repo": "go-kratos/kratos",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2027-01-01",
+   "latest_release": "v3.0.0",
+   "released_on": "2026-06-26"
+  },
+  {
+   "row": "Hertz",
+   "product": "Hertz",
+   "kb_file": "server-frameworks.md",
+   "site": "https://www.cloudwego.io",
+   "repo": "cloudwego/hertz",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "Apache-2.0",
+   "archived": false,
+   "last_commit": "2026-12-28",
+   "latest_release": "v0.10.6",
+   "released_on": "2026-08-06"
+  },
+  {
+   "row": "GoFrame",
+   "product": "GoFrame",
+   "kb_file": "server-frameworks.md",
+   "site": "https://goframe.org",
+   "repo": "gogf/gf",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2026-12-31",
+   "latest_release": "v2.10.7",
+   "released_on": "2026-12-07"
+  },
+  {
+   "row": "Beego",
+   "product": "Beego",
+   "kb_file": "server-frameworks.md",
+   "site": "https://github.com/beego/beego",
+   "repo": "beego/beego",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "NOASSERTION",
+   "archived": false,
+   "last_commit": "2026-12-31",
+   "latest_release": "v2.3.10",
+   "released_on": "2026-04-03"
+  },
+  {
+   "row": "Iris",
+   "product": "Iris",
+   "kb_file": "server-frameworks.md",
+   "site": "https://www.iris-go.com",
+   "repo": "kataras/iris",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "BSD-3-Clause",
+   "archived": false,
+   "last_commit": "2027-01-01",
+   "latest_release": "v14.0.1",
+   "released_on": "2026-11-13"
+  },
+  {
+   "row": "Buffalo",
+   "product": "Buffalo",
+   "kb_file": "server-frameworks.md",
+   "site": "https://gobuffalo.io",
+   "repo": "gobuffalo/buffalo",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2026-03-21",
+   "latest_release": "v1.1.4",
+   "released_on": "2026-03-20"
+  },
+  {
+   "row": "Gorilla mux",
+   "product": "Gorilla mux",
+   "kb_file": "server-frameworks.md",
+   "site": "https://gorilla.github.io",
+   "repo": "gorilla/mux",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "BSD-3-Clause",
+   "archived": false,
+   "last_commit": "2024-08-15",
+   "latest_release": "v1.8.1",
+   "released_on": "2023-11-05"
+  },
+  {
+   "row": "Revel",
+   "product": "Revel",
+   "kb_file": "server-frameworks.md",
+   "site": "https://revel.github.io",
+   "repo": "revel/revel",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "stopped": "no change since 2022",
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2023-10-28",
+   "latest_release": "v1.1.0",
+   "released_on": "2022-04-12"
+  },
+  {
+   "row": "PocketBase",
+   "product": "PocketBase",
+   "kb_file": "server-frameworks.md",
+   "site": "https://pocketbase.io",
+   "repo": null,
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null
+  },
+  {
+   "row": "Axum",
+   "product": "Axum",
+   "kb_file": "server-frameworks.md",
+   "site": "https://docs.rs/axum",
+   "repo": "tokio-rs/axum",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2027-01-01",
+   "latest_release": "axum-v0.8.9",
+   "released_on": "2026-04-14"
+  },
+  {
+   "row": "Actix Web",
+   "product": "Actix Web",
+   "kb_file": "server-frameworks.md",
+   "site": "https://actix.rs",
+   "repo": "actix/actix-web",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "Apache-2.0",
+   "archived": false,
+   "last_commit": "2026-12-31",
+   "latest_release": "actix-web-v4.25.2",
+   "released_on": "2026-12-29"
+  },
+  {
+   "row": "Loco",
+   "product": "Loco",
+   "kb_file": "server-frameworks.md",
+   "site": "https://loco.rs",
+   "repo": "loco-rs/loco",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "Apache-2.0",
+   "archived": false,
+   "last_commit": "2027-01-01",
+   "latest_release": "v1.3.1",
+   "released_on": "2026-11-06"
+  },
+  {
+   "row": "Rocket",
+   "product": "Rocket",
+   "kb_file": "server-frameworks.md",
+   "site": "https://rocket.rs",
+   "repo": "rwf2/Rocket",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "NOASSERTION",
+   "archived": false,
+   "last_commit": "2026-12-27",
+   "latest_release": "v0.5.5",
+   "released_on": "2026-12-27"
+  },
+  {
+   "row": "Salvo",
+   "product": "Salvo",
+   "kb_file": "server-frameworks.md",
+   "site": "https://salvo.rs",
+   "repo": "salvo-rs/salvo",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "Apache-2.0",
+   "archived": false,
+   "last_commit": "2027-01-01",
+   "latest_release": "v1.3.1",
+   "released_on": "2026-12-28"
+  },
+  {
+   "row": "Poem",
+   "product": "Poem",
+   "kb_file": "server-frameworks.md",
+   "site": "https://github.com/poem-web/poem",
+   "repo": "poem-web/poem",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "Apache-2.0",
+   "archived": false,
+   "last_commit": "2027-01-01"
+  },
+  {
+   "row": "ntex",
+   "product": "ntex",
+   "kb_file": "server-frameworks.md",
+   "site": "https://ntex.rs",
+   "repo": "ntex-rs/ntex",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "Apache-2.0",
+   "archived": false,
+   "last_commit": "2027-01-01",
+   "latest_release": "ntex-v4.13.5",
+   "released_on": "2026-12-29"
+  },
+  {
+   "row": "Warp",
+   "product": "Warp",
+   "kb_file": "server-frameworks.md",
+   "site": "https://github.com/seanmonstar/warp",
+   "repo": "seanmonstar/warp",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2026-12-29",
+   "latest_release": "v0.4.1",
+   "released_on": "2025-08-06"
+  },
+  {
+   "row": "Gotham",
+   "product": "Gotham",
+   "kb_file": "server-frameworks.md",
+   "site": "https://gotham.rs",
+   "repo": "gotham-rs/gotham",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "NOASSERTION",
+   "archived": false,
+   "last_commit": "2026-11-27",
+   "latest_release": "gotham-0.8.1",
+   "released_on": "2026-07-25"
+  },
+  {
+   "row": "Tide",
+   "product": "Tide",
+   "kb_file": "server-frameworks.md",
+   "site": "https://github.com/http-rs/tide",
+   "repo": "http-rs/tide",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "stopped": "no release since 2021",
+   "eol_slug": null,
+   "licence": "Apache-2.0",
+   "archived": false,
+   "last_commit": "2024-01-05",
+   "latest_release": "v0.16.0",
+   "released_on": "2021-01-29"
+  },
+  {
+   "row": "Sinatra",
+   "product": "Sinatra",
+   "kb_file": "server-frameworks.md",
+   "site": "https://sinatrarb.com",
+   "repo": "sinatra/sinatra",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2026-11-18"
+  },
+  {
+   "row": "Hanami",
+   "product": "Hanami",
+   "kb_file": "server-frameworks.md",
+   "site": "https://hanamirb.org",
+   "repo": "hanami/hanami",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2026-12-27",
+   "latest_release": "v3.1.0",
+   "released_on": "2026-12-21"
+  },
+  {
+   "row": "Roda",
+   "product": "Roda",
+   "kb_file": "server-frameworks.md",
+   "site": "https://roda.jeremyevans.net",
+   "repo": "jeremyevans/roda",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2027-01-01"
+  },
+  {
+   "row": "Grape",
+   "product": "Grape",
+   "kb_file": "server-frameworks.md",
+   "site": "https://www.ruby-grape.org",
+   "repo": "ruby-grape/grape",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2026-12-31",
+   "latest_release": "v4.3.1",
+   "released_on": "2026-12-22"
+  },
+  {
+   "row": "Padrino",
+   "product": "Padrino",
+   "kb_file": "server-frameworks.md",
+   "site": "https://padrinorb.com",
+   "repo": "padrino/padrino-framework",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2027-01-01"
+  },
+  {
+   "row": "FastEndpoints",
+   "product": "FastEndpoints",
+   "kb_file": "server-frameworks.md",
+   "site": "https://fast-endpoints.com",
+   "repo": "FastEndpoints/FastEndpoints",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2026-12-25",
+   "latest_release": "v9.0",
+   "released_on": "2026-11-11"
+  },
+  {
+   "row": "ABP Framework",
+   "product": "ABP Framework",
+   "kb_file": "server-frameworks.md",
+   "site": "https://abp.io",
+   "repo": "abpframework/abp",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "LGPL-3.0",
+   "archived": false,
+   "last_commit": "2027-01-01",
+   "latest_release": "11.0.2",
+   "released_on": "2026-12-30"
+  },
+  {
+   "row": "Giraffe",
+   "product": "Giraffe",
+   "kb_file": "server-frameworks.md",
+   "site": "https://giraffe.wiki",
+   "repo": "giraffe-fsharp/Giraffe",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "Apache-2.0",
+   "archived": false,
+   "last_commit": "2026-12-20",
+   "latest_release": "v8.4.1",
+   "released_on": "2026-12-20"
+  },
+  {
+   "row": "Vapor",
+   "product": "Vapor",
+   "kb_file": "server-frameworks.md",
+   "site": "https://vapor.codes",
+   "repo": "vapor/vapor",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2026-12-29",
+   "latest_release": "4.122.4",
+   "released_on": "2026-11-17"
+  },
+  {
+   "row": "Hummingbird",
+   "product": "Hummingbird",
+   "kb_file": "server-frameworks.md",
+   "site": "https://hummingbird.codes",
+   "repo": "hummingbird-project/hummingbird",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "Apache-2.0",
+   "archived": false,
+   "last_commit": "2027-01-01",
+   "latest_release": "2.30.0",
+   "released_on": "2026-12-24"
+  },
+  {
+   "row": "Serverpod",
+   "product": "Serverpod",
+   "kb_file": "server-frameworks.md",
+   "site": "https://serverpod.dev",
+   "repo": "serverpod/serverpod",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "SSPL-1.0 (server), BSD-3-Clause (client)",
+   "archived": false,
+   "last_commit": "2026-12-31"
+  },
+  {
+   "row": "Dart Frog",
+   "product": "Dart Frog",
+   "kb_file": "server-frameworks.md",
+   "site": "https://dart-frog.dev",
+   "repo": "dart-frog-dev/dart_frog",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2027-01-01",
+   "latest_release": "dart_frog-v1.2.8",
+   "released_on": "2026-11-23"
+  },
+  {
+   "row": "Shelf",
+   "product": "Shelf",
+   "kb_file": "server-frameworks.md",
+   "site": "https://pub.dev/packages/shelf",
+   "repo": "dart-lang/shelf",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "BSD-3-Clause",
+   "archived": false,
+   "last_commit": "2027-01-01",
+   "latest_release": "shelf-v1.4.3",
+   "released_on": "2026-10-16"
+  },
+  {
+   "row": "Phoenix",
+   "product": "Phoenix",
+   "kb_file": "server-frameworks.md",
+   "site": "https://www.phoenixframework.org",
+   "repo": "phoenixframework/phoenix",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": "phoenix-framework",
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2027-01-01",
+   "latest_release": "v1.8.19",
+   "released_on": "2026-12-14",
+   "cycles": [
+    {
+     "cycle": "1.8",
+     "latest": "1.8.19",
+     "lts": false,
+     "eol": false,
+     "supported": true
+    },
+    {
+     "cycle": "1.7",
+     "latest": "1.7.26",
+     "lts": false,
+     "eol": false,
+     "supported": true
+    },
+    {
+     "cycle": "1.6",
+     "latest": "1.6.19",
+     "lts": false,
+     "eol": false,
+     "supported": true
+    },
+    {
+     "cycle": "1.5",
+     "latest": "1.5.17",
+     "lts": false,
+     "eol": false,
+     "supported": true
+    },
+    {
+     "cycle": "1.4",
+     "latest": "1.4.18",
+     "lts": false,
+     "eol": "2025-08-05",
+     "supported": false
+    },
+    {
+     "cycle": "1.3",
+     "latest": "1.3.5",
+     "lts": false,
+     "eol": "2023-02-24",
+     "supported": false
+    },
+    {
+     "cycle": "1.2",
+     "latest": "1.2.5",
+     "lts": false,
+     "eol": "2017-07-28",
+     "supported": false
+    },
+    {
+     "cycle": "1.1",
+     "latest": "1.1.9",
+     "lts": false,
+     "eol": "2017-05-15",
+     "supported": false
+    },
+    {
+     "cycle": "1.0",
+     "latest": "1.0.6",
+     "lts": false,
+     "eol": "2017-03-14",
+     "supported": false
+    }
+   ]
+  },
+  {
+   "row": "Ash",
+   "product": "Ash",
+   "kb_file": "server-frameworks.md",
+   "site": "https://ash-hq.org",
+   "repo": "ash-project/ash",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": null,
+   "archived": false,
+   "last_commit": "2027-01-01",
+   "latest_release": "v3.43.2",
+   "released_on": "2026-12-29"
+  },
+  {
+   "row": "Plug",
+   "product": "Plug",
+   "kb_file": "server-frameworks.md",
+   "site": "https://hexdocs.pm/plug",
+   "repo": "elixir-plug/plug",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "NOASSERTION",
+   "archived": false,
+   "last_commit": "2026-12-22"
+  },
+  {
+   "row": "Cowboy",
+   "product": "Cowboy",
+   "kb_file": "server-frameworks.md",
+   "site": "https://ninenines.eu",
+   "repo": "ninenines/cowboy",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "ISC",
+   "archived": false,
+   "last_commit": "2026-12-31"
+  },
+  {
+   "row": "Wisp",
+   "product": "Wisp",
+   "kb_file": "server-frameworks.md",
+   "site": "https://gleam-wisp.github.io/wisp/",
+   "repo": "gleam-wisp/wisp",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "Apache-2.0",
+   "archived": false,
+   "last_commit": "2026-12-06",
+   "latest_release": "v2.2.2",
+   "released_on": "2026-03-27"
+  },
+  {
+   "row": "Drogon",
+   "product": "Drogon",
+   "kb_file": "server-frameworks.md",
+   "site": "https://github.com/drogonframework/drogon",
+   "repo": "drogonframework/drogon",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2026-12-22",
+   "latest_release": "v1.9.14",
+   "released_on": "2026-10-12"
+  },
+  {
+   "row": "userver",
+   "product": "userver",
+   "kb_file": "server-frameworks.md",
+   "site": "https://userver.tech",
+   "repo": "userver-framework/userver",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "Apache-2.0",
+   "archived": false,
+   "last_commit": "2026-12-31",
+   "latest_release": "v3.3",
+   "released_on": "2026-11-27"
+  },
+  {
+   "row": "Crow",
+   "product": "Crow",
+   "kb_file": "server-frameworks.md",
+   "site": "https://crowcpp.org",
+   "repo": "CrowCpp/Crow",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "NOASSERTION",
+   "archived": false,
+   "last_commit": "2026-12-31",
+   "latest_release": "v1.3.5",
+   "released_on": "2026-10-03"
+  },
+  {
+   "row": "cpp-httplib",
+   "product": "cpp-httplib",
+   "kb_file": "server-frameworks.md",
+   "site": "https://yhirose.github.io/cpp-httplib/",
+   "repo": "yhirose/cpp-httplib",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2027-01-01",
+   "latest_release": "v0.73.0",
+   "released_on": "2026-12-27"
+  },
+  {
+   "row": "Oat++",
+   "product": "Oat++",
+   "kb_file": "server-frameworks.md",
+   "site": "https://oatpp.io",
+   "repo": "oatpp/oatpp",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "Apache-2.0",
+   "archived": false,
+   "last_commit": "2025-11-12",
+   "latest_release": "1.3.1",
+   "released_on": "2024-12-01"
+  },
+  {
+   "row": "Pistache",
+   "product": "Pistache",
+   "kb_file": "server-frameworks.md",
+   "site": "https://pistacheio.github.io/pistache/",
+   "repo": "pistacheio/pistache",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "Apache-2.0",
+   "archived": false,
+   "last_commit": "2027-01-01",
+   "latest_release": "v0.4.25",
+   "released_on": "2024-12-21"
+  },
+  {
+   "row": "Ring",
+   "product": "Ring",
+   "kb_file": "server-frameworks.md",
+   "site": "https://github.com/ring-clojure/ring",
+   "repo": "ring-clojure/ring",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2026-11-10"
+  },
+  {
+   "row": "Reitit",
+   "product": "Reitit",
+   "kb_file": "server-frameworks.md",
+   "site": "https://cljdoc.org/d/metosin/reitit/",
+   "repo": "metosin/reitit",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "EPL-1.0",
+   "archived": false,
+   "last_commit": "2026-12-14",
+   "latest_release": "0.11.0",
+   "released_on": "2026-09-18"
+  },
+  {
+   "row": "Servant",
+   "product": "Servant",
+   "kb_file": "server-frameworks.md",
+   "site": "https://docs.servant.dev",
+   "repo": "haskell-servant/servant",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": null,
+   "archived": false,
+   "last_commit": "2026-12-30"
+  },
+  {
+   "row": "Yesod",
+   "product": "Yesod",
+   "kb_file": "server-frameworks.md",
+   "site": "https://www.yesodweb.com",
+   "repo": "yesodweb/yesod",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2026-12-21"
+  },
+  {
+   "row": "Dream",
+   "product": "Dream",
+   "kb_file": "server-frameworks.md",
+   "site": "https://camlworks.github.io/dream/",
+   "repo": "camlworks/dream",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2026-12-18",
+   "latest_release": "2.0.0",
+   "released_on": "2026-12-15"
+  },
+  {
+   "row": "Mojolicious",
+   "product": "Mojolicious",
+   "kb_file": "server-frameworks.md",
+   "site": "https://mojolicious.org",
+   "repo": "mojolicious/mojo",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "Artistic-2.0",
+   "archived": false,
+   "last_commit": "2026-12-30"
+  },
+  {
+   "row": "Kemal",
+   "product": "Kemal",
+   "kb_file": "server-frameworks.md",
+   "site": "https://kemalcr.com",
+   "repo": "kemalcr/kemal",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "MIT",
+   "archived": false,
+   "last_commit": "2026-12-31",
+   "latest_release": "v1.15.0",
+   "released_on": "2026-10-17"
+  },
+  {
+   "row": "OpenResty",
+   "product": "OpenResty",
+   "kb_file": "server-frameworks.md",
+   "site": "https://openresty.org",
+   "repo": "openresty/openresty",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "NOASSERTION",
+   "archived": false,
+   "last_commit": "2026-12-31",
+   "latest_release": "v1.31.11.1",
+   "released_on": "2026-12-31"
+  },
+  {
+   "row": "Plumber",
+   "product": "Plumber",
+   "kb_file": "server-frameworks.md",
+   "site": "https://www.rplumber.io",
+   "repo": "rstudio/plumber",
+   "pricing_url": null,
+   "price_text": null,
+   "price_checked_on": null,
+   "eol_slug": null,
+   "licence": "NOASSERTION",
+   "archived": false,
+   "last_commit": "2026-02-09",
+   "latest_release": "v1.3.3",
+   "released_on": "2026-02-09"
   }
  ]
 }

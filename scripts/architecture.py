@@ -14,6 +14,9 @@ WAITS = {"waits": "waits for the answer", "later": "does not wait"}
 # Parts of the stack that must be found again in the deep dive. Hosting, backup and tools are not inside the program.
 RUNNING = ("screens", "app", "database", "cache", "files", "login", "web", "services")
 MAX_DEPTH = 4
+# The whole system in one picture: where each part stands in it, and what it runs on.
+TIERS = {"client": "Devices", "edge": "Way in", "app": "Application", "async": "Background work", "data": "Data", "outside": "Outside services", "care": "Keeps it running"}
+PLACES = {"device": "Device of a person", "computer": "Own computer", "cloud": "Rented server or cloud", "network": "Private network", "container": "Container", "company": "Run by another company"}
 
 text, items = tracker.text, tracker.items
 
@@ -34,6 +37,85 @@ def above(parents: dict[str, str], pid: str) -> list[str]:
 
 def related(parents: dict[str, str], a: str, b: str) -> bool:
     return a in above(parents, b) or b in above(parents, a)
+
+
+def top_parts(data: dict[str, Any]) -> list[dict[str, Any]]:
+    return [p for p in section(data, "parts") if not text(p.get("in"))]
+
+
+def roots(data: dict[str, Any], key: str = "parts") -> dict[str, str]:
+    """For every part (or place): the outermost one it is inside of."""
+    parents = {text(p.get("id")): text(p.get("in")) for p in section(data, key)}
+    return {pid: above(parents, pid)[-1] for pid in parents if pid}
+
+
+def whole_errors(data: dict[str, Any]) -> list[str]:
+    """The end-to-end picture: style, places, tiers, and what comes later."""
+    found: list[str] = []
+    a = data.get("architecture") or {}
+    style = a.get("style") if isinstance(a.get("style"), dict) else {}
+    places, later, tops = section(data, "places"), section(data, "later"), top_parts(data)
+    for field, meaning in (("name", "for example 'Modular monolith with a background worker'"), ("why", "the number or request that decides it"), ("split_when", "the measured sign that it is time to change")):
+        if not text(style.get(field)):
+            found.append(f"architecture.style: '{field}' is empty ({meaning})")
+    if sum(bool(text(o.get("name")) and text(o.get("why_not"))) for o in items(style, "not_chosen")) < 2:
+        found.append("architecture.style: 'not_chosen' needs at least 2 other styles, each with name and why_not")
+
+    parents = {text(p.get("id")): text(p.get("in")) for p in places}
+    used = {text(p.get("runs")) for p in section(data, "parts")}
+    if not places:
+        found.append("architecture.places: name every device, computer, network and company the parts run on")
+    elif len(parents) < len(places):
+        found.append("architecture.places: two places have the same id")
+    for p in places:
+        pid, up, kind = text(p.get("id")), text(p.get("in")), text(p.get("kind"))
+        say = f"architecture place '{pid or text(p.get('name')) or '?'}'"
+        if not pid or not text(p.get("name")):
+            found.append(f"{say}: 'id' or 'name' is empty")
+            continue
+        if kind not in PLACES:
+            found.append(f"{say}: 'kind' must be one of {', '.join(PLACES)}")
+        if up and up not in parents:
+            found.append(f"{say}: it is inside '{up}', which does not exist")
+        elif parents.get(above(parents, pid)[-1]) in parents:
+            found.append(f"{say}: it is inside itself")
+        if kind in ("computer", "cloud") and not text(p.get("open")):
+            found.append(f"{say}: 'open' is empty (which ports can be reached and from where, or 'nothing')")
+        if not any(pid in above(parents, u) for u in used):
+            found.append(f"{say}: nothing runs there")
+
+    filled = {text(x.get("tier")) for x in later}
+    if any(text(p.get("kind")) == "job" for p in section(data, "parts")):
+        filled.add("async")  # a job inside the application is background work too
+    for p in tops:
+        say, tier = f"architecture part '{text(p.get('id'))}'", text(p.get("tier"))
+        if text(p.get("kind")) == "person":
+            continue
+        filled.add(tier)
+        if tier not in TIERS:
+            found.append(f"{say}: 'tier' must be one of {', '.join(TIERS)}")
+        if text(p.get("runs")) not in parents:
+            found.append(f"{say}: 'runs' must be the id of a place")
+        if tier in ("edge", "app", "data") and not text(p.get("port")):
+            found.append(f"{say}: 'port' is empty (the port it listens on, or 'none')")
+    for x in later:
+        if text(x.get("tier")) not in TIERS or not all(text(x.get(k)) for k in ("name", "does", "when")):
+            found.append(f"architecture.later '{text(x.get('name')) or '?'}': needs name, tier, does, and when (something you can measure)")
+    if not later:
+        found.append("architecture.later: name what is added first when many more people use it, and the number that tells you")
+    for tier in ("edge", "app", "async", "data"):
+        if tier not in filled:
+            found.append(f"architecture: nothing stands in '{tier}' ({TIERS[tier]}). Write in 'later' what would come there and when")
+
+    if "microservice" in text(style.get("name")).lower():
+        services, root = {text(p.get("id")) for p in tops if text(p.get("tier")) == "app"}, roots(data)
+        if len(services) < 2:
+            found.append("architecture.style: microservices need at least 2 parts in tier 'app'")
+        for p in tops:
+            users = {root.get(text(k.get("from"))) for k in section(data, "links") if root.get(text(k.get("to"))) == text(p.get("id"))} & services
+            if text(p.get("kind")) == "data" and len(users) > 1 and not text(p.get("shared")):
+                found.append(f"architecture part '{text(p.get('id'))}': {len(users)} services use the same store. Give each its own, or say in 'shared' why not")
+    return found
 
 
 def errors(data: dict[str, Any]) -> list[str]:
@@ -135,10 +217,71 @@ def errors(data: dict[str, Any]) -> list[str]:
     for t in tracker.tech_in_use(data):
         if text(t.get("layer")) in RUNNING and text(t.get("name")).lower() not in written:
             found.append(f"architecture: '{text(t.get('name'))}' is in the tech stack, but no part's 'tech' names it")
+    if tracker.new_enough(data, (2, 4)) or section(data, "places"):
+        found += whole_errors(data)
     return found
 
 
 # ---------------------------------------------------------------- the paper
+
+
+def picture(data: dict[str, Any]) -> list[str]:
+    """The whole system as one Mermaid drawing: places as frames, one box for each part, the protocols on the lines."""
+    places, tops, root = section(data, "places"), top_parts(data), roots(data)
+    number = {text(p.get("id")): f"p{n}" for n, p in enumerate(tops)}
+    place = {text(p.get("id")): f"z{n}" for n, p in enumerate(places)}
+    safe = lambda v: text(v).replace('"', "'").replace("<", "&lt;").replace(">", "&gt;")  # noqa: E731
+    shape = {"person": ('(["', '"])'), "data": ('[("', '")]')}
+
+    def box(p: dict[str, Any]) -> str:
+        left, right = shape.get(text(p.get("kind")), ('["', '"]'))
+        port = text(p.get("port"))
+        facts = [f"<b>{safe(p.get('name'))}</b>", safe(p.get("tech")), f"port {safe(port)}" if port and port.lower() != "none" else ""]
+        return f"{number[text(p.get('id'))]}{left}{'<br>'.join(f for f in facts if f)}{right}"
+
+    out = ["```mermaid", "flowchart LR"]
+
+    def frame(up: str, depth: int) -> None:
+        for z in places:
+            zid = text(z.get("id"))
+            if text(z.get("in")) != up or depth > 5:
+                continue
+            pad = "  " * depth
+            out.append(f'{pad}subgraph {place[zid]}["{safe(z.get("name"))}"]')
+            out.extend(f"{pad}  {box(p)}" for p in tops if text(p.get("runs")) == zid)
+            frame(zid, depth + 1)
+            out.append(f"{pad}end")
+
+    frame("", 1)
+    out += [f"  {box(p)}" for p in tops if text(p.get("runs")) not in place]
+    joined: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    for k in section(data, "links"):
+        a, b = root.get(text(k.get("from")), ""), root.get(text(k.get("to")), "")
+        if a in number and b in number and a != b:
+            joined.setdefault((a, b), []).append(k)
+    for (a, b), ks in joined.items():
+        ways = list(dict.fromkeys(safe(k.get("how")).split(",")[0].strip() for k in ks))
+        arrow = "-.->" if all(text(k.get("wait")) == "later" for k in ks) else "-->"
+        out.append(f'  {number[a]} {arrow}|"{" + ".join(ways[:2])}"| {number[b]}')
+    return [*out, "```"]
+
+
+def whole(data: dict[str, Any]) -> list[str]:
+    """Style, drawing, places and growth: the first chapter of the paper."""
+    from render_pack import table
+
+    a = data.get("architecture") or {}
+    style = a.get("style") if isinstance(a.get("style"), dict) else {}
+    places, tops = section(data, "places"), top_parts(data)
+    if not places:
+        return []
+    names = {text(p.get("id")): text(p.get("name")) for p in places}
+    out = ["## 1. The whole system", "", f"**{text(style.get('name'))}.** {text(style.get('why'))}", "", *picture(data), "", "A dotted line does not wait for the answer.", ""]
+    out += table(["Part", "Stands in", "Built with", "Runs on", "Port", "Copies"], [[p.get("name"), TIERS.get(text(p.get("tier"))), p.get("tech"), names.get(text(p.get("runs"))), p.get("port"), p.get("copies") or "1"] for p in tops if text(p.get("kind")) != "person"])
+    out += ["", *table(["Place", "What it is", "Inside", "Size", "Can be reached"], [[p.get("name"), PLACES.get(text(p.get("kind"))), names.get(text(p.get("in"))), p.get("size"), p.get("open")] for p in places])]
+    out += ["", "**Styles we did not choose**", "", *table(["Style", "Why not"], [[o.get("name"), o.get("why_not")] for o in items(style, "not_chosen")]), "", f"**Time to change it:** {text(style.get('split_when'))}"]
+    out += ["", "**Comes later, only when needed**", "", *table(["What", "Where", "What it does", "When"], [[x.get("name"), TIERS.get(text(x.get("tier"))), x.get("does"), x.get("when")] for x in section(data, "later")]), ""]
+    return out
 
 
 def document(data: dict[str, Any]) -> str:
@@ -147,7 +290,7 @@ def document(data: dict[str, Any]) -> str:
     parts, links, paths = (section(data, k) for k in ("parts", "links", "paths"))
     names = {text(p.get("id")): text(p.get("name")) for p in parts}
     out = ["# The system from the inside", "", "Made from `architecture` in `docs/project.json`. Change it there, not here.", "",
-           "The big parts come first, then what is inside each of them, then what happens step by step.", ""]
+           "The whole system comes first, then what is inside each part, then what happens step by step.", ""]
 
     def tree(up: str, depth: int) -> None:
         for p in parts:
@@ -155,11 +298,12 @@ def document(data: dict[str, Any]) -> str:
                 out.append(f"{'  ' * depth}- **{text(p.get('name'))}** ({KINDS.get(text(p.get('kind')), '?')}{', ' + text(p.get('tech')) if text(p.get('tech')) else ''}): {text(p.get('does'))}")
                 tree(text(p.get("id")), depth + 1)
 
-    out += ["## 1. All parts", ""]
+    first = whole(data)
+    out += [*first, f"## {1 + bool(first)}. All parts", ""]
     tree("", 0)
-    out += ["", "## 2. Who talks to whom", ""]
+    out += ["", f"## {2 + bool(first)}. Who talks to whom", ""]
     out += table(["From", "To", "What", "How", "The sender"], [[names.get(text(k.get("from"))), names.get(text(k.get("to"))), k.get("what"), k.get("how"), WAITS.get(text(k.get("wait")))] for k in links])
-    out += ["", "## 3. Each part", ""]
+    out += ["", f"## {3 + bool(first)}. Each part", ""]
     for p in parts:
         facts = [(label, text(p.get(key))) for key, label in (("tech", "Built with"), ("code", "Code"), ("fails", "When it fails"), ("protects", "Protection"), ("grows", "When there are more users"), ("whole", "Not split, because"))]
         out += [f"### {text(p.get('name'))}", "", text(p.get("does")), ""]
@@ -173,7 +317,7 @@ def document(data: dict[str, Any]) -> str:
         if items(p, "holds"):
             out += ["", *table(["Holds", "What is kept", "Key and indexes"], [[h.get(k) for k in ("name", "keeps", "key")] for h in items(p, "holds")])]
         out.append("")
-    out += ["## 4. Step by step", ""]
+    out += [f"## {4 + bool(first)}. Step by step", ""]
     for path in paths:
         out += [f"### {text(path.get('title'))}", ""]
         out += table(["", "From", "To", "What happens", "If it fails"], [[n, names.get(text(s.get("from"))), names.get(text(s.get("to"))), s.get("what"), s.get("if_fails")] for n, s in enumerate(items(path, "steps"), 1)])

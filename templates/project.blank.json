@@ -1,5 +1,5 @@
 {
-  "format": "2.3",
+  "format": "2.4",
   "project": {
     "name": "",
     "one_line": "",
@@ -30,6 +30,9 @@
   "rules": null,
   "flows": [],
   "architecture": {
+    "style": {"name": "", "why": "", "not_chosen": [], "split_when": ""},
+    "places": [],
+    "later": [],
     "parts": [],
     "links": [],
     "paths": []

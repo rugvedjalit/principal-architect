@@ -11,7 +11,7 @@ description: >-
 license: Apache-2.0
 metadata:
   author: "Rugved Jalit"
-  version: "2.3.0"
+  version: "2.4.0"
   standard: "agentskills-v1"
 ---
 

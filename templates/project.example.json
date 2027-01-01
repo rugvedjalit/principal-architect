@@ -1,5 +1,5 @@
 {
- "format": "2.3",
+ "format": "2.4",
  "project": {
   "name": "Village Library Desk",
   "one_line": "Members reserve books on their phone and the librarian lends and returns them at the desk.",
@@ -423,21 +423,40 @@
   }
  ],
  "architecture": {
+  "style": {
+   "name": "Modular monolith with two nightly jobs",
+   "why": "One person repairs it, and Saturday peak is about 1 request per second: one program on one PC is enough and easiest to keep alive",
+   "not_chosen": [
+    {"name": "Microservices", "why_not": "Five programs to start, watch and repair instead of one, for 800 members"},
+    {"name": "Serverless", "why_not": "Costs money every month and the office already owns a PC"}
+   ],
+   "split_when": "More than 50 requests per second for an hour, or a second library with its own staff"
+  },
+  "places": [
+   {"id": "hand", "in": "", "name": "Members' phones", "kind": "device", "open": "nothing"},
+   {"id": "counter", "in": "", "name": "Computer at the desk", "kind": "device", "open": "nothing"},
+   {"id": "pc", "in": "", "name": "Office PC", "kind": "computer", "size": "2 CPU, 4 GB memory, 40 GB disk, Ubuntu Server", "open": "80 and 443 from the internet; 22 only from the office network"},
+   {"id": "away", "in": "", "name": "Second disk at the librarian's home", "kind": "computer", "size": "500 GB", "open": "22, only for the nightly copy"}
+  ],
+  "later": [
+   {"name": "Second copy of the application", "tier": "app", "does": "Shares the work and lets one copy restart without a break", "when": "Pages take longer than 1 second at the Saturday peak"},
+   {"name": "Load balancer", "tier": "edge", "does": "Spreads visitors over the copies", "when": "Together with the second copy; Caddy can do it"}
+  ],
   "parts": [
-   {"id": "phone", "in": "", "name": "Member's phone", "kind": "screen", "does": "Shows the pages members use", "tech": "Django templates", "requirements": ["R1"]},
-   {"id": "desk", "in": "", "name": "Desk computer", "kind": "screen", "does": "Shows the pages the librarian uses", "tech": "Django templates", "requirements": ["R2"]},
-   {"id": "web", "in": "", "name": "Web server", "kind": "system", "does": "The only door from the internet: secure address, photos, and everything else to the application", "tech": "Caddy", "whole": "one ready-made program with a short settings file", "steps": ["Takes the request on port 443 and checks the address", "Sends cover photos straight from the folder", "Passes everything else to the application on port 8000"], "fails": "Nobody reaches the library pages. It starts again by itself; the desk writes loans on paper until then", "protects": "Only ports 80 and 443 are open; at most 20 tries a minute on the login page", "code": "deploy/Caddyfile"},
-   {"id": "app", "in": "", "name": "Library application", "kind": "system", "does": "All rules of the library: who may reserve, lend and return", "tech": "Django", "requirements": ["R1", "R2"]},
+   {"id": "phone", "in": "", "tier": "client", "runs": "hand", "name": "Member's phone", "kind": "screen", "does": "Shows the pages members use", "tech": "Django templates", "requirements": ["R1"]},
+   {"id": "desk", "in": "", "tier": "client", "runs": "counter", "name": "Desk computer", "kind": "screen", "does": "Shows the pages the librarian uses", "tech": "Django templates", "requirements": ["R2"]},
+   {"id": "web", "in": "", "tier": "edge", "runs": "pc", "port": "80, 443", "name": "Web server", "kind": "system", "does": "The only door from the internet: secure address, photos, and everything else to the application", "tech": "Caddy", "whole": "one ready-made program with a short settings file", "steps": ["Takes the request on port 443 and checks the address", "Sends cover photos straight from the folder", "Passes everything else to the application on port 8000"], "fails": "Nobody reaches the library pages. It starts again by itself; the desk writes loans on paper until then", "protects": "Only ports 80 and 443 are open; at most 20 tries a minute on the login page", "code": "deploy/Caddyfile"},
+   {"id": "app", "in": "", "tier": "app", "runs": "pc", "port": "8000, inside the PC only", "name": "Library application", "kind": "system", "does": "All rules of the library: who may reserve, lend and return", "tech": "Django", "requirements": ["R1", "R2"]},
    {"id": "search", "in": "app", "name": "Find books", "kind": "system", "does": "Finds books by title or author and says how many copies are free", "code": "catalogue/", "requirements": ["R1"], "steps": ["Cleans the search words", "Asks the text search of the database", "Counts the free copies of each book found"], "interfaces": [{"name": "GET /books?q=", "takes": "search words", "gives": "books with free copies", "for": "Members"}], "fails": "The page says the search is not available and asks to try again", "grows": "The text index stays fast to about 1 million books"},
    {"id": "reserve", "in": "app", "name": "Reservations", "kind": "system", "does": "Holds one copy for one member for 2 days", "code": "reservations/", "requirements": ["R1"], "steps": ["Checks that the member is logged in and has fewer than 5 holds", "Locks one free copy, so two people can never get the same one", "Saves the hold with its end date", "Shows the end date"], "interfaces": [{"name": "POST /books/<id>/reserve", "takes": "book", "gives": "hold with end date, or 'none free'", "for": "Members"}], "fails": "Nothing is saved and the member sees why; pressing twice gives the same hold", "protects": "A member sees only their own holds"},
    {"id": "lend", "in": "app", "name": "Lending desk", "kind": "system", "does": "Lends and takes back copies", "code": "desk/", "requirements": ["R2"], "steps": ["Finds the copy by its number", "Checks the hold or that the copy is free", "Saves the loan or the return with the librarian's name"], "interfaces": [{"name": "POST /desk/lend", "takes": "copy number, member", "gives": "loan with return date", "for": "Librarian"}, {"name": "POST /desk/return", "takes": "copy number", "gives": "closed loan", "for": "Librarian"}], "fails": "The entry stays on the screen with a red message, and nothing is half saved", "protects": "Only accounts marked as librarian"},
    {"id": "expire", "in": "app", "name": "End old holds", "kind": "job", "does": "Frees copies nobody collected", "tech": "Django", "code": "reservations/management/", "requirements": ["R1"], "steps": ["Runs every 15 minutes", "Finds holds past their end date", "Frees the copies and notes it in the log"], "fails": "Copies stay held until the next run; the morning list shows holds that are too old"},
-   {"id": "db", "in": "", "name": "Database", "kind": "data", "does": "The one right place for books, members and loans", "tech": "PostgreSQL", "holds": [{"name": "book, copy", "keeps": "title, author, text index; each copy with its number", "key": "book.id, copy.number (unique)"}, {"name": "member", "keeps": "name, phone, login", "key": "member.phone (unique)"}, {"name": "hold", "keeps": "copy, member, end date", "key": "one open hold for each copy (unique)"}, {"name": "loan", "keeps": "copy, member, out, due, back", "key": "one open loan for each copy (unique)"}], "protects": "Reached only from the same machine; its own user with a password", "grows": "Fine for 100 times today's use on this machine"},
-   {"id": "covers", "in": "", "name": "Cover photos", "kind": "data", "does": "Pictures of the books, in 2 sizes", "tech": "server disk folder", "holds": [{"name": "/srv/library/covers", "keeps": "about 6,000 photos, 1 GB", "key": "<book id>-<size>.webp"}], "protects": "Names are numbers; nobody can list the folder"},
-   {"id": "backup", "in": "", "name": "Backup", "kind": "system", "does": "Keeps a locked copy outside the office every night", "tech": "PostgreSQL tools", "requirements": ["R3"]},
+   {"id": "db", "in": "", "tier": "data", "runs": "pc", "port": "5432, inside the PC only", "name": "Database", "kind": "data", "does": "The one right place for books, members and loans", "tech": "PostgreSQL", "holds": [{"name": "book, copy", "keeps": "title, author, text index; each copy with its number", "key": "book.id, copy.number (unique)"}, {"name": "member", "keeps": "name, phone, login", "key": "member.phone (unique)"}, {"name": "hold", "keeps": "copy, member, end date", "key": "one open hold for each copy (unique)"}, {"name": "loan", "keeps": "copy, member, out, due, back", "key": "one open loan for each copy (unique)"}], "protects": "Reached only from the same machine; its own user with a password", "grows": "Fine for 100 times today's use on this machine"},
+   {"id": "covers", "in": "", "tier": "data", "runs": "pc", "port": "none", "name": "Cover photos", "kind": "data", "does": "Pictures of the books, in 2 sizes", "tech": "server disk folder", "holds": [{"name": "/srv/library/covers", "keeps": "about 6,000 photos, 1 GB", "key": "<book id>-<size>.webp"}], "protects": "Names are numbers; nobody can list the folder"},
+   {"id": "backup", "in": "", "tier": "care", "runs": "pc", "name": "Backup", "kind": "system", "does": "Keeps a locked copy outside the office every night", "tech": "PostgreSQL tools", "requirements": ["R3"]},
    {"id": "dump", "in": "backup", "name": "Nightly copy", "kind": "job", "does": "Copies the database, then the photos, and locks them with a password", "code": "deploy/backup.sh", "requirements": ["R3"], "steps": ["Starts at 02:00", "Writes the database to one file", "Adds new photos", "Locks it and sends it to the second disk", "Removes copies older than 30 days"], "fails": "The librarian's page shows a red line: no copy since <date>"},
    {"id": "check", "in": "backup", "name": "Weekly check", "kind": "job", "does": "Proves that the newest copy can be opened again", "code": "deploy/check_backup.sh", "requirements": ["R3"], "steps": ["Opens the newest copy in an empty database", "Counts books, members and loans", "Writes the result on the librarian's page"], "fails": "The librarian's page says that the copy could not be opened"},
-   {"id": "disk", "in": "", "name": "Second disk outside the office", "kind": "external", "does": "Keeps the locked copies", "fails": "Copies stay on the office PC and are sent the next night"}
+   {"id": "disk", "in": "", "tier": "outside", "runs": "away", "name": "Second disk outside the office", "kind": "external", "does": "Keeps the locked copies", "fails": "Copies stay on the office PC and are sent the next night"}
   ],
   "links": [
    {"from": "phone", "to": "web", "what": "pages and forms", "how": "HTTPS, HTML", "wait": "waits"},

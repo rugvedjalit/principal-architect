@@ -70,7 +70,7 @@ def load(root: Path) -> dict[str, Any]:
 
 
 def new_enough(data: dict[str, Any], needed: tuple[int, int] = (2, 1)) -> bool:
-    """Older records keep their own rules: 2.0 has no 'format' and no data map, 2.1 has no stack layers, 2.2 no deep dive."""
+    """Older records keep their own rules: 2.0 has no 'format' and no data map, 2.1 has no stack layers, 2.2 no deep dive, 2.3 no end-to-end picture."""
     return tuple(int(n) for n in re.findall(r"\d+", text(data.get("format")))[:2]) >= needed
 
 
@@ -595,7 +595,11 @@ FIELDS = {
     "For every component also: steps (what it does inside, in order), interfaces ({name, takes, gives, for}: each address, screen action, event or function others use), fails, protects, grows, code (its folder). "
     "For data: holds ({name, keeps, key}: each table, folder or cache key). "
     "links: from, to, what, how (protocol and format), wait (waits | later). Link components, not the boxes around them. "
-    "paths: the most important and the most dangerous actions, {title, requirements, steps: [{from, to, what, if_fails}]}",
+    "paths: the most important and the most dangerous actions, {title, requirements, steps: [{from, to, what, if_fails}]}. "
+    "The end-to-end picture: style {name, why, not_chosen: [{name, why_not}], split_when}. "
+    "places: every device, computer, network and company, {id, in, name, kind (device, computer, cloud, network, container, company), size, open (ports and from where)}. "
+    "Every part with an empty 'in', except people: tier (client, edge, app, async, data, outside, care), runs (id of a place), port, copies. "
+    "later: what is added with growth, {name, tier, does, when}",
     "pages": "blocks: form, table, buttons, stats, list, text, heading, notice, code. A button with 'goto' opens another page",
     "changes": "a new fact after a yes. old_terms: words that are now wrong",
     "proofs": "kind: tests, production-start, first-use, journey, restart, restore, failure, load. proves: requirement ids",
@@ -618,7 +622,7 @@ def cmd_fields(name: str) -> int:
         value = example.get(part)
         shown = value[:2 if part == "data_map" else 1] if isinstance(value, list) else value
         if part == "architecture":  # one whole branch: a part, its components, its data, and one action through them
-            shown = {"parts": [p for p in value["parts"] if p["id"] in ("phone", "app", "reserve", "expire", "db")], "links": value["links"][:3], "paths": value["paths"][:1]}
+            shown = {"style": value["style"], "places": value["places"], "later": value["later"][:2], "parts": [p for p in value["parts"] if p["id"] in ("phone", "app", "reserve", "expire", "db")], "links": value["links"][:3], "paths": value["paths"][:1]}
         print(f'## "{part}"{" (a list; example)" if isinstance(value, list) else ""}: {FIELDS[part]}')
         print(json.dumps(shown, ensure_ascii=False, indent=1) + "\n")
     if name == "plan":

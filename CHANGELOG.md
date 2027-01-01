@@ -2,6 +2,22 @@
 
 Versions follow [Semantic Versioning](https://semver.org).
 
+## 2.4.0 (2027-01-02)
+
+### Added
+- The end-to-end system architecture in one picture. `architecture` now also names the
+  `style` (monolith, services, microservices, event-driven, serverless ...) with the
+  reason, the styles not chosen and the sign to change; the `places` everything runs on,
+  with size and open ports; the `tier`, place, port and copies of every part; and what
+  comes `later` with growth.
+- `00-ARCHITECTURE.md` starts with the drawing (Mermaid), the places, the styles not
+  chosen and the growth steps.
+- The plan is not ready while a part has no place, a server does not say which ports are
+  open, a tier is silently empty, or two microservices share a store without a reason.
+
+### Compatibility
+- Only new records (`"format": "2.4"`) need this. In older records it is checked when `places` is there.
+
 ## 2.3.0 (2027-01-01)
 
 ### Added

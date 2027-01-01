@@ -750,6 +750,50 @@ class TestDeepDive(Project):
                 change(self.data["architecture"])
                 self.assertProblem(architecture.errors(self.data), problem)
 
+    def test_the_whole_system_is_one_drawing(self) -> None:
+        paper, pack = (render_pack.outputs(self.root, self.data)[n] for n in ("00-ARCHITECTURE.md", "00-PLAN-PACK.md"))
+        for words in ("flowchart LR", 'subgraph z2["Office PC"]', "port 80, 443", "| Microservices | Five programs", "Load balancer", "22 only from the office network"):
+            self.assertIn(words, paper)
+        self.assertEqual(paper.count("subgraph "), paper.count("\n  end"))
+        self.assertIn("Architecture: Modular monolith", pack)
+
+    def test_the_drawing_must_be_complete(self) -> None:
+        def services(d: dict) -> None:
+            d["style"]["name"] = "Microservices"
+            d["parts"].append({**self.part("app"), "id": "pay", "name": "Payments"})
+            d["links"].append({"from": "pay", "to": "db", "what": "payments", "how": "SQL", "wait": "waits"})
+
+        cases = [
+            (lambda d: d.pop("style"), "architecture.style: 'name' is empty"),
+            (lambda d: d["style"]["not_chosen"].pop(), "at least 2 other styles"),
+            (lambda d: d.update(places=[]), "name every device, computer"),
+            (lambda d: d["places"][2].pop("open"), "place 'pc': 'open' is empty"),
+            (lambda d: d["places"][0].update(kind="phone"), "place 'hand': 'kind' must be"),
+            (lambda d: d["places"][0].update({"in": "moon"}), "inside 'moon', which does not exist"),
+            (lambda d: d["places"][0].update({"in": "hand"}), "place 'hand': it is inside itself"),
+            (lambda d: d["places"].append({"id": "x", "name": "X", "kind": "device"}), "place 'x': nothing runs there"),
+            (lambda d: d["places"].append(dict(d["places"][0])), "two places have the same id"),
+            (lambda d: self.part("app").pop("tier"), "part 'app': 'tier' must be"),
+            (lambda d: self.part("app").update(runs="cloud"), "part 'app': 'runs' must be"),
+            (lambda d: self.part("db").pop("port"), "part 'db': 'port' is empty"),
+            (lambda d: d["later"][0].pop("when"), "needs name, tier, does, and when"),
+            (lambda d: d.update(later=[]), "name what is added first"),
+            (lambda d: self.part("web").update(tier="care") or d["later"].pop(), "nothing stands in 'edge'"),
+            (lambda d: d["style"].update(name="Microservices"), "at least 2 parts in tier 'app'"),
+            (services, "2 services use the same store"),
+        ]
+        good = copy.deepcopy(self.data)
+        for change, problem in cases:
+            with self.subTest(problem):
+                self.data = copy.deepcopy(good)
+                change(self.data["architecture"])
+                self.assertProblem(architecture.errors(self.data), problem)
+        self.data = copy.deepcopy(good)
+        for key in ("style", "places", "later"):  # a record from version 2.3 keeps its own rules
+            self.data["architecture"].pop(key)
+        self.data["format"] = "2.3"
+        self.assertEqual(architecture.errors(self.data), [])
+
     def test_code_folders_are_looked_up_at_the_end(self) -> None:
         self.assertEqual(len(verify_handoff.missing_code(self.root, self.data)), 7)
         self.code_places()

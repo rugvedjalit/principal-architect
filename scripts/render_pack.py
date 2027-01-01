@@ -294,6 +294,9 @@ def plan_pack_md(data: dict[str, Any]) -> str:
         out += [f"![{tracker.text(flow.get('title'))}](./{name})", ""]
     big = [p for p in architecture.section(data, "parts") if not tracker.text(p.get("in"))]
     if big:
+        style = data["architecture"].get("style")
+        if isinstance(style, dict) and tracker.text(style.get("name")):
+            out += [f"**Architecture: {tracker.text(style.get('name'))}.** {tracker.text(style.get('why'))}", "", "The whole system in one drawing is at the start of [00-ARCHITECTURE.md](./00-ARCHITECTURE.md).", ""]
         out += ["The parts of the system. What is inside each one, and every step: [00-ARCHITECTURE.md](./00-ARCHITECTURE.md).", ""]
         out += table(["Part", "What it does", "Built with", "Inside"], [[p.get("name"), p.get("does"), p.get("tech"), ", ".join(tracker.text(c.get("name")) for c in architecture.section(data, "parts") if tracker.text(c.get("in")) == tracker.text(p.get("id")))] for p in big])
         out.append("")

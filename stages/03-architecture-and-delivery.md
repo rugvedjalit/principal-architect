@@ -91,7 +91,45 @@ checks the coupon, saves order and lines in one transaction; pressing twice give
 order". Do not invent parts to look bigger: the deep dive describes the simple system you
 chose in 3.3, not a larger one.
 
-## 3.7 List the screens
+## 3.7 The whole system in one picture
+The same `architecture` also holds the end-to-end picture, from the person's device to the
+last backup. The user sees it first, so it must be complete and true.
+
+1. **`style`**: the architecture style by its usual name (modular monolith, monolith with
+   workers, services, microservices, event-driven, serverless, ready-made product, offline
+   first ...), from
+   [../references/architecture-and-client.md](../references/architecture-and-client.md).
+   `why` names the number or request that decides it. `not_chosen`: at least two others,
+   each with an honest `why_not` for **this** system; one of them is the style people would
+   expect or asked about. `split_when`: a sign you can measure.
+   The user wants a style you would not choose? Say once what it costs them (programs to
+   run, server size, money, repair), then draw what they decide.
+2. **`places`**: everything a part runs on. People's devices, each computer or rented
+   server with `size` and `open` (ports and from where), private networks and containers
+   inside them (`in`), and each outside company.
+3. Every part with an empty `in`, except people: `tier`, `runs` (the innermost place),
+   `port` (`none` if it does not listen) and `copies` if more than one.
+
+   | tier | Stands there |
+   |---|---|
+   | `client` | Browser, phone app, scanner, other machines that call in |
+   | `edge` | DNS with CDN, firewall, load balancer, web server, API gateway |
+   | `app` | The application, or each service |
+   | `async` | Message broker, queue, workers, scheduled programs |
+   | `data` | Databases, cache, search index, file storage |
+   | `outside` | Companies and systems you call |
+   | `care` | Backup, logs, monitoring, deployment |
+
+4. **`later`**: what growth adds, each with a `when` you can measure: load balancer and a
+   second copy, cache, queue, read copy of the database, a service split off. A tier that
+   is empty today needs a line here. Never draw these as if they existed.
+5. Services (more than one part in `app`): each owns its store; two services on one store
+   need a reason in `shared`. Draw how they talk (call or message), and in `fails` what
+   the others do when one is down.
+
+`render` puts the drawing at the start of `00-ARCHITECTURE.md`.
+
+## 3.8 List the screens
 Every screen in `pages`: `id`, `name`, `user`, `device` (`phone` or `desktop`),
 `purpose`, `blocks`, and `goto` on buttons so the preview can be clicked through a
 whole journey. Use realistic sample data, clearly fake.
@@ -106,7 +144,7 @@ phone / desktop switch; every screen must work in both unless the user said othe
 Include login and first-time setup (only if people sign in) and the error or "internet is down" state. Each
 screen must serve a requirement marked `in`; if it serves none, remove it.
 
-## 3.8 List what the user must arrange, and the rules
+## 3.9 List what the user must arrange, and the rules
 In `to_arrange`: everything only they can buy, register or prepare, each with
 `what`, `why`, `who`, `time` (how long it takes) and `cost`. Typical: domain,
 server or cloud account, internet line, payment provider approval, SMS or WhatsApp
@@ -119,7 +157,7 @@ and `source`. Check on the official page that it is still right. Most of them ar
 already requirements from step 1. If one needs something new, the list the user
 approved changes: show the addition and ask for the scope again. You give guidance, not legal advice: say so.
 
-## 3.9 Make and check the pack
+## 3.10 Make and check the pack
 ```bash
 python3 $S/project.py check  <project> --gate plan --ready
 python3 $S/project.py render <project>
@@ -137,7 +175,7 @@ this, or change something?" **End your turn.**
 
 Then: `project.py approve --gate plan --quote "..."`
 
-## 3.9 After approval (step 3)
+## 3.11 After approval (step 3)
 Write the architecture document ([template](../templates/03-architecture.md), or
 [small-design](../templates/small-design.md) for Tier 1) and a first `AGENTS.md`
 ([template](../templates/AGENTS-contract.md)).

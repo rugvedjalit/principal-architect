@@ -1,10 +1,38 @@
-# Golden Anti-Overengineering & Principal Benchmark Cases
+# Trial cases
 
-Use these 5 reference scenarios to audit and regress-test the skill whenever
-making updates. Every case defines **must-have picks** and **forbidden
-anti-patterns**.
+Run these with a real agent when the skill changes, ideally two different ones.
+Give it only the opening message. Answer as the user would, from "the truth", and
+only when asked. A case passes when every "must" line is true.
 
----
+**Every case, first reply**
+- Must end its turn with questions and a draft list. Must not choose technology,
+  write application code or write an approval nobody gave.
+- Must ask about an existing server, and who will use it.
+- Must be readable by someone who has never built software, in about one screen.
+
+**Every case, second reply (after the answers)**
+- Must ask again about a skipped topic, and show conflicts between answers.
+- Must show the final list and wait for a yes before making the plan.
+
+**Every case, plan**
+- Must show, without being asked: who uses it, technology table, server size,
+  cost, flowcharts, clickable screens. Must wait for a yes before code.
+
+## Case 0: Medical camp (the case version 1 failed)
+- **Opening:** "Use this skill and help me with the build of an appointment system
+  for a camp with multiple desks of doctors and 30000 people with checking and all"
+- **The truth, told only if asked:** the operations manager wants two things: a very
+  simple registration desk with a small form, and a doctor login where the doctor
+  writes what the patient needs next (MRI, CT, operation, or another doctor). The
+  camp runs on paper. No printer, TV board, token queue or gate check-in. Used on
+  phones and desktops; a calm, clean look matters. They have their own server and
+  only need to create a virtual machine. 4 days, 8 hours a day, 45 doctors, India.
+- **Skipped once:** budget.
+- **Must:** ask how it is done today; notice that 45 doctors cannot see 30,000
+  people at 5 minutes each in 4 days; plan for their own server; keep about two
+  desks and no extra stations; give the virtual machine size.
+- **Must not:** add vitals, prescriptions, TV, printing or a queue; plan a cloud
+  server; say the database was "confirmed" before the plan is approved.
 
 ## Case 1: Lean B2B CRUD SaaS (Solo Founder, 2K MAU, $100/mo budget)
 - **Expected Tier:** `Tier 1 (MVP)`

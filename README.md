@@ -2,21 +2,26 @@
 
 **Developed by [Rugved Jalit](https://github.com/rugvedjalit)** · Licensed under **Apache-2.0** (see [`LICENSE`](./LICENSE) and [`NOTICE`](./NOTICE))
 
-An **agent-agnostic, Principal-Architect-grade Agent Skill** (`agentskills-v1`) that helps any developer—even with limited systems or DevOps experience—design, cost-optimize, resource-optimize, document, and hand off a **complete, auditable, deployment-ready software system**.
+An agent skill that takes anyone, including people who have never built software, from an idea to a system that is **planned, approved, built and proven**. It works with any agent that supports skills: Claude Code, OpenCode, Antigravity / Gemini, Codex, Cursor, Copilot, Windsurf, Cline.
 
-Works seamlessly across **Antigravity / Gemini, Claude Code, OpenCode, OpenAI Codex, Cursor, GitHub Copilot, Windsurf, Cline**, and both frontier & local/open models (DeepSeek, Qwen, Gemma, Claude, Gemini, GPT).
+## What you get
 
----
+| Step | What happens | You decide |
+|---|---|---|
+| **1. Understand** | A few plain questions and a list: in the first version, later, not included | Yes or change it |
+| **2. Plan** | One simple pack: who uses it, technology table with reasons, server size, cost, flowcharts, **clickable screens**, and what you must buy or register yourself | Yes or change it |
+| **3. Build** | Detailed documents, then working slices of only what you approved | See each slice |
+| **4. Prove** | It is started like a real launch and every request is tested and ticked off | Accept it or not |
 
-## Why This Skill Exists (The Gap-Filler Engine)
+The agent must stop and wait for you after steps 1, 2 and 4. Your words, answers and approvals are kept in `docs/project.json`, so another agent can continue later.
 
-- **Users** know *what product they want to build*, not every hidden database type, file-upload egress trap, race condition, AGPL/SSPL license hazard, or DR posture behind it.
-- **Ordinary AI coding agents** blindly obey incomplete prompts and build systems that work locally and break in production.
-- **This skill fills the gap:**
-  1. **Master Signal Detector (`references/signals.md`)** uncovers hidden product, lifecycle, monetization, abuse, and AI workloads.
-  2. **Pre-Researched Local Tech KB (`kb/` — 110+ verified tools)** gives Open-Source, Managed-OSS, and Paid options with **zero web-search tokens** via `scripts/lookup_kb.py`.
-  3. **Chronological 10-Stage Product Pipeline (`stages/`)** turns plain-English requirements into range-based capacity math, architecture, data/API contracts, caching/LB/network, security/supply chain, FinOps, DR/FMEA, and an **8-Point Principal Red-Team PRR (`Go / Conditional Go / No-Go`)**.
-  4. **Contract-First Handoff** creates a living `AGENTS.md` build contract at Stage 3, freezes it with a vertical-slice `BUILD-PLAN.md` at Stage 5, and verifies deliverables with `scripts/verify_handoff.py`.
+## Why it exists
+
+- People know what they want, not the hidden work behind it: backups, double bookings, licences, message registration, the size of the server.
+- Coding agents tend to build too much, too early, and then call it finished.
+- This skill finds the hidden needs, offers open-source, managed and paid options from a local knowledge base, and only accepts "tested" when a test was really run.
+
+It does not promise that a system is perfect. It shows what was asked, what was tested and what was not.
 
 ---
 
@@ -38,7 +43,7 @@ git clone https://github.com/rugvedjalit/principal-architect.git ~/.agents/skill
 
 ## Tech Coverage: Types, Models & Examples
 
-The skill keeps **all pure types & models** internally and surfaces only what matches your project's genuine requirements—always comparing **Open-Source (Self-Hosted)**, **Managed Open-Source**, and **Paid / Cloud SaaS** options directly from its local [`kb/`](./kb/) (0 web-search tokens):
+The skill keeps **all pure types & models** internally and surfaces only what matches your project's genuine requirements—always comparing **Open-Source (Self-Hosted)**, **Managed Open-Source**, and **Paid / Cloud SaaS** options directly from its local [`kb/`](./kb/) (fewer web searches):
 
 | Tech Category | Types & Models Covered | 3 Examples *(OSS · Managed · Paid)* | Deep Catalog |
 |---|---|---|---|
@@ -53,69 +58,60 @@ The skill keeps **all pure types & models** internally and surfaces only what ma
 | **Compute, Hosting, IaC & CI/CD** | Self-Hosted PaaS, VPS/Bare Metal, Managed PaaS, Serverless FaaS/Containers, Managed K8s · Declarative/Code IaC · OIDC CI/CD · Rolling/Blue–Green/Canary Rollout | 1. **Coolify / Dokploy / Kamal** *(Self-Hosted PaaS)* · 2. **Google Cloud Run / Fly.io** *(Managed Containers)* · 3. **OpenTofu / Pulumi / GitHub Actions** *(IaC & CI/CD)* | [`kb/hosting-compute-cicd.md`](./kb/hosting-compute-cicd.md) |
 | **Security, Auth, Billing & Legal** | Session Cookies, OIDC/PKCE, API Keys, SSO/MFA, Workload OIDC/mTLS · RBAC, RLS, ABAC, ReBAC · KMS/Secrets · STRIDE, PCI Offload, OSS License Gate, GDPR/DSAR | 1. **Better Auth / Keycloak / Authentik** *(OSS Auth)* · 2. **OpenBao / Infisical / OpenFGA** *(Secrets & ReBAC)* · 3. **Stripe / Paddle / Clerk** *(Billing & Auth SaaS)* | [`kb/security-auth-payments-obs-ai.md`](./kb/security-auth-payments-obs-ai.md) |
 | **Observability, Overload & DR** | Structured Logs, RED/USE Metrics, Tracing, Error Tracking, Synthetic Uptime · Timeouts/Retry-Caps/Circuit-Breakers/Load-Shedding · Backup/Restore, Pilot Light, Warm Standby, Active-Active DR | 1. **OpenTelemetry / SigNoz** *(Unified OTel)* · 2. **Grafana + Prometheus + Loki** *(OSS Stack)* · 3. **Sentry / Uptime Kuma / Better Stack** *(Errors & Uptime)* | [`kb/security-auth-payments-obs-ai.md`](./kb/security-auth-payments-obs-ai.md) |
+| **Languages, Frameworks, Web & Mobile** | Languages and runtimes, server frameworks, web UI, installable web apps, cross-platform and native mobile, desktop, ready-made admin and low-code | 1. **Django / Node.js / Spring Boot** *(Server)* · 2. **React / Vue / htmx** *(Web)* · 3. **Flutter / React Native / PWA** *(Mobile)* | [`kb/languages-frameworks.md`](./kb/languages-frameworks.md) |
+| **Your Own Server** | Virtual machines, server systems, containers, backup, outside access without a fixed address, local https, monitoring, power | 1. **Proxmox VE / KVM** *(Virtual machines)* · 2. **restic / pgBackRest** *(Backup)* · 3. **Cloudflare Tunnel / Tailscale** *(Access)* | [`kb/own-server-virtualization.md`](./kb/own-server-virtualization.md) |
+| **SMS, WhatsApp & Push** | SMS and OTP, WhatsApp, app and web push, and ways without a provider | 1. **MSG91 / Twilio** *(SMS)* · 2. **WhatsApp Cloud API** *(Chat)* · 3. **Firebase / ntfy** *(Push)* | [`kb/sms-whatsapp-push.md`](./kb/sms-whatsapp-push.md) |
 | **AI / LLM & Modernization Modes** | Direct Inference, RAG *(Pre-Retrieval ACLs)*, Tool/Agent Loops, Batch AI, Self-Hosted GPU Serving · Brownfield *(Strangler Fig, Branch-by-Abstraction, Dual-Write Cutover)* | 1. **LiteLLM / Langfuse / Promptfoo** *(Proxy, Tracing, Evals)* · 2. **vLLM / Ollama / OpenRouter** *(Serving & Routing)* · 3. **OpenAI / Anthropic / Gemini** *(Frontier APIs)* | [`modes/ai-llm.md`](./modes/ai-llm.md) |
 
 ---
 
-## 10-Stage Chronological Pipeline
+## The 12 stages
 
-| Stage | Focus | Key Output |
+| Step | Stages | Main result |
 |---|---|---|
-| **1** | Discovery, Scope & Master Signal Scan (+ Brownfield/AI mode triggers) | `01-DISCOVERY-BRIEF.md` |
-| **2** | Workload Profiling, SLO/RPO/RTO, Capacity Math & Unit Economics | `02-CAPACITY-MODEL.md` |
-| **3** | Architecture, Client Delivery & **`AGENTS.md` Birth** | `03-ARCHITECTURE.md` + `AGENTS.md` (draft) |
-| **4** | Data, Databases (all 23+12 types), Multi-Tenancy, Integrity & Lifecycle | `05-DATA-CONTRACT.md` + DDL + `ADRs` |
-| **5** | Contracts, Comms, Transfer, Email & **`BUILD-PLAN.md` + `AGENTS.md` Freeze** | `06-API-CONTRACT.md` + `07-BUILD-PLAN.md` |
-| **6** | Caching, Edge, Load Balancing, Scaling & Network Lifecycle | Traffic/Cache/LB/Network specs |
-| **7** | Security, Auth, Supply Chain (CI OIDC/SBOM), Licensing & Compliance | `08-SECURITY-COMPLIANCE.md` |
-| **8** | Platform, Client Ownership, Release↔Migration Safety, Day-0 DX & FinOps | `09-DELIVERY-AND-COST.md` |
-| **9** | Observability, Overload Policy, DR Posture, Unified FMEA & Runbooks | `10-RELIABILITY-DR-RUNBOOKS.md` |
-| **10** | 8-Point Principal Red-Team PRR Gate & Client Proof Pack | `11-HANDOFF-PACK.md` (`Go`/`Conditional`/`No-Go`) |
+| Understand | 1 Requirements | Approved list of features |
+| Plan | 2 Load, server size and cost · 3 Architecture and plan pack | `00-PLAN-PACK.md`, flowcharts, `00-preview.html` |
+| Build | 4 Data · 5 APIs and build plan · 6 Cache, load balancing, network · 7 Security · 8 Hosting, release, cost · 9 Monitoring and recovery · 10 Design review · 11 Build | Documents for builders, `AGENTS.md`, working software |
+| Prove | 12 Prove and hand over | Requirement tick list, recorded test runs, handoff |
+
+Small projects get 4 short documents, larger ones the full set. Extra modes: existing codebases and AI features.
 
 ---
 
-## Built-In Zero-Dependency Python 3 CLIs
+## Tools (Python 3, nothing to install)
 
 ```bash
-# 1. Query pre-researched local KB (0 web-search tokens; auto-warns if stale >180d)
-python3 scripts/lookup_kb.py --domain caching --permissive-only
-python3 scripts/lookup_kb.py --domain databases -q vector
-
-# 2. Compute Low / Expected / Burst capacity ranges, Tier, bottleneck & 1x/10x/100x unit cost
-python3 scripts/capacity_estimator.py --mau 25000 --media-mb-per-dau 5 --ai-calls-per-dau 4 --team-size 4
-
-# 3. Verify generated project handoff docs, evidence labels, P0 owners, secrets & .env.example sync
-python3 scripts/verify_handoff.py /path/to/project --tier 2
-
-# 4. Run skill self-tests
-python3 -m unittest discover -s tests -v
+python3 scripts/project.py status <project>            # where are we, what is next
+python3 scripts/project.py render <project>            # plan pack, flowcharts, clickable preview
+python3 scripts/project.py fields plan                 # how to fill the project record, with examples
+python3 scripts/lookup_kb.py --domain frameworks -q python   # options, licence, supported versions, source link
+python3 scripts/capacity_estimator.py --mau 25000      # online service: load, server size, cost range
+python3 scripts/capacity_estimator.py --visitors 5000 --days 2 --hours 8 --station "Desk:4:10"   # event: can the desks serve everyone?
+python3 scripts/prove.py <project>                     # runs the tests and records what really happened
+python3 scripts/verify_handoff.py <project> --phase launch   # GO, CONDITIONAL GO or NO-GO
+python3 -m unittest discover -s tests                  # tests of the skill itself
 ```
+
+The checker finds missing approvals, empty documents, planned parts that were never built, versions without security fixes, default passwords and claims nobody tested. It cannot judge whether a design is wise or a test is good, or stop somebody who forges the record on purpose; people still have to look. Documents may be written in any language.
 
 ---
 
-## Repository Structure
+## Folders
 
 ```text
-principal-architect/
-├── SKILL.md           # Context-lean router (130 lines, agentskills-v1)
-├── protocol/          # Decision Ledger, Guardrails, Unified FMEA → PRR Gate
-├── stages/            # 10 chronological stage playbooks
-├── modes/             # Triggered cross-cutting modes (AI/LLM, Brownfield)
-├── references/        # Compact pure-type & Signal Detector catalogs
-├── kb/                # 6 pre-researched OSS / Managed-OSS / Paid option tables (110+ tools)
-├── templates/         # 11 client-ready deliverables + AGENTS.md contract
-├── scripts/           # lookup_kb.py, capacity_estimator.py, verify_handoff.py
-├── tests/             # Automated unit tests + 5 Golden Anti-Overengineering benchmark cases
-├── install.sh         # Universal cross-agent symlink installer
-├── LICENSE            # Apache-2.0
-└── NOTICE             # Attribution & Non-Claim Notice (Rugved Jalit)
+SKILL.md      the steps and stops          stages/      one playbook per stage
+protocol/     approvals, plain language,   templates/   documents and the project record
+              decisions, guardrails        references/  types of technology, signals, screen design
+kb/           option tables, sources.json  scripts/     the tools above
+              and fetched facts.json       tests/       automatic tests and trial cases
+modes/        existing code, AI features
 ```
 
 ---
 
 ## Contributing & Attribution
 
-Contributions (especially quarterly `kb/*.md` pricing/license refreshes, new golden cases, and validator improvements) are warmly welcome! See [`CONTRIBUTING.md`](./CONTRIBUTING.md).
+Contributions (especially price and licence updates, new trial cases and better checks) are warmly welcome! See [`CONTRIBUTING.md`](./CONTRIBUTING.md).
 
 - **Use freely:** You own 100% of the architecture docs and code you build for your own projects.
 - **Preserve credit:** Per [`LICENSE`](./LICENSE) and [`NOTICE`](./NOTICE), all copies and derivative works of this skill must retain attribution to **Rugved Jalit** and may not claim original authorship or endorsement.

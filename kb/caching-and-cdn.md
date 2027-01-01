@@ -11,7 +11,6 @@
 | **Memcached** | Distributed In-Memory Cache | Ultra-fast, simple multi-threaded object caching | Open Source | **BSD-3** (no persistence, no complex data types, zero drama) |
 | **Garnet** *(Microsoft)* | In-Memory Key-Value Store | High-throughput, multi-threaded Redis-wire-compatible cache | Open Source | **MIT** (very permissive; .NET/Tsavorite storage engine) |
 | **Dragonfly** | In-Memory Key-Value Store | Vertical-scale, high-throughput multi-threaded Redis replacement | Source-Available + Paid Cloud | **⚠️ BSL 1.1 / DSAL** (free internal prod; cannot resell as managed DB) |
-| **KeyDB** | Multithreaded Key-Value Store | Multi-threaded Redis fork for high-concurrency caching | Open Source | **BSD-3** (slower community momentum post-Snap; prefer Valkey 8+) |
 | **Aerospike** | Distributed Key-Value DB | Sub-ms real-time edge/ad-tech/fraud caching & hybrid RAM+NVMe | Open Source + Paid Enterprise | **⚠️ AGPLv3 (CE)** / Proprietary (EE for strong consistency/24×7) |
 | **Upstash Redis** | Serverless Managed KV | Pay-per-request HTTP/REST serverless caching & rate limits | Free Tier + Paid Cloud | Managed SaaS (great for serverless/edge; watch high-RPS cost) |
 | **Amazon ElastiCache** | Managed Cache Service | Managed Valkey / Redis / Memcached on AWS | Paid | Managed AWS (Valkey nodes ~20–30% cheaper than Redis on AWS) |
@@ -26,7 +25,6 @@
 | **Hazelcast** | Distributed In-Memory Data Grid | Distributed caching, compute & real-time stream processing | Open Source + Paid Enterprise | **Apache-2.0** (core) / Commercial Enterprise |
 | **Apache Ignite** | Distributed In-Memory Platform | Large-scale distributed caching, SQL & in-memory computing | Open Source | **Apache-2.0** (heavy ops; Tier 3 / JVM enterprise) |
 | **Infinispan** | Distributed In-Memory Cache | Java/Quarkus distributed key-value caching & data grid | Open Source | **Apache-2.0** |
-| **Apache Geode** | Distributed In-Memory Data Grid | Low-latency enterprise distributed data caching | Open Source | **Apache-2.0** (heavyweight; legacy/enterprise) |
 | **Oracle Coherence** | Distributed In-Memory Data Grid | Mission-critical enterprise Java/Oracle caching | Commercial + Open Source edition | Proprietary (Enterprise) / **UPL-1.0** (Community Edition); sensible only for Java/Oracle estates |
 | **Ristretto / Otter (Go)** | Local In-Memory Cache | High-concurrency Go in-process caching | Open Source | **Apache-2.0 / MIT** |
 | **Moka (Rust)** | Local In-Memory Cache | Caffeine-inspired concurrent Rust in-process cache | Open Source | **MIT / Apache-2.0** |

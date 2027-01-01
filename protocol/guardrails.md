@@ -31,6 +31,7 @@ These guardrails override user buzzwords and default coding-agent habits.
 ---
 
 ## 2. Hard Buy-vs-Build Safety Rails
+- **Look before you build:** check `lookup_kb.py --domain readymade`. Say honestly when a ready product is cheaper.
 
 Strongly steer builders toward battle-tested managed primitives for high-risk
 commodities:
@@ -73,6 +74,8 @@ the architecture without a Ledger entry checking:**
 - **Zero Agent Production Credentials:** AI coding agents NEVER hold production
   API keys, DB passwords, or cloud root tokens. Production deploys flow ONLY
   through least-privilege CI/CD pipelines using short-lived OIDC tokens.
+- **No Spending:** The agent never buys, subscribes, orders or creates anything that costs
+  money, and never handles payment details. See "Development only" in `SKILL.md`.
 - **No Default Passwords:** No password in the code, filled in on a screen, or as
   a fallback in a compose file. The system refuses to start without real secrets,
   and the first administrator is created by a one-time setup step.

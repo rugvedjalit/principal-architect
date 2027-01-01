@@ -22,6 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import architecture  # noqa: E402
 import capacity_estimator  # noqa: E402
 import project as tracker  # noqa: E402
 import prove  # noqa: E402
@@ -73,17 +74,27 @@ class Project(unittest.TestCase):
         self.reload()
 
     def documents(self) -> None:
-        (self.root / "docs" / "03-DESIGN.md").write_text(filled("small-design.md") + "\nDjango, PostgreSQL, Caddy. 4 GB memory.\n", encoding="utf-8")
+        (self.root / "docs" / "03-DESIGN.md").write_text(filled("small-design.md") + "\nDjango, Django templates, PostgreSQL, Caddy. 4 GB memory.\n", encoding="utf-8")
         (self.root / "docs" / "07-BUILD-PLAN.md").write_text(filled("07-build-plan.md") + "\nSlice 1 covers R1, R2 and R3.\n", encoding="utf-8")
         (self.root / "docs" / "08-SECURITY-AND-OPERATIONS.md").write_text(filled("small-security-and-operations.md"), encoding="utf-8")
         (self.root / "docs" / "11-HANDOFF-PACK.md").write_text(filled("11-handoff-pack.md"), encoding="utf-8")
-        (self.root / "AGENTS.md").write_text(filled("AGENTS-contract.md") + "\nDjango, PostgreSQL, Caddy\n", encoding="utf-8")
+        (self.root / "AGENTS.md").write_text(filled("AGENTS-contract.md") + "\nDjango, Django templates, PostgreSQL, Caddy\n", encoding="utf-8")
 
     def code(self) -> None:
         (self.root / "requirements.txt").write_text("Django==5.2\n", encoding="utf-8")
         (self.root / "app").mkdir(exist_ok=True)
         (self.root / "app" / "views.py").write_text("def reserve():\n    return 'saved'\n", encoding="utf-8")
         (self.root / "compose.yaml").write_text("services:\n  db:\n    image: postgres:18\n  caddy:\n    image: caddy:2\n", encoding="utf-8")
+        self.code_places()
+
+    def code_places(self) -> None:
+        """Every place the deep dive names."""
+        for p in self.data["architecture"]["parts"]:
+            if p.get("code"):
+                path = self.root / p["code"]
+                (path if p["code"].endswith("/") else path.parent).mkdir(parents=True, exist_ok=True)
+                if not p["code"].endswith("/"):
+                    path.write_text("x\n", encoding="utf-8")
 
     def ready(self) -> None:
         self.approve("scope", "plan")
@@ -152,6 +163,207 @@ class TestGates(Project):
         (self.root / "docs" / "09-DELIVERY.md").write_text("# Delivery\nRuns on Cloud Run in Mumbai.\n", encoding="utf-8")
         self.data["changes"] = [{"id": "C1", "fact": "own server", "affects": ["docs/09-DELIVERY.md"], "updated": ["docs/09-DELIVERY.md"], "old_terms": ["Cloud Run"]}]
         self.assertProblem(tracker.change_errors(self.root, self.data), "still says 'Cloud Run'")
+
+
+class TestDataMap(Project):
+    """Where each kind of data lives is decided before the plan is approved."""
+
+    def problems(self) -> list[str]:
+        return tracker.plan_ready(tracker.tidy(self.data))
+
+    def test_example_is_complete(self) -> None:
+        self.assertEqual(self.problems(), [])
+
+    def test_plan_without_a_data_map_is_stopped(self) -> None:
+        self.data["data_map"] = []
+        self.assertProblem(self.problems(), "list each kind of data")
+
+    def test_photos_inside_the_database_are_questioned(self) -> None:
+        photo = {"what": "Covers", "kind": "image", "home": "PostgreSQL", "size": "2 GB", "keep": "always", "backup": "nightly"}
+        self.data["data_map"].append(photo)
+        self.assertProblem(self.problems(), "files belong in file storage")
+        photo["home"] = "Server disk folder /srv/files"
+        self.assertEqual(self.problems(), [])
+
+    def test_every_home_is_a_planned_technology(self) -> None:
+        self.data["data_map"][0]["home"] = "MongoDB"
+        self.assertProblem(self.problems(), "not in the technology list")
+
+    def test_a_copy_must_say_how_it_is_rebuilt(self) -> None:
+        self.data["data_map"][0]["copies"] = [{"where": "PostgreSQL text search", "updated_by": "trigger", "max_age": "0 seconds"}]
+        self.assertProblem(self.problems(), "'rebuild' is empty")
+
+    def test_one_home_only(self) -> None:
+        self.data["data_map"].append(dict(self.data["data_map"][0]))
+        self.assertProblem(self.problems(), "exactly one home")
+
+    def test_rules_cannot_be_forgotten(self) -> None:
+        self.data["rules"] = None
+        self.assertProblem(self.problems(), "rules: list the laws")
+
+    def test_industry_file_must_exist(self) -> None:
+        self.data["project"]["industry"] = "space travel"
+        self.assertProblem(tracker.scope_ready(tracker.tidy(self.data)), "project.industry")
+        self.data["project"]["industry"] = "other"
+        self.assertEqual(tracker.scope_ready(self.data), [])
+
+    def test_names_are_compared_by_words(self) -> None:
+        same, other = tracker._same_part, self.assertFalse
+        for a, b in (("PostgreSQL 18", "PostgreSQL text search"), ("PostgreSQL 18 with PostGIS", "PostgreSQL (PostGIS)"), ("Supabase", "Supabase Storage"), ("Cloudflare R2", "R2 bucket"), ("MariaDB", "MariaDB database on the server")):
+            self.assertTrue(same(a, b), (a, b))
+        for a, b in (("Go", "MongoDB"), ("Django", "a"), ("Database server", "My database"), ("Node.js 24", "Redis 24"), ("", "")):
+            other(same(a, b), (a, b))
+
+    def test_usual_places_for_files_are_accepted(self) -> None:
+        photo = {"what": "Covers", "kind": "image", "size": "2 GB", "keep": "always", "backup": "nightly"}
+        self.data["data_map"].append(photo)
+        self.data["technologies"][1]["name"] = "Supabase"
+        next(p for p in self.data["architecture"]["parts"] if p["id"] == "db")["tech"] = "Supabase"
+        self.data["data_map"][0].update(home="Supabase", copies=[])
+        for home in ("Supabase Storage", "Server folder /srv/files", "सर्वर फ़ोल्डर /srv/files", "Git repository", "C:\\files"):
+            photo["home"] = home
+            self.assertEqual(self.problems(), [], home)
+        photo["home"] = "Supabase"
+        self.assertProblem(self.problems(), "files belong in file storage")
+
+    def test_files_beside_any_kind_of_database_data_are_questioned(self) -> None:
+        self.data["data_map"][0]["kind"] = "map"
+        self.data["data_map"][1]["home"] = "PostgreSQL"
+        self.assertProblem(self.problems(), "files belong in file storage")
+
+    def test_plain_texts_do_not_vanish(self) -> None:
+        for key in ("rules", "to_arrange", "data_map"):
+            good, self.data[key] = self.data[key], ["Buy a domain"]
+            self.assertProblem(self.problems(), f"{key}: every entry must be an object")
+            self.data[key] = good
+        for copies in ("Meilisearch", ["Meilisearch"]):
+            self.data["data_map"][0]["copies"] = copies
+            self.assertProblem(self.problems(), "copies: every entry must be an object")
+
+    def test_dropping_backup_or_rules_after_approval_closes_the_plan(self) -> None:
+        self.approve("scope", "plan")
+        approved = copy.deepcopy(self.data)
+        for change in (lambda d: d["data_map"][0].update(backup="none"), lambda d: d.update(rules=[]), lambda d: d["data_map"][0].update(copies=[])):
+            self.data = copy.deepcopy(approved)
+            change(self.data)
+            self.assertProblem(tracker.check_gate(self.root, self.data, "plan"), "changed after the user approved")
+
+    def test_industry_may_be_written_in_several_ways(self) -> None:
+        for value in ("industries/education.md", "Education, finance", ["real estate", "government-ngo"]):
+            self.data["project"]["industry"] = value
+            self.assertEqual(tracker.scope_ready(tracker.tidy(self.data)), [], value)
+        self.data["project"]["industry"] = ["education", "finance", "other"]
+        self.assertProblem(tracker.scope_ready(tracker.tidy(self.data)), "one or two")
+
+    def test_price_is_not_bent_to_the_budget(self) -> None:
+        """A trial planned an 8 GB government server for 300 rupees a month."""
+        self.data["server"].update(already_owned=False, where="Rented cloud server in India", ram_gb="8")
+        self.data["cost"].update(currency="INR", monthly_low="300 (estimate)", monthly_high="1000 (estimate)")
+        errors = self.problems()
+        self.assertProblem(errors, "too good to be true")
+        self.assertProblem(errors, "server.price_from is empty")
+        self.data["server"]["price_from"] = "DigitalOcean 4 vCPU / 8 GB, USD 48 a month, read 2027-01-01"
+        self.data["cost"].update(monthly_low="4,500", monthly_high="6,500")
+        self.assertEqual(self.problems(), [])
+        self.assertIn("DigitalOcean", render_pack.plan_pack_md(self.data))
+        self.data["server"]["price_from"] = "Free plan of a cloud provider, 8 GB, read 2027-01-01"
+        self.data["cost"]["monthly_low"] = "0"
+        self.assertEqual(self.problems(), [])
+        self.data["server"].update(ram_gb="managed by provider", price_from="")
+        self.assertEqual(self.problems(), [])
+
+    def test_projects_from_version_2_0_still_work(self) -> None:
+        for key in ("format", "data_map", "rules"):
+            del self.data[key]
+        del self.data["project"]["industry"]
+        self.assertEqual(self.problems(), [])
+
+    def test_projects_from_version_2_1_still_work(self) -> None:
+        self.data["format"] = "2.1"
+        for t in self.data["technologies"]:
+            for key in ("layer", "version", "supported_until"):
+                del t[key]
+        self.assertEqual(self.problems(), [])
+
+    def test_plan_does_not_start_on_a_tool_without_a_future(self) -> None:
+        tech = self.data["technologies"][1]
+        tech.update(name="Oak", version="17.0.0", supported_until="")
+        found = [p for p in self.problems() if "Oak" in p]
+        self.assertTrue(found)
+        self.assertIn("Hono", found[0])
+        tech["keep_because"] = "The shop runs on it today; it moves to Hono before June 2027"
+        self.assertLess(len([p for p in self.problems() if "Oak" in p]), len(found))
+
+    def test_plan_names_the_whole_stack_with_versions(self) -> None:
+        tech = self.data["technologies"]
+        for key, value, problem in (("layer", "", "'layer' must be"), ("version", "latest", "'version' needs the number"), ("supported_until", "", "'supported_until' is empty"), ("version", "12.4", "no security fixes since 2024-11-21")):
+            before, tech[1][key] = tech[1][key], value
+            self.assertProblem(self.problems(), problem)
+            tech[1][key] = before
+        tech[1].update(version="service", supported_until="")
+        self.assertEqual(self.problems(), [])
+        screens = tech.pop()
+        self.assertProblem(self.problems(), "nothing is chosen for 'screens' (UI framework)")
+        self.data["stack_notes"] = {"screens": "a ready-made product brings its own"}
+        self.assertEqual(self.problems(), [])
+        tech.append(screens)
+        pack = render_pack.plan_pack_md(self.data)
+        self.assertLess(pack.index("| UI framework | Django templates"), pack.index("| Backend | Django | 5.2.20 | 2028-04-30"))
+
+    def test_another_main_version_needs_a_new_yes(self) -> None:
+        self.approve("scope", "plan")
+        self.data["technologies"][1]["version"] = "18.9"
+        self.assertEqual(tracker.check_gate(self.root, self.data, "plan"), [])
+        self.data["technologies"][1]["version"] = "19.0"
+        self.assertProblem(tracker.check_gate(self.root, self.data, "plan"), "changed after the user approved")
+
+    def test_moving_data_after_approval_closes_the_plan(self) -> None:
+        self.approve("scope", "plan")
+        self.data["data_map"][0]["home"] = "Django"
+        self.assertProblem(tracker.check_gate(self.root, self.data, "plan"), "changed after the user approved")
+
+    def test_user_sees_data_and_rules(self) -> None:
+        files = render_pack.outputs(self.root, self.data)
+        for name in ("00-PLAN-PACK.md", "00-preview.html"):
+            self.assertIn("Your information and where it is kept", files[name])
+            self.assertIn("Rules that apply", files[name])
+
+
+class TestIndustries(unittest.TestCase):
+    def test_every_file_is_complete_and_short(self) -> None:
+        names = tracker.industries()
+        self.assertEqual(len(names), 11)
+        for name in names:
+            body = (ROOT / "industries" / f"{name}.md").read_text(encoding="utf-8")
+            self.assertNotIn("{{", body, name)
+            self.assertLess(len(body.splitlines()), 75, name)
+            self.assertIn("## Rules to check", body, name)
+            self.assertRegex(body, r"Checked 20\d\d-\d\d-\d\d", name)
+            if name != "other":
+                for part in ("**People:**", "**First version", "## Questions worth asking", "## Must never go wrong", "## Data", "## Ready-made first", "## Common mistakes"):
+                    self.assertIn(part, body, name)
+
+    def test_links_inside_the_skill_work(self) -> None:
+        for path in [*ROOT.glob("*.md"), *(p for folder in ("stages", "references", "industries", "modes", "protocol", "kb") for p in (ROOT / folder).glob("*.md"))]:
+            for target in re.findall(r"\]\((\.{1,2}/[^)#\s]+)", path.read_text(encoding="utf-8")):
+                self.assertTrue((path.parent / target).exists(), f"{path.name}: {target}")
+
+
+class TestDevelopmentOnly(unittest.TestCase):
+    def test_skill_says_it_never_spends_money(self) -> None:
+        self.assertIn("never spend money", (ROOT / "SKILL.md").read_text(encoding="utf-8"))
+
+    def test_only_the_refresh_script_uses_the_internet_and_only_reads(self) -> None:
+        for path in (ROOT / "scripts").glob("*.py"):
+            body = path.read_text(encoding="utf-8")
+            if path.name != "refresh_kb.py":
+                self.assertNotRegex(body, r"urllib|http\.client|import socket|import requests|smtplib", path.name)
+            else:
+                self.assertNotRegex(body, r"\bdata=|\"POST\"|\"PUT\"", path.name)
+
+    def test_no_referral_links(self) -> None:
+        for path in [ROOT / "README.md", ROOT / "kb" / "sources.json", *(ROOT / "kb").glob("*.md"), *(ROOT / "industries").glob("*.md"), *(ROOT / "references").glob("*.md")]:
+            self.assertNotRegex(path.read_text(encoding="utf-8"), r"[?&](ref|aff|affiliate|utm_\w+|referral\w*)=", path.name)
 
 
 class TestPlanPack(Project):
@@ -289,10 +501,10 @@ class TestHandoff(Project):
         body = path.read_text(encoding="utf-8")
         heading = re.findall(r"(?m)^## (.+)$", body)[-1]
         without = body[: body.rindex("## " + heading)]
-        path.write_text(without + "\nDjango, PostgreSQL, Caddy. 4 GB memory.\n", encoding="utf-8")
+        path.write_text(without + "\nDjango, Django templates, PostgreSQL, Caddy. 4 GB memory.\n", encoding="utf-8")
         self.assertProblem(self.launch()["errors"], "is missing")
         name = re.sub(r"^\d+[.)]?\s*|\(.*?\)", "", heading)
-        path.write_text(without + f"\nDjango, PostgreSQL, Caddy. 4 GB memory.\n\nNot needed here: {name} (small project)\n", encoding="utf-8")
+        path.write_text(without + f"\nDjango, Django templates, PostgreSQL, Caddy. 4 GB memory.\n\nNot needed here: {name} (small project)\n", encoding="utf-8")
         self.assertEqual(self.launch()["errors"], [])
 
     def test_approved_pack_no_longer_asks_for_a_yes(self) -> None:
@@ -379,7 +591,7 @@ class TestCannotCheat(Project):
         self.write()
         path = self.root / "docs" / "03-DESIGN.md"
         parts = "\n".join(f"## {n}. \u092d\u093e\u0917 {n}\n\u092f\u0939 \u092a\u0941\u0938\u094d\u0924\u0915\u093e\u0932\u092f \u0915\u093e \u0938\u0930\u0932 \u0935\u093f\u0935\u0930\u0923 \u0939\u0948 \u0914\u0930 \u0907\u0938\u092e\u0947\u0902 \u0938\u092c \u0932\u093f\u0916\u093e \u0939\u0948\u0964" for n in range(1, 7))
-        path.write_text(parts + "\nDjango, PostgreSQL, Caddy. 4 GiB\n", encoding="utf-8")
+        path.write_text(parts + "\nDjango, Django templates, PostgreSQL, Caddy. 4 GiB\n", encoding="utf-8")
         self.assertEqual([e for e in self.launch()["errors"] if "03-DESIGN" in e], [])
 
     def test_ordinary_code_words_are_not_unfinished_text(self) -> None:
@@ -429,7 +641,7 @@ class TestCannotCheat(Project):
     def test_every_part_of_the_record_is_explained(self) -> None:
         """A small model got stuck reading the scripts to learn the fields."""
         blank = json.loads((ROOT / "templates" / "project.blank.json").read_text(encoding="utf-8"))
-        self.assertEqual(set(blank) - set(tracker.FIELDS), {"gates"})
+        self.assertEqual(set(blank) - set(tracker.FIELDS), {"gates", "format"})
         for name in [*tracker.FIELD_GROUPS, *tracker.FIELDS]:
             code, out = quiet(tracker.main, ["fields", name])
             self.assertEqual(code, 0, name)
@@ -489,6 +701,118 @@ class TestSkillFiles(unittest.TestCase):
 
     def test_example_record_is_complete(self) -> None:
         self.assertEqual(tracker.plan_ready(copy.deepcopy(EXAMPLE)), [])
+
+
+class TestDeepDive(Project):
+    """An overview with six boxes is not an architecture."""
+
+    def part(self, pid: str) -> dict:
+        return next(p for p in self.data["architecture"]["parts"] if p["id"] == pid)
+
+    def test_the_example_is_complete_and_written_down(self) -> None:
+        self.assertEqual(architecture.errors(self.data), [])
+        files = render_pack.outputs(self.root, self.data)
+        paper = files["00-ARCHITECTURE.md"]
+        self.assertIn("  - **Reservations** (Software): Holds one copy", paper)
+        for words in ("POST /books/<id>/reserve", "one open hold for each copy (unique)", "does not wait", "Someone was faster", "Runs by itself"):
+            self.assertIn(words, paper)
+        self.assertIn("Find books, Reservations, Lending desk, End old holds", files["00-PLAN-PACK.md"])
+
+    def test_a_new_plan_needs_it_and_an_old_one_does_not(self) -> None:
+        del self.data["architecture"]
+        self.assertProblem(tracker.plan_ready(self.data), "split the system into its parts")
+        self.assertNotIn("00-ARCHITECTURE.md", render_pack.outputs(self.root, self.data))
+        self.data["format"] = "2.2"
+        self.assertEqual([e for e in tracker.plan_ready(self.data) if "architecture" in e], [])
+        self.data["architecture"] = {"parts": [{"id": "a"}]}
+        self.assertProblem(tracker.plan_ready(self.data), "architecture part 'a'")
+        for broken in ([], "text", {"parts": "text", "links": [1], "paths": None}):
+            self.data.update(format="2.3", architecture=broken)
+            self.assertProblem(tracker.plan_ready(self.data), "split the system into its parts")
+
+    def test_shallow_or_wrong_maps_are_refused(self) -> None:
+        cases = [
+            (lambda d: [p.update({"in": ""}) for p in d["parts"] if p.get("in") == "app"], "part 'app': look inside it"),
+            (lambda d: self.part("reserve").pop("steps"), "'steps' is empty"),
+            (lambda d: self.part("expire").pop("fails"), "'fails' is empty"),
+            (lambda d: self.part("db").pop("holds"), "'holds' is empty"),
+            (lambda d: self.part("reserve").update({"in": "shop"}), "inside 'shop', which does not exist"),
+            (lambda d: self.part("app").update({"in": "reserve"}), "inside itself"),
+            (lambda d: self.part("dump").update({"in": ""}), "only one component inside"),
+            (lambda d: d["parts"].append(dict(self.part("db"))), "two parts have the id 'db'"),
+            (lambda d: d["links"][0].update(to="cloud"), "part 'cloud' does not exist"),
+            (lambda d: d["links"][0].update({"from": "app", "to": "reserve"}), "one is inside the other"),
+            (lambda d: d["links"][2].update(how="", wait="sometimes"), "'how' is empty"),
+            (lambda d: d["links"][2].update(wait="sometimes"), "'wait' must be"),
+            (lambda d: d.update(links=[k for k in d["links"] if "lend" not in (k["from"], k["to"])]), "nothing is connected to it"),
+            (lambda d: d.update(paths=[]), "at least one important action"),
+            (lambda d: d["paths"][0]["steps"][1].update(to="check"), "no link joins 'web' and 'check'"),
+            (lambda d: [s.pop("if_fails", 0) for s in d["paths"][0]["steps"]], "what happens 'if_fails'"),
+            (lambda d: [p.update(requirements=["R1"]) for p in d["parts"]], "responsible for R2"),
+            (lambda d: self.part("app").update(requirements=["R1", "R77"]), "R77, which is not a requirement"),
+            (lambda d: self.part("web").update(tech="nginx", name="Door"), "'Caddy' is in the tech stack"),
+        ]
+        good = copy.deepcopy(self.data)
+        for change, problem in cases:
+            with self.subTest(problem):
+                self.data = copy.deepcopy(good)
+                change(self.data["architecture"])
+                self.assertProblem(architecture.errors(self.data), problem)
+
+    def test_the_whole_system_is_one_drawing(self) -> None:
+        paper, pack = (render_pack.outputs(self.root, self.data)[n] for n in ("00-ARCHITECTURE.md", "00-PLAN-PACK.md"))
+        for words in ("flowchart LR", 'subgraph z2["Office PC"]', "port 80, 443", "| Microservices | Five programs", "Load balancer", "22 only from the office network"):
+            self.assertIn(words, paper)
+        self.assertEqual(paper.count("subgraph "), paper.count("\n  end"))
+        self.assertIn("Architecture: Modular monolith", pack)
+
+    def test_the_drawing_must_be_complete(self) -> None:
+        def services(d: dict) -> None:
+            d["style"]["name"] = "Microservices"
+            d["parts"].append({**self.part("app"), "id": "pay", "name": "Payments"})
+            d["links"].append({"from": "pay", "to": "db", "what": "payments", "how": "SQL", "wait": "waits"})
+
+        cases = [
+            (lambda d: d.pop("style"), "architecture.style: 'name' is empty"),
+            (lambda d: d["style"]["not_chosen"].pop(), "at least 2 other styles"),
+            (lambda d: d.update(places=[]), "name every device, computer"),
+            (lambda d: d["places"][2].pop("open"), "place 'pc': 'open' is empty"),
+            (lambda d: d["places"][0].update(kind="phone"), "place 'hand': 'kind' must be"),
+            (lambda d: d["places"][0].update({"in": "moon"}), "inside 'moon', which does not exist"),
+            (lambda d: d["places"][0].update({"in": "hand"}), "place 'hand': it is inside itself"),
+            (lambda d: d["places"].append({"id": "x", "name": "X", "kind": "device"}), "place 'x': nothing runs there"),
+            (lambda d: d["places"].append(dict(d["places"][0])), "two places have the same id"),
+            (lambda d: self.part("app").pop("tier"), "part 'app': 'tier' must be"),
+            (lambda d: self.part("app").update(runs="cloud"), "part 'app': 'runs' must be"),
+            (lambda d: self.part("db").pop("port"), "part 'db': 'port' is empty"),
+            (lambda d: d["later"][0].pop("when"), "needs name, tier, does, and when"),
+            (lambda d: d.update(later=[]), "name what is added first"),
+            (lambda d: self.part("web").update(tier="care") or d["later"].pop(), "nothing stands in 'edge'"),
+            (lambda d: d["style"].update(name="Microservices"), "at least 2 parts in tier 'app'"),
+            (services, "2 services use the same store"),
+        ]
+        good = copy.deepcopy(self.data)
+        for change, problem in cases:
+            with self.subTest(problem):
+                self.data = copy.deepcopy(good)
+                change(self.data["architecture"])
+                self.assertProblem(architecture.errors(self.data), problem)
+        self.data = copy.deepcopy(good)
+        services(self.data["architecture"])
+        self.part("db")["tier"] = "async"  # a message broker may be shared
+        self.assertEqual([e for e in architecture.errors(self.data) if "same store" in e], [])
+        self.data = copy.deepcopy(good)
+        for key in ("style", "places", "later"):  # a record from version 2.3 keeps its own rules
+            self.data["architecture"].pop(key)
+        self.data["format"] = "2.3"
+        self.assertEqual(architecture.errors(self.data), [])
+
+    def test_code_folders_are_looked_up_at_the_end(self) -> None:
+        self.assertEqual(len(verify_handoff.missing_code(self.root, self.data)), 7)
+        self.code_places()
+        self.assertEqual(verify_handoff.missing_code(self.root, self.data), [])
+        self.part("web")["code"] = "../outside"
+        self.assertEqual(len(verify_handoff.missing_code(self.root, self.data)), 1)
 
 
 if __name__ == "__main__":

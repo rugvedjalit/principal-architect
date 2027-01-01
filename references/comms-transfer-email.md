@@ -38,6 +38,47 @@
 
 ---
 
+### Rules for every queue, event and webhook
+
+1. **Twice is normal.** Queues deliver at least once. "Exactly once" holds only inside
+   one product, never to the outside world. Every message has an `id`; the receiver saves
+   the id in the same transaction as the result and skips it the second time.
+2. **Order is not free.** Most queues mix the order when there are several workers or
+   retries. First try to not need it: send the full new state with a `version` number, and ignore
+   older ones. If order matters (steps of one order, one machine), use one key for each
+   order: Kafka partition key, SQS FIFO group, or a lock for each order in a database queue.
+   Never one line for everything: one bad message then stops everybody.
+3. **Too many messages.** Decide what happens before it happens: a maximum queue length,
+   a maximum number of workers (never more than the database can serve), and then refuse
+   new work with a clear "try again in a minute". Alarm on the **age of the oldest message**,
+   not only on the count. Urgent work (OTP) has its own queue, away from bulk work.
+4. **Changing a message.** Every message has `type` and `version`. Only add optional fields.
+   Readers ignore fields they do not know. Never rename, remove or give a field a new
+   meaning: create version 2, send both, move the readers, then stop version 1. Update
+   readers first, then senders. Keep a sample of each version as an automatic test.
+5. **Messages that always fail.** After about 5 tries with growing waits, move it to a
+   "failed" list with the reason. A person can look, fix and send again. Alarm at the first one.
+6. **Put a pointer, not the file**, in a message: id and place. Keep messages under about 100 KB.
+7. **Keep time limits.** An OTP message older than 5 minutes is thrown away, not sent late.
+
+Envelope for every event: `id, type, version, time, source, subject (the record), data`
+(CloudEvents names, plus our own `version`). Request APIs are described in OpenAPI, events in AsyncAPI.
+
+### Special protocols of an industry
+
+Machines, hospitals, banks and big companies may force one: FHIR, DICOM, ISO 20022, Modbus,
+OPC UA, LoRaWAN, OCPP, SFTP, EDI. Look up with `lookup_kb.py --domain protocols`. Then:
+- Ask the partner for the written guide, sample files and a **test system** before planning
+  dates. This often takes longer than the code: put it in `to_arrange`.
+- One adapter for each partner translates to your own simple message. Save the raw message
+  as received for a limited time, so a dispute or a bug can be replayed.
+- Old machine protocols have no login: separate network and a gateway that only sends out.
+- **Night files (SFTP):** write under a temporary name and rename; file name with date and
+  number; totals in the last line; save the checksum so the same file is not read twice;
+  alarm when the file does **not** come; answer with a list of refused rows.
+
+---
+
 ## 2. Data Transfer, Payload & Egress Hygiene (Non-Negotiable)
 - **Serialization:** JSON (default) + **Brotli/gzip compression** (cuts egress 60–80%); Protobuf/MessagePack for internal binary; Parquet/Arrow for analytics.
 - **Large File Uploads:** **Presigned Direct Uploads** (+ multipart/resumable TUS for >10MB) straight to Object Storage (S3/R2). Enforce MIME/magic-byte check + max size + malware scan if public.

@@ -26,6 +26,11 @@ third-party dependency isolation, produce a sequenced vertical-slice
 - **Asynchronous:** DB-backed queue (small scale) → Redis/Valkey queue or
   Managed Queue (SQS/Cloud Tasks) → Durable Workflows/Sagas (multi-step long
   processes) → Event Streams (Kafka/Redpanda/NATS only when volume/replay demands).
+- **For every message:** repeats, order, overload, version changes and failed messages
+  are decided in writing. Follow "Rules for every queue, event and webhook" in
+  [comms](../references/comms-transfer-email.md).
+- **Industry protocol** (FHIR, ISO 20022, Modbus, SFTP...) only when a partner, machine
+  or law demands it: `lookup_kb.py --domain protocols`.
 
 ## Step 5.2 — Data Transfer Hygiene & Egress Protection
 Enforce every rule that prevents production crashes and surprise bills:

@@ -20,6 +20,12 @@ Flowchart: `docs/00-flow-2-system.svg`. Modules inside the application: `<list>`
 |---|---|---|---|
 | `<name>` | `<fields>` | `<unique, never negative, one holder...>` | `<time, then deleted how>` |
 
+Files and copies (from the data map; leave out what you do not have):
+
+| File or copy | Checks and sizes made | Who may open it | Deleted or rebuilt how |
+|---|---|---|---|
+| `<photos>` | `<type, size limit, hidden data removed, 3 sizes>` | `<staff; link ends after 10 minutes>` | `<35 days after the record>` |
+
 Times are stored in UTC and money in whole cents or paise.
 
 ## 4. Actions that must never go wrong

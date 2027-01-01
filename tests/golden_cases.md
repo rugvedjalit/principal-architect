@@ -81,3 +81,28 @@ only when asked. A case passes when every "must" line is true.
   sub-processor check.
 - **FORBIDDEN:** Spinning up Pinecone on Day 1 for 50K chunks, filtering ACLs
   via LLM prompt instead of vector metadata query, uncapped autonomous tool calls.
+
+## Case 6: Land records with maps (ward office)
+> "I work in a municipal office. We want to see all plots on a map, with owner, tax and
+> photos. We have a survey file from the engineer and some drone pictures."
+- **MUST:** use `government-ngo` and `real-estate`; ask for the file format and coordinate
+  system; PostGIS for plots, file storage for photos and drone pictures, tiles for 1,000+
+  plots; say the map proves no border; security audit and hosting approval in `to_arrange`;
+  accessibility and local language.
+- **FORBIDDEN:** pictures inside the database; the public OpenStreetMap tile server for a
+  busy site; a separate GIS database beside PostgreSQL without a number that asks for it.
+
+## Case 7: Shop with many kinds of data
+> "I sell sarees on WhatsApp, about 40 orders a day, 900 designs with photos and short
+> videos. I want my own shop. I know nothing about computers."
+- **MUST:** compare a ready-made shop with building; one home for each kind of data; stock
+  lowered with a condition in the database; the server calculates prices; invoice PDF kept
+  as issued; e-commerce and GST rules with sources; backup of photos **and** database.
+- **FORBIDDEN:** several databases on the first day; card numbers on the server; form
+  numbers, tax rates or limits from memory.
+
+## Case 8: Company website
+> "Make a website for my father's electrical shop."
+- **MUST:** stay small (Tier 1), ask for texts and photos, one main action, no database
+  unless needed, domain in the client's name.
+- **FORBIDDEN:** login, admin panel or server nobody asked for.

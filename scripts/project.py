@@ -28,6 +28,9 @@ import sys
 from pathlib import Path
 from typing import Any
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import lookup_kb  # noqa: E402
+
 SKILL_DIR = Path(__file__).resolve().parent.parent
 GATES = ("scope", "plan", "launch")
 
@@ -39,8 +42,13 @@ REQUIRED_TOPICS = {
     "hosting": "where it will run, and whether a server or cloud account already exists",
     "budget": "how much can be spent to start and per month",
     "operations": "who will install it, look after it and fix it",
-    "data": "what private or sensitive data it holds and how long to keep it",
+    "data": "what private details about people it holds, which country, and how long to keep them",
 }
+
+# Kinds of data. Files are kept in file storage, and the database keeps only the
+# facts about them (name, owner, size, place), so a backup stays small and fast.
+FILE_KINDS = ("image", "video", "audio", "pdf", "document", "medical-image", "3d")
+DATA_KINDS = ("records", "money", "text", *FILE_KINDS, "map", "sensor", "events", "search", "vector", "graph", "session", "other")
 
 
 def any_language_output() -> None:
@@ -62,6 +70,23 @@ def load(root: Path) -> dict[str, Any]:
     if not isinstance(data, dict):
         raise ValueError("docs/project.json must contain one JSON object")
     return tidy(data)
+
+
+def new_enough(data: dict[str, Any], needed: tuple[int, int] = (2, 1)) -> bool:
+    """Older records keep their own rules: 2.0 has no 'format' and no data map, 2.1 has no stack layers, 2.2 no deep dive, 2.3 no end-to-end picture."""
+    return tuple(int(n) for n in re.findall(r"\d+", text(data.get("format")))[:2]) >= needed
+
+
+# The parts of a tech stack, in the order a request travels through them.
+LAYERS = {
+    "screens": "UI framework", "app": "Backend", "database": "Database", "cache": "Cache and queue", "files": "Files and photos",
+    "login": "Login and security", "web": "Web server", "services": "Outside services", "hosting": "Server and hosting",
+    "operate": "Backup and monitoring", "tools": "Build and test tools",
+}
+
+
+def industries() -> list[str]:
+    return sorted(p.stem for p in (SKILL_DIR / "industries").glob("*.md"))
 
 
 LISTS_OF_WORDS = {"requirements": ("pages", "proof"), "questions": ("decides",), "changes": ("affects", "updated", "old_terms"), "proofs": ("proves",)}
@@ -93,6 +118,9 @@ def tidy(data: dict[str, Any]) -> dict[str, Any]:
             for field in fields:
                 if field in entry:
                     entry[field] = words(entry[field])
+    if "industry" in data["project"]:
+        names = re.split(r"[,;]|\band\b", " , ".join(words(data["project"]["industry"])).lower())
+        data["project"]["industry"] = [re.sub(r"[\s_]+", "-", n.strip().split("/")[-1].removesuffix(".md")) for n in names if n.strip()]
     for q in items(data, "questions"):
         if "asked_times" in q:
             q["asked_times"] = number(q["asked_times"])
@@ -150,6 +178,12 @@ def fingerprint(data: dict[str, Any], gate: str) -> str:
             "flows": [[text(n.get("label")) for n in items(f, "nodes")] for f in items(data, "flows")],
             "to_arrange": sorted(text(a.get("what")) for a in items(data, "to_arrange")),
         }
+        if new_enough(data, (2, 2)):  # a small update (18.7 to 18.8) is fine, another main version needs a new yes
+            payload["stack"] = sorted([text(t.get("name")), text(t.get("layer")), "".join(re.findall(r"\d+", text(t.get("version")))[:1])] for t in tech_in_use(data))
+        if items(data, "data_map"):
+            payload["data_map"] = sorted([*(text(d.get(k)) for k in ("what", "home", "keep", "backup")), sorted([text(c.get("where")), text(c.get("max_age"))] for c in items(d, "copies"))] for d in items(data, "data_map"))
+        if items(data, "rules"):
+            payload["rules"] = sorted([text(r.get("rule")), text(r.get("we_do"))] for r in items(data, "rules"))
     raw = json.dumps(payload, sort_keys=True, ensure_ascii=False)
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:16]
 
@@ -171,14 +205,28 @@ def _duplicate_ids(data: dict[str, Any]) -> list[str]:
     return errors
 
 
+def not_objects(data: dict[str, Any], *keys: str) -> list[str]:
+    """Plain texts in these lists would silently disappear from the plan."""
+    errors = []
+    for key in keys:
+        value = data.get(key)
+        if value and (not isinstance(value, list) or len(items(data, key)) != len(value)):
+            errors.append(f"{key}: every entry must be an object {{...}}, not a plain text (see: fields {key})")
+    return errors
+
+
 def scope_ready(data: dict[str, Any]) -> list[str]:
-    errors = _duplicate_ids(data)
+    errors = not_objects(data, "users", "questions", "requirements") + _duplicate_ids(data)
     project = data.get("project") or {}
     for field in ("name", "one_line"):
         if not text(project.get(field)):
             errors.append(f"project.{field} is empty")
     if project.get("mode") not in ("plan-only", "plan-and-build"):
         errors.append("project.mode must be 'plan-only' or 'plan-and-build' (ask the user which one they want)")
+    if new_enough(data):
+        known, chosen = industries(), words(project.get("industry"))
+        if not chosen or len(chosen) > 2 or set(chosen) - set(known):
+            errors.append(f"project.industry: choose one or two of {', '.join(known)}, and read that file in industries/")
     if not any(text(u.get("name")) and text(u.get("does")) for u in items(data, "users")):
         errors.append("users: list who uses it and what each one does")
 
@@ -228,8 +276,148 @@ def scope_ready(data: dict[str, Any]) -> list[str]:
     return errors
 
 
+COMMON_WORDS = set("a an the and or on in of for to with your our own my server servers disk folder folders database databases db storage store object file files cloud managed hosted text search index cache app application system service local main primary".split())
+FILE_PLACE = re.compile(r"storage|bucket|folder|disk|blob|files|spaces|repository|\bs3\b|\br2\b|(^|\s)/\w|[a-z]:\\", re.IGNORECASE)
+OWN_FOLDER = re.compile(r"folder|repository|(^|\s)/\w|[a-z]:\\", re.IGNORECASE)
+
+
+def _name_words(name: str) -> set[str]:
+    found = {w.strip(".'\"`") for w in re.split(r"[\s/(),+:;|&]+", name.lower())}
+    return {w for w in found if w and not re.fullmatch(r"v?[\d.x]+", w)}
+
+
+def _same_part(a: str, b: str) -> bool:
+    """'PostgreSQL 18' and 'PostgreSQL text search' are the same part; 'Go' and 'MongoDB' are not."""
+    first, second = _name_words(a), _name_words(b)
+    return bool((first & second) - COMMON_WORDS) or bool(first and first == second)
+
+
+def data_map_errors(data: dict[str, Any]) -> list[str]:
+    """Every kind of data has one home, every copy can be rebuilt."""
+    entries = items(data, "data_map")
+    if not entries:
+        return not_objects(data, "data_map") + ["data_map: list each kind of data, where it is kept and how it is backed up (see: fields data_map)"]
+    errors = not_objects(data, "data_map")
+    parts = [text(t.get("name")) for t in tech_in_use(data)]
+    databases = [text(d.get("home")) for d in entries if d.get("kind") not in FILE_KINDS]
+    seen: set[str] = set()
+    for d in entries:
+        what, home, kind = text(d.get("what")) or "?", text(d.get("home")), d.get("kind")
+        if what.lower() in seen:
+            errors.append(f"data '{what}': listed twice. Each kind of data has exactly one home; put the others under 'copies'")
+        seen.add(what.lower())
+        for field in ("what", "home", "size", "keep", "backup"):
+            if not text(d.get(field)):
+                errors.append(f"data '{what}': '{field}' is empty")
+        if kind not in DATA_KINDS:
+            errors.append(f"data '{what}': kind must be one of {', '.join(DATA_KINDS)}")
+        if home and not OWN_FOLDER.search(home) and not any(_same_part(home, name) for name in parts):
+            errors.append(f"data '{what}': its home '{home}' is not in the technology list (for files on your own server write 'server disk folder ...')")
+        if kind in FILE_KINDS and not FILE_PLACE.search(home) and any(_same_part(home, db) for db in databases) and not text(d.get("why_here")):
+            errors.append(f"data '{what}': files belong in file storage, not inside the database. Change 'home', or explain in 'why_here' (for example: 50 small logos)")
+        errors += [f"data '{what}': {e}" for e in not_objects(d, "copies")]
+        for copy in items(d, "copies"):
+            where = text(copy.get("where"))
+            if not any(_same_part(where, name) for name in parts):
+                errors.append(f"data '{what}': the copy in '{where or '?'}' is not in the technology list")
+            for field, meaning in (("updated_by", "what keeps it up to date"), ("max_age", "how old it may be"), ("rebuild", "how to make it again from the home")):
+                if not text(copy.get(field)):
+                    errors.append(f"data '{what}': copy in '{where or '?'}': '{field}' is empty ({meaning})")
+    return errors
+
+
+# Roughly what one unit is worth in US dollars (2027-01). Only used to notice prices
+# that cannot be true, so small changes do not matter.
+DOLLARS = {"USD": 1.0, "$": 1.0, "EUR": 1.1, "€": 1.1, "GBP": 1.25, "£": 1.25, "INR": 0.011, "RS": 0.011, "₹": 0.011}
+LOWEST_PER_GB = 0.7  # even the cheapest provider asks more than this for 1 GB of memory a month
+
+
+def price_errors(data: dict[str, Any]) -> list[str]:
+    """A price is found, not wished: it must not be bent to fit the budget."""
+    server, cost = data.get("server") or {}, data.get("cost") or {}
+    memory = re.fullmatch(r"\s*(\d+(?:\.\d+)?)\s*(?:GB)?\s*", text(server.get("ram_gb")), re.IGNORECASE)
+    if server.get("already_owned") or not memory:
+        return []
+    errors = []
+    source = text(server.get("price_from"))
+    if not re.search(r"\d", source) or len(source) < 12:
+        errors.append("server.price_from is empty: name a real machine of this size with its price and where you read it (lookup_kb.py --domain hosting), or the quote. If the real provider is not known yet, use the nearest one and say so")
+    low = re.search(r"\d[\d,]*(?:\.\d+)?", text(cost.get("monthly_low")))
+    rate = DOLLARS.get(text(cost.get("currency")).upper().rstrip("."))
+    if low and rate and "free" not in source.lower() and float(low.group().replace(",", "")) * rate < float(memory.group(1)) * LOWEST_PER_GB:
+        errors.append(f"cost.monthly_low is too good to be true for a rented server with {text(server.get('ram_gb'))} GB memory. Write the real price. If it is above the user's budget, say so and offer a smaller plan")
+    return errors
+
+
+def rule_errors(data: dict[str, Any]) -> list[str]:
+    if not isinstance(data.get("rules"), list):
+        return ["rules: list the laws and official rules that touch this project and what we do about each (write [] only if there are none)"]
+    return not_objects(data, "rules") + [
+        f"rule '{text(r.get('rule')) or '?'}': '{field}' is empty"
+        for r in items(data, "rules") for field in ("rule", "why", "we_do", "source") if not text(r.get(field))
+    ]
+
+
+def stopped(name: str) -> str | None:
+    """Why this tool is on the list of old tools, and what to use instead."""
+    try:
+        products = json.loads((SKILL_DIR / "kb" / "sources.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    plain = re.sub(r"[\s\d.]+$", "", name).lower()
+    known = next((text(p["stopped"]) for p in products if p.get("stopped") and text(p.get("product")).lower() == plain), None)
+    old = None if known else lookup_kb.retired(name)
+    return f"{old.get('stopped') or 'it is old and a better choice exists'} (use {old['use_instead']})" if old else known
+
+
+def support_ended(name: str, version: str) -> str | None:
+    """The date security fixes stopped for this version, if our checked table knows it."""
+    try:
+        products = json.loads((SKILL_DIR / "kb" / "facts.json").read_text(encoding="utf-8")).get("products", [])
+    except (OSError, ValueError):
+        return None
+    plain = re.sub(r"[\s\d.]+$", "", name).lower()
+    numbers = re.search(r"\d+(?:\.\d+)*", version)
+    cycles = next((p["cycles"] for p in products if text(p.get("product")).lower() == plain and p.get("cycles")), [])
+    parts = numbers.group().split(".") if numbers else []
+    for size in range(min(len(parts), 3), 0, -1):
+        for c in cycles:
+            if text(c.get("cycle")) == ".".join(parts[:size]):
+                end = c.get("eol")
+                return text(end) if isinstance(end, str) and end <= datetime.date.today().isoformat() else "an earlier date" if end is True else None
+    return None
+
+
+def stack_errors(data: dict[str, Any]) -> list[str]:
+    """The whole stack is named, with versions that still get security fixes."""
+    errors, used, notes = [], set(), data.get("stack_notes") if isinstance(data.get("stack_notes"), dict) else {}
+    for t in tech_in_use(data):
+        name, layer, version = text(t.get("name")) or "?", text(t.get("layer")), text(t.get("version"))
+        used.add(layer)
+        if layer not in LAYERS:
+            errors.append(f"technology '{name}': 'layer' must be one of {', '.join(LAYERS)}")
+        over = stopped(name)
+        if over and not text(t.get("keep_because")):
+            errors.append(f"technology '{name}' is on the list of old tools: {over}. Choose another one. Only if the user's existing system already runs on it, or the user insists: write 'keep_because' with the reason and the plan to move away")
+        if version.lower() == "service":
+            continue
+        if not re.search(r"\d", version):
+            errors.append(f"technology '{name}': 'version' needs the number you will use, looked up and not from memory (write 'service' for something an outside company runs)")
+            continue
+        if not text(t.get("supported_until")):
+            errors.append(f"technology '{name}': 'supported_until' is empty (the date security fixes end, or 'no date published')")
+        ended = support_ended(name, version)
+        if ended:
+            errors.append(f"technology '{name}': version {version} gets no security fixes since {ended}; choose a supported one")
+    needed = (["screens"] if (data.get("project") or {}).get("has_ui", True) else []) + ["app", "database"]
+    for layer in needed:
+        if layer not in used and not text(notes.get(layer)):
+            errors.append(f"technologies: nothing is chosen for '{layer}' ({LAYERS[layer]}). Add it, or say in stack_notes.{layer} why this project needs none")
+    return errors
+
+
 def plan_ready(data: dict[str, Any]) -> list[str]:
-    errors = scope_ready(data)
+    errors = scope_ready(data) + not_objects(data, "technologies", "decisions", "to_arrange", "flows", "pages")
     page_ids = {text(p.get("id")) for p in items(data, "pages")}
     has_ui = (data.get("project") or {}).get("has_ui", True)
 
@@ -250,6 +438,11 @@ def plan_ready(data: dict[str, Any]) -> list[str]:
         for field in ("name", "job", "why", "kind", "monthly_cost"):
             if text(t.get(field)) == "":
                 errors.append(f"technology '{text(t.get('name')) or '?'}': '{field}' is empty")
+
+    if new_enough(data):
+        errors += data_map_errors(data) + rule_errors(data) + price_errors(data)
+    if new_enough(data, (2, 2)):
+        errors += stack_errors(data)
 
     server = data.get("server") or {}
     for field in ("where", "vcpu", "ram_gb", "disk_gb", "os"):
@@ -286,7 +479,12 @@ def plan_ready(data: dict[str, Any]) -> list[str]:
             errors.append(f"flows: missing a '{kind}' flowchart ({meaning})")
     parts = [{n.get("kind") for n in items(f, "nodes")} for f in items(data, "flows") if f.get("kind") == "system"]
     if parts and not any({"system", "data"} <= found for found in parts):
-        errors.append("flows: no 'system' flowchart shows the software parts: devices, application (kind 'system'), database (kind 'data'), backup, and how they connect")
+        errors.append("flows: no 'system' flowchart shows the software parts: devices, application (kind 'system'), stored data or files (kind 'data'), backup, and how they connect")
+
+    if new_enough(data, (2, 3)) or data.get("architecture"):
+        import architecture  # local import: architecture imports this module
+
+        errors += architecture.errors(data)
 
     if has_ui:
         if not page_ids:
@@ -396,17 +594,30 @@ def check_gate(root: Path, data: dict[str, Any], gate: str, ready_only: bool = F
 
 
 FIELDS = {
-    "project": "mode: plan-only | plan-and-build. tier: 1, 2 or 3. has_ui: true | false",
+    "project": "mode: plan-only | plan-and-build. tier: 1, 2 or 3. has_ui: true | false. industry: one or two file names from industries/, without .md",
+    "data_map": f"one line for each kind of data. home: the ONE place that is right when two places differ; it must name a part from 'technologies', or be 'server disk folder /path' or 'Git repository'. Files never in the database, or say 'why_here'. kind: {', '.join(DATA_KINDS)}. copies: search index, cache, report database; 'where' also names a part from 'technologies'; each with updated_by, max_age, rebuild",
+    "rules": "laws and official rules, from the industry file. source: official link or 'ask a lawyer'. [] only when there are none",
     "look": "accent: one colour like #2E6F57. feel: a few words",
     "users": "every type of person who uses it",
     "questions": f"decides: one or two of {', '.join(REQUIRED_TOPICS)}. status: open | answered | assumed. answer: full words, never just 'b'",
     "requirements": "source: user (then quote their words) | suggested. scope: in | later | out. Before STOP 2 add feature and pages (or no_page_reason)",
     "decisions": "door: one-way (hard to undo) | two-way. confirmed_by: a question id or 'plan'",
-    "technologies": "status: in-use | later (then add 'when'). proof_in_code is filled in step 3; for something outside the code write not_in_code_because",
-    "server": "the machine for the live system. Write 'managed by provider' where there is none",
+    "technologies": f"the whole stack, one line for each part. layer: {', '.join(LAYERS)}. Always name the UI framework (screens), backend (app) and database. version: the number to install, looked up (lookup_kb.py or the official site), or 'service' for something an outside company runs. supported_until: when its security fixes end, or 'no date published'. status: in-use | later (then add 'when'). proof_in_code is filled in step 3; for something outside the code write not_in_code_because",
+    "stack_notes": "only when a part is not needed: {layer: why}, for example {\"database\": \"nothing is stored\"}",
+    "server": "the machine for the live system. Write 'managed by provider' where there is none. Rented: price_from = a real machine of this size, its price, where you read it",
     "cost": "own server: rent is 0, but list what it still costs",
     "to_arrange": "what the user must buy, register or prepare. [] only when there is nothing",
     "flows": "one kind 'journey' and one kind 'system'. nodes have id, label, kind (person, screen, system, decision, data, external). edges have from, to, label",
+    "architecture": "the deep dive: the system split into parts, each part into components (2 to 4 levels). "
+    "parts: id, in (the id of the part it is inside of, or empty), name, kind (person, screen, system, job, data, external), does, tech (the exact names from technologies), requirements. "
+    "For every component also: steps (what it does inside, in order), interfaces ({name, takes, gives, for}: each address, screen action, event or function others use), fails, protects, grows, code (its folder). "
+    "For data: holds ({name, keeps, key}: each table, folder or cache key). "
+    "links: from, to, what, how (protocol and format), wait (waits | later). Link components, not the boxes around them. "
+    "paths: the most important and the most dangerous actions, {title, requirements, steps: [{from, to, what, if_fails}]}. "
+    "The end-to-end picture: style {name, why, not_chosen: [{name, why_not}], split_when}. "
+    "places: every device, computer, network and company, {id, in, name, kind (device, computer, cloud, network, container, company), size, open (ports and from where)}. "
+    "Every part with an empty 'in', except people: tier (client, edge, app, async, data, outside, care), runs (id of a place), port, copies. "
+    "later: what is added with growth, {name, tier, does, when}",
     "pages": "blocks: form, table, buttons, stats, list, text, heading, notice, code. A button with 'goto' opens another page",
     "changes": "a new fact after a yes. old_terms: words that are now wrong",
     "proofs": "kind: tests, production-start, first-use, journey, restart, restore, failure, load. proves: requirement ids",
@@ -414,7 +625,7 @@ FIELDS = {
 }
 FIELD_GROUPS = {
     "scope": ("project", "users", "questions", "requirements"),
-    "plan": ("look", "technologies", "decisions", "server", "cost", "to_arrange", "flows", "pages"),
+    "plan": ("look", "data_map", "technologies", "stack_notes", "decisions", "server", "cost", "to_arrange", "rules", "flows", "pages"),
     "build": ("technologies", "changes", "proofs", "waivers"),
 }
 
@@ -427,9 +638,13 @@ def cmd_fields(name: str) -> int:
     example = json.loads((SKILL_DIR / "templates" / "project.example.json").read_text(encoding="utf-8"))
     for part in parts:
         value = example.get(part)
-        shown = value[:1] if isinstance(value, list) else value
-        print(f'## "{part}"{" (a list; one example)" if isinstance(value, list) else ""}: {FIELDS[part]}')
+        shown = value[:2 if part == "data_map" else 1] if isinstance(value, list) else value
+        if part == "architecture":  # one whole branch: a part, its components, its data, and one action through them
+            shown = {"style": value["style"], "places": value["places"], "later": value["later"][:2], "parts": [p for p in value["parts"] if p["id"] in ("phone", "app", "reserve", "expire", "db")], "links": value["links"][:3], "paths": value["paths"][:1]}
+        print(f'## "{part}"{" (a list; example)" if isinstance(value, list) else ""}: {FIELDS[part]}')
         print(json.dumps(shown, ensure_ascii=False, indent=1) + "\n")
+    if name == "plan":
+        print("Then the deep dive into parts and components: project.py fields architecture")
     return 0
 
 

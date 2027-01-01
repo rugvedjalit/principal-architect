@@ -1,4 +1,5 @@
 {
+  "format": "2.4",
   "project": {
     "name": "",
     "one_line": "",
@@ -6,6 +7,7 @@
     "mode": "",
     "language": "English",
     "has_ui": true,
+    "industry": [],
     "tier": 1
   },
   "look": {"accent": "", "feel": ""},
@@ -20,11 +22,21 @@
   ],
   "requirements": [],
   "decisions": [],
+  "data_map": [],
   "technologies": [],
-  "server": {"where": "", "already_owned": false, "vcpu": "", "ram_gb": "", "disk_gb": "", "os": "", "notes": ""},
+  "server": {"where": "", "already_owned": false, "vcpu": "", "ram_gb": "", "disk_gb": "", "os": "", "price_from": "", "notes": ""},
   "cost": {"currency": "", "monthly_low": "", "monthly_high": "", "one_time": "", "price_date": "", "assumptions": ""},
   "to_arrange": null,
+  "rules": null,
   "flows": [],
+  "architecture": {
+    "style": {"name": "", "why": "", "not_chosen": [], "split_when": ""},
+    "places": [],
+    "later": [],
+    "parts": [],
+    "links": [],
+    "paths": []
+  },
   "pages": [],
   "gates": {"scope": {}, "plan": {}, "launch": {}},
   "changes": [],

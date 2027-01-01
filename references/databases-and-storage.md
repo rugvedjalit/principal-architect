@@ -43,6 +43,11 @@
 
 ---
 
+**Several kinds in one system** (polyglot persistence): one home for each kind, and how
+to keep copies in step, is in [data-kinds.md](./data-kinds.md), sections 1 and 10.
+
+---
+
 ## 2. Execution & Deployment Styles (12 Orthogonal Types)
 
 1. **Disk-Based (B-Tree / LSM-Tree)** *(Default durable)* | 2. **In-Memory (IMDB)** *(Sub-ms volatile/cache)* |

@@ -21,6 +21,7 @@ import re
 from pathlib import Path
 from typing import Any
 
+import architecture
 import project as tracker
 import prove
 
@@ -230,8 +231,29 @@ def arrange_rows(data: dict[str, Any]) -> list[list[Any]]:
     return [[a.get(k) for k in ("what", "why", "who", "time", "cost")] for a in tracker.items(data, "to_arrange")]
 
 
+DATA_HEAD = ["Information", "Kept in", "How much", "Kept for", "Safety copy"]
+RULE_HEAD = ["Rule", "Why it applies", "What we do", "Source"]
+
+
+def data_rows(data: dict[str, Any]) -> list[list[Any]]:
+    return [[d.get(k) for k in ("what", "home", "size", "keep", "backup")] for d in tracker.items(data, "data_map")]
+
+
+def rule_rows(data: dict[str, Any]) -> list[list[Any]]:
+    return [[r.get(k) for k in ("rule", "why", "we_do", "source")] for r in tracker.items(data, "rules")]
+
+
 def flow_names(data: dict[str, Any]) -> list[str]:
     return [f"00-flow-{n}-{re.sub(r'[^A-Za-z0-9_-]+', '-', tracker.text(f.get('kind'))) or 'flow'}.svg" for n, f in enumerate(tracker.items(data, "flows"), 1)]
+
+
+STACK_HEAD = ["Part", "What", "Version", "Security fixes until", "Its job here", "Why this one", "Free or paid", "Cost per month"]
+
+
+def stack_rows(data: dict[str, Any]) -> list[list[Any]]:
+    order = list(tracker.LAYERS)
+    rows = sorted(tracker.tech_in_use(data), key=lambda t: order.index(t.get("layer")) if t.get("layer") in order else len(order))
+    return [[tracker.LAYERS.get(tracker.text(t.get("layer")), ""), *(t.get(k) for k in ("name", "version", "supported_until", "job", "why", "kind", "monthly_cost"))] for t in rows]
 
 
 def plan_pack_md(data: dict[str, Any]) -> str:
@@ -247,10 +269,15 @@ def plan_pack_md(data: dict[str, Any]) -> str:
             out += [f"- {tracker.text(r.get('id'))}: {tracker.text(r.get('text'))}" + (" *(our suggestion, you did not ask for this)*" if r.get("source") == "suggested" else "") for r in chosen]
             out.append("")
     out += ["## 3. Technology we will use", ""]
-    out += table(["What", "Its job here", "Why this one", "Free or paid", "Cost per month"], [[t.get("name"), t.get("job"), t.get("why"), t.get("kind"), t.get("monthly_cost")] for t in tracker.tech_in_use(data)])
+    out += table(STACK_HEAD, stack_rows(data))
     later = [tracker.text(t.get("name")) + (f" ({tracker.text(t.get('when'))})" if tracker.text(t.get("when")) else "") for t in tracker.items(data, "technologies") if t.get("status") == "later"]
     if later:
         out += ["", "Only if you grow: " + "; ".join(later)]
+    if tracker.items(data, "data_map"):
+        out += ["", "**Your information and where it is kept**", ""]
+        out += table(DATA_HEAD, data_rows(data))
+        copies = [f"- {tracker.text(d.get('what'))}: also copied to {tracker.text(c.get('where'))}, at most {tracker.text(c.get('max_age'))} behind" for d in tracker.items(data, "data_map") for c in tracker.items(d, "copies")]
+        out += [""] + copies if copies else []
     out += ["", "## 4. Server and cost", ""]
     out += table(["Item", "Value"], [
         ["Where it runs", tracker.text(server.get("where")) + (" (you already have it)" if server.get("already_owned") else "")],
@@ -258,16 +285,29 @@ def plan_pack_md(data: dict[str, Any]) -> str:
         ["Disk", size(server.get("disk_gb"), "GB")], ["System", server.get("os")],
         ["Monthly cost", f"{money(data, 'monthly_low')} to {money(data, 'monthly_high')}"], ["One-time cost", money(data, "one_time")],
         ["Based on", f"{tracker.text(cost.get('assumptions'))} (prices checked {tracker.text(cost.get('price_date'))})"]])
+    if tracker.text(server.get("price_from")):
+        out += ["", f"Server price taken from: {tracker.text(server.get('price_from'))}"]
     if tracker.text(server.get("notes")):
         out += ["", tracker.text(server.get("notes"))]
     out += ["", "## 5. How it works", ""]
     for name, flow in zip(flow_names(data), tracker.items(data, "flows")):
         out += [f"![{tracker.text(flow.get('title'))}](./{name})", ""]
+    big = [p for p in architecture.section(data, "parts") if not tracker.text(p.get("in"))]
+    if big:
+        style = data["architecture"].get("style")
+        if isinstance(style, dict) and tracker.text(style.get("name")):
+            out += [f"**Architecture: {tracker.text(style.get('name'))}.** {tracker.text(style.get('why'))}", "", "The whole system in one drawing is at the start of [00-ARCHITECTURE.md](./00-ARCHITECTURE.md).", ""]
+        out += ["The parts of the system. What is inside each one, and every step: [00-ARCHITECTURE.md](./00-ARCHITECTURE.md).", ""]
+        out += table(["Part", "What it does", "Built with", "Inside"], [[p.get("name"), p.get("does"), p.get("tech"), ", ".join(tracker.text(c.get("name")) for c in architecture.section(data, "parts") if tracker.text(c.get("in")) == tracker.text(p.get("id")))] for p in big])
+        out.append("")
     if tracker.items(data, "pages"):
         out += ["## 6. Screens", "", "Open [00-preview.html](./00-preview.html) in a browser to click through them.", ""]
         out += table(["Screen", "Who", "What it is for", "Covers"], [[p.get("name"), p.get("user"), p.get("purpose"), ", ".join(tracker.text(r.get("id")) for r in tracker.in_scope(data) if p.get("id") in (r.get("pages") or []))] for p in tracker.items(data, "pages")])
     out += ["", "## 7. What you need to arrange", ""]
     out += table(ARRANGE_HEAD, arrange_rows(data)) if arrange_rows(data) else ["Nothing to buy or register."]
+    if tracker.items(data, "rules"):
+        out += ["", "**Rules that apply** (this is guidance; ask a lawyer or auditor before launch)", ""]
+        out += table(RULE_HEAD, rule_rows(data))
     out += ["", "## 8. Please check before we build", ""]
     out += [f"- **{title}:** {words}" for title, words in notes_to_check(data)]
     gate = (data.get("gates") or {}).get("plan") or {}
@@ -413,11 +453,15 @@ def preview_html(data: dict[str, Any]) -> str:
     flows = "".join(flow_svg(f).replace('id="arrow"', f'id="arrow{n}"').replace("url(#arrow)", f"url(#arrow{n})") for n, f in enumerate(tracker.items(data, "flows")))
     words = {"in": "First version", "later": "Later", "out": "Not included"}
     plan = "<h1>What you get</h1>" + _html_table(["ID", "Request", "When", "Whose idea"], [[r.get("id"), r.get("text"), words.get(tracker.text(r.get("scope"))), "You asked" if r.get("source") == "user" else "Our suggestion"] for r in tracker.items(data, "requirements")])
-    plan += "<h1>Technology</h1>" + _html_table(["What", "Its job here", "Why this one", "Free or paid", "Per month"], [[t.get(k) for k in ("name", "job", "why", "kind", "monthly_cost")] for t in tracker.tech_in_use(data)])
+    plan += "<h1>Technology</h1>" + _html_table(STACK_HEAD, stack_rows(data))
+    if data_rows(data):
+        plan += "<h1>Your information and where it is kept</h1>" + _html_table(DATA_HEAD, data_rows(data))
     plan += "<h1>Server and cost</h1>" + _html_table(["Item", "Value"], [["Where it runs", server.get("where")], ["Size", ", ".join(dict.fromkeys((size(server.get("vcpu"), "vCPU"), size(server.get("ram_gb"), "GB memory"), size(server.get("disk_gb"), "GB disk"))))], ["System", server.get("os")], ["Monthly", f"{money(data, 'monthly_low')} to {money(data, 'monthly_high')}"], ["One time", money(data, "one_time")]])
     later = [[t.get("name"), t.get("when")] for t in tracker.items(data, "technologies") if t.get("status") == "later"]
     plan += "<h1>Only if you grow</h1>" + _html_table(["What", "When"], later) if later else ""
     plan += "<h1>What you need to arrange</h1>" + _html_table(ARRANGE_HEAD, arrange_rows(data)) if arrange_rows(data) else ""
+    if rule_rows(data):
+        plan += "<h1>Rules that apply (guidance; ask a lawyer)</h1>" + _html_table(RULE_HEAD, rule_rows(data))
     plan += "<h1>Please check</h1>" + _html_table(["Note", "Detail"], [list(n) for n in notes_to_check(data)]) if notes_to_check(data) else ""
     first = "screens" if pages else "flows"
     tab_button = lambda name, words_: f'<button type="button" data-tab="{name}"{" class=on" if name == first else ""}>{words_}</button>'
@@ -431,6 +475,8 @@ def preview_html(data: dict[str, Any]) -> str:
 
 def outputs(root: Path, data: dict[str, Any]) -> dict[str, str]:
     files = {"00-PLAN-PACK.md": plan_pack_md(data), "00-REQUIREMENTS.md": requirements_md(root, data), "00-preview.html": preview_html(data)}
+    if architecture.section(data, "parts"):
+        files["00-ARCHITECTURE.md"] = architecture.document(data)
     for name, flow in zip(flow_names(data), tracker.items(data, "flows")):
         files[name] = flow_svg(flow) + "\n"
     return files

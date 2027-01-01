@@ -43,6 +43,6 @@
 ---
 
 ## 5. Privacy, Compliance & Legal Handoff Checklist
-- **Applicability Check:** Identify if GDPR (EU residents), CCPA, PCI-DSS, HIPAA, SOC2, or Data Residency applies.
+- **Applicability Check:** Start with the rules table in the matching `industries/` file. Identify if DPDP (India), GDPR (EU residents), CCPA, PCI-DSS, HIPAA, SOC2, or Data Residency applies.
 - **Required Artifacts:** Sub-processor registry (list every SaaS/cloud/LLM vendor), DPA/Privacy Policy/ToS skeletons, data retention + legal-hold rules, and **DSAR ("Export my data" + "Delete my data")** workflow.
 - **Mandatory Legal Boundary:** Label all regulatory assessments **"Guidance only — confirm with legal counsel / certified auditor before launch."**

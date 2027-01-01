@@ -7,6 +7,13 @@ agreed by them. No technology names yet.
 also [../modes/brownfield.md](../modes/brownfield.md). AI features: also
 [../modes/ai-llm.md](../modes/ai-llm.md).
 
+**Industry:** read the one file in `../industries/` that fits: `healthcare`,
+`education`, `online-shop`, `restaurant-hotel`, `real-estate` (also maps and land),
+`finance`, `hr-payroll`, `factory-stock`, `government-ngo`, `company-website`, or
+`other` (a method for every other field). Two only when the project is really a mix.
+Save the name in `project.industry`. Its lists are hints, not orders: take what this
+user needs.
+
 ## 1.1 Start the record
 - `project.py status`. If there is no record, `project.py init`.
 - Look in the folder for existing code or documents before asking anything.
@@ -19,7 +26,8 @@ From their first message, before any question:
 ## 1.3 Find what they did not say
 Go through every section of `signals.md` silently. For each match, add a
 requirement with `source: suggested` and a one-line reason. Keep those they would
-be hurt without (backup, login, privacy); put nice extras in `later`.
+be hurt without (backup, login, privacy); put nice extras in `later`. Do the same
+with "Must never go wrong" and "Rules" in the industry file.
 
 Also think through one real day of the system, from opening to closing, for every
 type of user. What happens when the internet, power, a person or a device fails?
@@ -37,6 +45,7 @@ First find out how it works today and who decides:
   (Ask for a photo of it. It usually shows the real fields.)
 - "Who will use it every day, and have you asked them what they need?" If not,
   offer a short list of questions the user can take to that person.
+- "Which photos, papers, maps or files go in and come out?" (Ask for one sample of each.)
 - "What will **not** be there: no printer, no TV, no scanner, no internet?"
 
 At most 7 questions in all, each with your recommended answer (see
@@ -50,8 +59,9 @@ must end up answered, because each changes what is built:
 | `hosting` | **Do they already have a server, always-on computer or cloud account?** Its size? Is the internet there reliable? |
 | `budget` | Money once and per month; zero is fine |
 | `operations` | Who installs, runs and repairs it, and what they are comfortable with |
-| `data` | What private data, which country, how long it is kept |
+| `data` | What private details about people, which country, how long they are kept (not file formats) |
 
+Take the one or two most important questions from the industry file into the seven.
 Ask about money handling, integrations, languages or devices only if they matter here.
 
 In the same message, show the draft list (in, later, not included) so they can

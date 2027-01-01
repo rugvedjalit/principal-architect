@@ -20,6 +20,16 @@
 | `POST` | `/v1/<resource>` | Auth + RBAC | `Idempotency-Key` | `<N/min>` | `openapi.yaml` |
 | `EVENT` | `<domain.action.v1>` | Internal Queue | Consumer-dedup | — | `events.schema.json` |
 
+### How each message behaves
+| Message | If it comes twice | Order needed? | If too many wait | After the last failed try | Versions in use |
+|---|---|---|---|---|---|
+| `<order.paid>` | `<skipped: id saved with the result>` | `<per order id>` | `<alarm when the oldest is over 2 minutes>` | `<failed list, person decides>` | `<1>` |
+
+### Partner and machine protocols
+| Partner or machine | Protocol and version | Adapter | Test system and sample files | If it is silent |
+|---|---|---|---|---|
+| `<bank>` | `<SFTP, CSV, nightly>` | `<src/adapters/bank/>` | `<received on ...>` | `<alarm at 07:00>` |
+
 ## 4. Webhook Security (Inbound & Outbound)
 - **Inbound:** Verify HMAC signature + timestamp replay window (≤5 min) → enqueue async → return `200 OK` within 2s.
 - **Outbound:** Sign with rotating webhook secret, 5s timeout, exponential backoff + jitter (max 5 attempts) → DLQ.

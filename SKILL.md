@@ -11,7 +11,7 @@ description: >-
 license: Apache-2.0
 metadata:
   author: "Rugved Jalit"
-  version: "2.5.0"
+  version: "2.6.0"
   standard: "agentskills-v1"
 ---
 
@@ -118,8 +118,9 @@ data, backup, start and build sections are always needed.
    user only what applies to them, never the whole catalogue.
 4. Look up options in the local knowledge base first, which saves web searches:
    `python3 $S/lookup_kb.py --domain <domain> [-q words]`. Domains: databases,
-   files (images, PDF, video, OCR), maps, caching, comms, protocols, messaging,
-   network, hosting, ownserver, frameworks, security, observability, ai, readymade. Each result shows its official source, licence, latest
+   orm, files (images, PDF, video, OCR), maps, caching, comms, protocols, messaging,
+   network, hosting, ownserver, languages, frameworks, ui, mobile, testing, security,
+   payments, observability, analytics, ai, cms, automation, readymade. Each result shows its official source, licence, latest
    version, support end date and the date it was checked. Server frameworks of 20
    languages: `--domain frameworks -q <language>`. Never start a new system on one
    marked STOPPED, ENDING or QUIET; `check` refuses tools known to have no future.

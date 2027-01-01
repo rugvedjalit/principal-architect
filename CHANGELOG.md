@@ -2,6 +2,19 @@
 
 Versions follow [Semantic Versioning](https://semver.org).
 
+## 2.6.0 (2027-01-02)
+
+### Added
+- 674 more tools in eleven new tables, so that every kind of technology has a wide choice, not only
+  frameworks: web screens and UI parts, database access (ORM), testing and code checks, data
+  pipelines, reports, machine learning and AI apps, more databases, clouds, containers and build
+  servers, login, payments, monitoring, content systems, automation, queues, live and email tools,
+  phone, desktop, game and device technology, languages, gateways and private networks.
+- New search subjects: orm, ui, testing, analytics, cms, automation, kubernetes, cloud, games, devices,
+  vpn and others. Rows of the asked subject come first; a search under the wrong subject looks everywhere.
+- 13 more projects without a future are refused in new plans (for example Ingress-NGINX, Flowise,
+  Create React App, Opsgenie, Xamarin). Found by reading the official notice of every project.
+
 ## 2.5.0 (2027-01-02)
 
 ### Added
